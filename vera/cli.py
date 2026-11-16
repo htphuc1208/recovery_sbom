@@ -14,6 +14,7 @@ def main(argv=None):
     r = sub.add_parser("repair"); r.add_argument("sbom"); r.add_argument("-o", "--output", required=True)
     r.add_argument("--model", default="Qwen/Qwen3.6-35B-A3B-FP8"); r.add_argument("--no-llm", action="store_true")
     r.add_argument("--budget", type=int, default=20); r.add_argument("--report", default=None)
+    r.add_argument("--v1", action="store_true", help="run the v1 pipeline (no lock-time inference, closure, release train, proposals)")
     a = ap.parse_args(argv)
     sb = sbom_io.load(a.sbom)
     if a.cmd == "diagnose":
@@ -22,7 +23,8 @@ def main(argv=None):
         for f in sorted(vuln.scan(sb), key=lambda f: -f.severity):
             print(f"{f.vuln:22s} {f.severity:4.1f} p={f.prob:.2f} {f.tier:9s} {f.component}@{f.version}")
     else:
-        rep = repair(sb, VeraConfig(model=a.model, use_llm=not a.no_llm, budget=a.budget))
+        kw = dict(model=a.model, use_llm=not a.no_llm, budget=a.budget)
+        rep = repair(sb, VeraConfig.v1(**kw) if a.v1 else VeraConfig(**kw))
         sbom_io.dump(rep.sbom, a.output)
         print("\n".join(rep.log))
         if a.report:

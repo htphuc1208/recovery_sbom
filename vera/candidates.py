@@ -8,8 +8,10 @@ range into a calibrated distribution over versions instead of a guess.
 """
 from __future__ import annotations
 import math
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from . import config
 from .evidence import registry
 from .versions import satisfies, sort_versions, is_prerelease, pin_from_spec, looks_like_range, comparator
 import functools
@@ -52,13 +54,15 @@ def eco_of(ptype: str) -> str:
 
 
 def temporal_distribution(versions: list[dict], ecosystem: str, ts: float | None, mu_days: float = DEFAULT_MU_DAYS,
-                          t_floor: float | None = None) -> dict[str, float]:
+                          t_floor: float | None = None, posterior=None) -> dict[str, float]:
     """versions: [{version, published}] already filtered to satisfying ones.
-    Returns P(version was resolved) under the temporal resolver model."""
+    Returns P(version was resolved) under the temporal resolver model.
+    posterior (v2, vera.locktime.LockPosterior): distribution of the resolution time inferred from the whole SBOM;
+    replaces the exponential prior (and t_floor)."""
     if not versions:
         return {}
     cmp = comparator(ecosystem)
-    now = ts or datetime.now(timezone.utc).timestamp()
+    now = ts or config.reference_now()
     dated = [(v["version"], _parse_ts(v.get("published"))) for v in versions]
     dated = [(v, t) for v, t in dated if t is None or t <= now + 86400]
     if not dated:
@@ -80,15 +84,21 @@ def temporal_distribution(versions: list[dict], ecosystem: str, ts: float | None
         t_next = dated[i + 1][1] if i + 1 < len(dated) else now
         if t_next <= t:
             continue
-        lo = max(t, t_floor) if t_floor and t_floor < now else t
-        if t_next <= lo:
-            continue
-        # t_lock in [lo, t_next) <=> X in (now - t_next, now - lo]
-        a, b = max(now - t_next, 0.0), max(now - lo, 0.0)
-        mass = math.exp(-lam * a) - math.exp(-lam * b)
+        if posterior is not None:
+            mass = posterior.mass(t, t_next)
+        else:
+            lo = max(t, t_floor) if t_floor and t_floor < now else t
+            if t_next <= lo:
+                continue
+            # t_lock in [lo, t_next) <=> X in (now - t_next, now - lo]
+            a, b = max(now - t_next, 0.0), max(now - lo, 0.0)
+            mass = math.exp(-lam * a) - math.exp(-lam * b)
         probs[best] = probs.get(best, 0.0) + mass
     # mass for t_lock before first publish -> impossible; renormalize
     z = sum(probs.values())
+    if posterior is not None and z < 1e-6:
+        # the inferred lock time predates every satisfying version: this package was resolved at another time
+        return temporal_distribution(versions, ecosystem, ts, mu_days, None)
     if z <= 0:
         probs = {best: 1.0}
         z = 1.0
@@ -100,9 +110,12 @@ def temporal_distribution(versions: list[dict], ecosystem: str, ts: float | None
 def generate(ptype: str, name: str, namespace: str | None, specs: list[str], ts: str | None,
              mu_days: float = DEFAULT_MU_DAYS, sibling_versions: list[str] | None = None,
              temporal: bool = True, allow_prerelease: bool = False, t_floor: float | None = None,
-             floor_weight: float = 1.0) -> CandidateSet:
+             floor_weight: float = 1.0, posterior=None, lock_weight: float = 1.0,
+             sibling_boost: dict[str, float] | None = None, kappa: float = 0.0) -> CandidateSet:
     """Build candidate distribution for one component.
     specs: declared ranges from all sources (own range, parents' requirements) -> intersected.
+    v2: posterior/lock_weight = SBOM-level lock-time distribution mixed with the per-component prior;
+        sibling_boost/kappa = soft release-train evidence {version: share of same-namespace siblings at that version}.
     """
     cs = CandidateSet(ptype, name, namespace)
     eco = eco_of(ptype)
@@ -142,7 +155,14 @@ def generate(ptype: str, name: str, namespace: str | None, specs: list[str], ts:
         if sib:
             cs.constraints.append(f"release-train sibling version {sibling_versions[0]}")
             pool = sib
-    if temporal:
+    if temporal and posterior is not None:
+        a = temporal_distribution(pool, eco, tsf, mu_days, posterior=posterior)
+        if lock_weight < 1.0:
+            # mixture: with prob lock_weight the package follows the SBOM-level lock time, otherwise its own prior
+            b = temporal_distribution(pool, eco, tsf, mu_days, None)
+            a = {v: lock_weight * a.get(v, 0) + (1 - lock_weight) * b.get(v, 0) for v in set(a) | set(b)}
+        cs.dist = dict(sorted(a.items(), key=lambda x: -x[1]))
+    elif temporal:
         if t_floor and floor_weight < 1.0:
             # mixture: with prob floor_weight the package was (re)resolved after the anchor, otherwise any time
             a = temporal_distribution(pool, eco, tsf, mu_days, t_floor)
@@ -155,7 +175,26 @@ def generate(ptype: str, name: str, namespace: str | None, specs: list[str], ts:
         # traditional: just the newest satisfying version
         newest = sort_versions([v["version"] for v in pool], eco)[-1]
         cs.dist = {newest: 1.0}
+    if temporal and sibling_boost and kappa > 0 and cs.dist:
+        _boost_siblings(cs, pool, sibling_boost, kappa)
     return cs
 
 
-import re  # noqa: E402  (used above)
+SIBLING_FLOOR = 1e-3   # prior mass given to a sibling's version that the temporal model had ruled out
+
+
+def _boost_siblings(cs: CandidateSet, pool: list[dict], shares: dict[str, float], kappa: float) -> None:
+    """Release trains (@babel/*, org.eclipse.jetty:*, ...) publish every package of a namespace at one version.
+    A version shared with siblings of the same namespace is multiplied by (1 + kappa * share): a likelihood ratio,
+    not a filter, so namespaces whose packages are versioned independently are unaffected."""
+    in_pool = {v["version"] for v in pool}
+    hit = {v: s for v, s in shares.items() if v in in_pool and s > 0}
+    if not hit:
+        return
+    d = dict(cs.dist)
+    for v, share in hit.items():
+        d[v] = max(d.get(v, 0.0), SIBLING_FLOOR) * (1.0 + kappa * share)
+    z = sum(d.values())
+    cs.dist = {v: p / z for v, p in sorted(d.items(), key=lambda x: -x[1])}
+    top = max(hit, key=hit.get)
+    cs.constraints.append(f"release train: same-namespace components are at {top} (weight {hit[top]:.2f})")

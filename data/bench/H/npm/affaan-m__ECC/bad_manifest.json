@@ -1,0 +1,267 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-06T16:21:50-05:00",
+  "component": {
+   "type": "application",
+   "name": "affaan-m/ECC",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "b0",
+   "name": "toml",
+   "version": "2.2.5",
+   "purl": "pkg:npm/%40iarna/toml",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ],
+   "group": "@iarna"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b1",
+   "name": "ajv",
+   "version": "8.20.0",
+   "purl": "pkg:npm/ajv",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b2",
+   "name": "js-yaml",
+   "version": "4.3.2",
+   "purl": "pkg:npm/js-yaml",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b3",
+   "name": "sql.js",
+   "version": "1.14.2",
+   "purl": "pkg:npm/sql.js",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b4",
+   "name": "zod",
+   "version": "4.6.7",
+   "purl": "pkg:npm/zod",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b5",
+   "name": "js",
+   "version": "9.39.2",
+   "purl": "pkg:npm/%40eslint/js",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@eslint"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b6",
+   "name": "plugin",
+   "version": "1.4.3",
+   "purl": "pkg:npm/%40opencode-ai/plugin",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@opencode-ai"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b7",
+   "name": "node",
+   "version": "26.6.4",
+   "purl": "pkg:npm/%40types/node",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b8",
+   "name": "core",
+   "version": "2.29.0",
+   "purl": "pkg:npm/%40x402/core",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@x402"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b9",
+   "name": "evm",
+   "version": "2.29.0",
+   "purl": "pkg:npm/%40x402/evm",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@x402"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b10",
+   "name": "express",
+   "version": "2.29.0",
+   "purl": "pkg:npm/%40x402/express",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@x402"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b11",
+   "name": "c8",
+   "version": "11.0.0",
+   "purl": "pkg:npm/c8",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b12",
+   "name": "eslint",
+   "version": "10.11.0",
+   "purl": "pkg:npm/eslint",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b13",
+   "name": "express",
+   "version": "4.22.3",
+   "purl": "pkg:npm/express",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b14",
+   "name": "globals",
+   "version": "17.13.0",
+   "purl": "pkg:npm/globals",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b15",
+   "name": "markdownlint-cli",
+   "version": "0.49.1",
+   "purl": "pkg:npm/markdownlint-cli",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b16",
+   "name": "typescript",
+   "version": "6.0.3",
+   "purl": "pkg:npm/typescript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16"
+   ]
+  }
+ ]
+}

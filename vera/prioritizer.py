@@ -13,12 +13,12 @@ from . import vuln
 ECO_OSV = {"pypi": "PyPI", "npm": "npm", "maven": "Maven"}
 
 
-def version_task_value(eco: str, name: str, dist: dict[str, float]) -> float:
+def version_task_value(eco: str, name: str, dist: dict[str, float], strict: bool = True) -> float:
     if len(dist) <= 1:
         return 0.0
     mode = max(dist, key=dist.get)
     def vs(v):
-        return {cid: sev for cid, sev, _ in vuln.vulns_for(eco, name, v)}
+        return {cid: sev for cid, sev, _ in vuln.vulns_for(eco, name, v, strict)}
     vm = vs(mode)
     total = 0.0
     for v, p in dist.items():

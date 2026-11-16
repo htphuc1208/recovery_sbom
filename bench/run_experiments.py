@@ -12,7 +12,7 @@ from vera.pipeline import repair as vera_repair, VeraConfig
 from vera.baselines import b1_heuristic, b2_regen, b3_llm_zeroshot, b4_react
 from vera.agent import llm_client
 from vera.evidence import http as vhttp
-from bench.common import BENCH
+from bench.common import BENCH, sample_dir
 from bench.metrics import evaluate
 from bench.degrade import degrade
 
@@ -20,8 +20,16 @@ RUNS = config.RESULTS / "runs"
 
 
 def samples(sets=("npm", "pypi", "maven"), split="all"):
+    """sets: npm | pypi | maven (set A, dev/test split by name hash), container (set B),
+    holdout:<eco> (set H: repositories collected after v1 was frozen; never split, never used for tuning)."""
     out = []
     for e in sets:
+        if e.startswith("holdout:"):
+            eco = e.split(":", 1)[1]
+            base = BENCH / "H" / eco
+            if base.exists():
+                out += [(eco, d) for d in sorted(p for p in base.iterdir() if (p / "truth.json").exists())]
+            continue
         base = BENCH / ("B" if e == "container" else "A") / ("" if e == "container" else e)
         for d in sorted(p for p in base.iterdir() if (p / "truth.json").exists()):
             if e == "container" and not (d / "meta.json").exists():
@@ -54,9 +62,18 @@ def method_fn(name: str, model: str | None):
             return p, st
         return f
     if name.startswith("VERA"):
-        cfg = VeraConfig(model=model)
-        opts = name.split("-")[1:]  # e.g. VERA-noLLM-noTemporal
+        head, *opts = name.split("-")  # e.g. VERA-noLLM-noTemporal (v1), VERA2-noLLM-noClosure (v2)
+        if head not in ("VERA", "VERA2"):
+            raise ValueError(name)
+        cfg = VeraConfig(model=model) if head == "VERA2" else VeraConfig.v1(model=model)
         for o in opts:
+            if o == "locktime": cfg.use_locktime = True      # opt-in (off by default, see VeraConfig)
+            if o == "noRootTs": cfg.use_root_timestamp = False
+            if o == "noClosure": cfg.use_closure = False
+            if o == "noSiblings": cfg.use_siblings = False
+            if o == "noDedupe": cfg.use_dedupe = False
+            if o == "noProposals": cfg.use_llm_proposals = False
+            if o == "versionTasks": cfg.agent_version_tasks = True
             if o == "noLLM": cfg.use_llm = False
             if o == "noTemporal": cfg.use_temporal = False
             if o == "noAnchor": cfg.use_anchor = False

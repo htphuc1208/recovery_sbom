@@ -61,8 +61,9 @@ def split_name(eco: str, name: str):
 
 
 class ToolBox:
-    def __init__(self, ts: str | None = None):
+    def __init__(self, ts: str | None = None, strict: bool = True):
         self.ts = ts
+        self.strict = strict     # False: v1 vulnerability matcher (see vuln.vulns_for), for replaying cached runs
         self.evidence: dict[str, dict] = {}
         self.calls = 0
 
@@ -115,5 +116,5 @@ class ToolBox:
 
     def t_osv_lookup(self, ecosystem, name, version):
         eco = {"pypi": "PyPI", "npm": "npm", "maven": "Maven"}.get(ecosystem.lower(), ecosystem)
-        vs = vuln.vulns_for(eco, name, version)
+        vs = vuln.vulns_for(eco, name, version, self.strict)
         return {"vulns": [{"id": c, "severity": s} for c, s, _ in vs][:20]}

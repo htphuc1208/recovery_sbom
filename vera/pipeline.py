@@ -11,9 +11,9 @@ from . import quality
 from .evidence import registry
 from .evidence.maven_pom import resolve_version
 from .candidates import generate, _parse_ts, eco_of
-from .graph_completion import complete
-from .versions import looks_like_range, pin_from_spec
-from . import prioritizer
+from .graph_completion import complete, closure, sibling_shares
+from .versions import looks_like_range, pin_from_spec, comparator, is_prerelease, satisfies, sort_versions
+from . import prioritizer, locktime
 from .agent.loop import run_agent
 from .agent.tools import ToolBox, split_name
 
@@ -35,6 +35,35 @@ class VeraConfig:
     floor_weight: float | None = None
     workers: int = 12
     fill_licenses: bool = True
+    # ---- v2 components (all off + agent_version_tasks on == v1, see VeraConfig.v1) ----
+    # Lock-time inference is OFF by default: on the dev split it raised exact-version F1 (+0.02) but lowered vuln F1
+    # and Brier (packages with advisories release often, so a wide lock-time distribution pushes their findings under
+    # the 0.5 threshold). Kept as an opt-in component and reported as a negative result (bench.tune v2 locktime).
+    use_locktime: bool = False       # SBOM-level lock-time inference (replaces hard temporal anchoring)
+    use_siblings: bool = True        # soft release-train evidence from same-namespace components
+    use_dedupe: bool = True          # npm: one copy when a chosen version satisfies another requirement
+    use_closure: bool = True         # recover dropped components through dependency closure
+    use_llm_proposals: bool = True   # batched LLM version proposals, accepted only if verified
+    agent_version_tasks: bool = False  # v1's per-component ReAct version tasks (costly, no measured gain)
+    use_root_timestamp: bool = True  # SBOM without timestamp: use the release date of its root artifact
+    strict_matcher: bool = True      # False = v1's vulnerability matcher inside VUG / agent tools (see vuln.vulns_for)
+    lock_model: str | None = None    # shared | population      (None -> default tuned on the dev split)
+    eps: float | None = None         # robustness of the 'shared' lock-time likelihood
+    lock_weight: float | None = None  # P(component follows the SBOM-level lock time)
+    kappa: float | None = None       # strength of the release-train likelihood ratio
+    alpha: float | None = None       # weight of a verified LLM proposal in the soft update
+    closure_markers: str | None = None   # none | linux | universal  (PyPI environment markers)
+    closure_optional: bool | None = None  # follow npm optionalDependencies
+    closure_ecos: tuple | None = None
+    proposal_chunk: int = 60
+    proposal_max_chunks: int = 6
+
+    @classmethod
+    def v1(cls, **kw) -> "VeraConfig":
+        """The configuration evaluated as VERA v1 (report sections on v1; every v2 component disabled)."""
+        base = dict(use_locktime=False, use_siblings=False, use_dedupe=False, use_closure=False,
+                    use_llm_proposals=False, agent_version_tasks=True, use_root_timestamp=False, strict_matcher=False)
+        return cls(**{**base, **kw})
 
 
 @dataclass
@@ -43,6 +72,7 @@ class RepairReport:
     log: list[str] = field(default_factory=list)
     stats: dict = field(default_factory=dict)
     agent_traces: list[dict] = field(default_factory=list)
+    locktime: dict | None = None     # v2: summary + plot curve of the inferred lock-time distribution
 
 
 # tuned on the dev split (25% of repos, see bench/tune.py); test split never used for tuning
@@ -54,6 +84,17 @@ def _eco_params(cfg, majority):
     d = ECO_DEFAULTS.get(majority or "", {"mu_days": 120.0, "floor_weight": 0.5})
     return (cfg.mu_days if cfg.mu_days is not None else d["mu_days"],
             cfg.floor_weight if cfg.floor_weight is not None else d["floor_weight"])
+
+
+# v2 parameters: global defaults + per-ecosystem overrides, tuned on the dev split only (bench/tune.py v2)
+V2_DEFAULTS = {"lock_model": "shared", "eps": 0.6, "lock_weight": 0.5, "kappa": 30.0, "alpha": 0.7,
+               "closure_markers": "universal", "closure_optional": True, "closure_ecos": ("npm", "pypi", "maven")}
+ECO_DEFAULTS_V2: dict = {"npm": {}, "pypi": {}, "maven": {}}
+
+
+def _v2(cfg, majority, key):
+    v = getattr(cfg, key)
+    return v if v is not None else ECO_DEFAULTS_V2.get(majority or "", {}).get(key, V2_DEFAULTS[key])
 
 
 def _make_purl(ptype, ns, name, version=None, qualifiers=None):
@@ -206,6 +247,15 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
     ts = s.metadata.get("timestamp")
     diag = quality.diagnose(s)
     rep.log.append(f"diagnosed {sum(diag['counts'].values())} component defects, sbom-level: {[d.kind for d in diag['sbom_defects']]}")
+    if cfg.use_root_timestamp and not _parse_ts(ts):
+        # v1 fell back to the wall clock here: results drifted with the day of the run and versions released after
+        # the SBOM's subject could be chosen. The subject's own release date is an upper bound of its build time.
+        ts = _root_release_date(s)
+        if ts:
+            s.metadata["timestamp"] = ts
+            s.metadata["timestamp_source"] = "release date of the root component (inferred by VERA)"
+            rep.stats["timestamp_inferred"] = 1
+            rep.log.append(f"timestamp missing -> using the root component's release date {ts}")
     majority = _majority_type(s)
     dh = _distro_hint(s)
     mu, fw = _eco_params(cfg, majority)
@@ -223,9 +273,23 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
                 unresolved.append((c, why))
     rep.log.append(f"identity: {len(unresolved)} components unresolved symbolically")
 
-    # ---- 2. temporal anchoring --------------------------------------------------------
+    sbom_kinds = [d.kind for d in diag["sbom_defects"]]
+    manifest_like = "SUSPECTED_MISSING_TRANSITIVE" in sbom_kinds
+    # ---- 2. lock time: v2 infers a distribution from the whole SBOM, v1 a hard lower bound (anchoring) ----
     t_floor = None
-    if cfg.use_anchor and ts:
+    post = None
+    if cfg.use_locktime and cfg.use_temporal and _parse_ts(ts):
+        ev = _lock_evidence(s, resolved_like=not manifest_like, workers=cfg.workers)
+        post = locktime.infer(_parse_ts(ts), ev, mu, model=_v2(cfg, majority, "lock_model"), eps=_v2(cfg, majority, "eps"))
+        rep.locktime = {**post.summary(), "curve": post.curve()}
+        rep.stats["lock_evidence"] = post.n_evidence
+        rep.stats["lock_windows"] = post.kinds["window"]
+        rep.stats["lock_median_days"] = rep.locktime["median_days_before_ts"]
+        lo, hi = rep.locktime["ci80_days_before_ts"]
+        rep.log.append(f"lock time ({post.model}): median {rep.locktime['median_days_before_ts']:.0f} days before the SBOM "
+                       f"timestamp, 80% in [{lo:.0f}, {hi:.0f}] days ({post.n_evidence} pieces of evidence, "
+                       f"{post.kinds['window']} release windows)")
+    elif cfg.use_anchor and ts:
         pins = []
         for c in s.components:
             idt = _comp_identity(c)
@@ -278,6 +342,13 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
         elif root.group and root.version:
             root_gav = (root.group, root.name, root.version)
 
+    # every candidate distribution below shares these temporal-model arguments
+    gkw = dict(temporal=cfg.use_temporal, t_floor=t_floor, floor_weight=fw)
+    if post is not None:
+        gkw.update(posterior=post, lock_weight=_v2(cfg, majority, "lock_weight"))
+    sib = _sibling_index(s) if cfg.use_siblings else None
+    kappa = _v2(cfg, majority, "kappa") if cfg.use_siblings else 0.0
+
     def fix_version(c: Component):
         idt = _comp_identity(c)
         if not idt or not _needs_version(c):
@@ -288,8 +359,8 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
             v, ev = resolve_version(*root_gav, ns, nm, c.version)
             if v and registry.exists("maven", nm, ns, v):
                 return c, {v: 1.0}, [ev], 1.0, declared
-        cs = generate(pt, nm, ns, [declared] if declared else [], ts, mu, temporal=cfg.use_temporal,
-                      t_floor=t_floor, floor_weight=fw)
+        cs = generate(pt, nm, ns, [declared] if declared else [], ts, mu,
+                      sibling_boost=sibling_shares(sib, pt, ns), kappa=kappa, **gkw)
         if not cs.dist:
             return None
         return c, cs.dist, cs.constraints, cs.confidence, declared
@@ -303,15 +374,18 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
 
     # ---- 4. co-constraints from siblings' declared requirements -----------------------
     if cfg.use_coconstraints:
-        n_ref = _coconstrain(s, ts, cfg, t_floor, mu, fw)
+        n_ref = _coconstrain(s, ts, cfg, mu, gkw)
         rep.log.append(f"co-constraints refined {n_ref} components")
 
-    # ---- 5. transitive completion ---------------------------------------------------
-    sbom_kinds = [d.kind for d in diag["sbom_defects"]]
-    do_graph = cfg.use_graph and (cfg.graph_mode == "always" or (cfg.graph_mode == "auto" and "SUSPECTED_MISSING_TRANSITIVE" in sbom_kinds))
+    # ---- 5. missing components: transitive completion (manifest-only SBOM) or closure (v2, any other SBOM) ----
+    do_graph = cfg.use_graph and (cfg.graph_mode == "always" or (cfg.graph_mode == "auto" and manifest_like))
     if do_graph:
-        added = _complete_graph(s, ts, cfg, t_floor, mu, fw)
+        added = _complete_graph(s, ts, cfg, mu, gkw, sib, kappa)
         rep.log.append(f"graph completion: added {added} transitive components")
+    elif cfg.use_closure:
+        added = _close_graph(s, ts, cfg, mu, gkw, sib, kappa, majority)
+        rep.stats["closure_added"] = added
+        rep.log.append(f"dependency closure: recovered {added} dropped components")
 
     # ---- 6. VUG-prioritised agent tasks ------------------------------------------------
     tasks = []
@@ -326,7 +400,7 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
         if c.candidates and len(c.candidates) > 1:
             idt = _comp_identity(c)
             if idt:
-                val = prioritizer.version_task_value(eco_of(idt[0]), c.osv_name(), c.candidates)
+                val = prioritizer.version_task_value(eco_of(idt[0]), c.osv_name(), c.candidates, cfg.strict_matcher)
                 if val > 0:
                     tasks.append({"kind": "version", "comp": c, "why": "uncertain version", "cost": 1.0, "value": val})
     os_missing = [c for c, why in unresolved if why == "distro unknown"]
@@ -350,7 +424,7 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
             if done >= cfg.budget:
                 break
             c = t["comp"]
-            if t["kind"] == "version" and t["value"] < 1.0:
+            if t["kind"] == "version" and (t["value"] < 1.0 or not cfg.agent_version_tasks):
                 continue
             done += 1
             if t["kind"] == "distro":
@@ -363,7 +437,7 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
                 info["current_candidates"] = {v: round(p, 3) for v, p in list(c.candidates.items())[:8]}
                 info["task"] = "Determine the most likely exact version; return the same ecosystem/name."
             try:
-                res = run_agent(info, ctx, cfg.model, cfg.agent_steps, cfg.use_verifier)
+                res = run_agent(info, ctx, cfg.model, cfg.agent_steps, cfg.use_verifier, strict=cfg.strict_matcher)
             except Exception as e:
                 rep.log.append(f"agent error on {c.name}: {e}")
                 continue
@@ -375,6 +449,12 @@ def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = No
                 for other in t.get("same", []):
                     _apply_agent(other, res, t["kind"], ts, cfg)
     rep.stats["agent_tasks"] = done
+    if cfg.use_llm and cfg.model and cfg.use_llm_proposals:
+        from .agent.proposals import propose_versions
+        st = propose_versions(s, cfg.model, ts, alpha=_v2(cfg, majority, "alpha"), chunk=cfg.proposal_chunk,
+                              max_chunks=cfg.proposal_max_chunks, use_verifier=cfg.use_verifier, traces=rep.agent_traces)
+        rep.stats.update({f"proposals_{k}": v for k, v in st.items()})
+        rep.log.append(f"LLM proposals: {st['proposed']} proposed, {st['verified']} verified, {st['changed']} changed the version")
 
     # ---- 7. licenses -----------------------------------------------------------------
     if cfg.fill_licenses:
@@ -404,7 +484,7 @@ def _set_version(c: Component, v: str, dist: dict, ev: list[str], conf: float, m
     c.repairs.append(Repair("version", old if old is not None else declared, v, method, list(ev), conf))
 
 
-def _coconstrain(s: SBOM, ts, cfg: VeraConfig, t_floor, mu, fw) -> int:
+def _coconstrain(s: SBOM, ts, cfg: VeraConfig, mu, gkw: dict) -> int:
     """Use declared requirements of other components (at their repaired versions) to narrow uncertain ones."""
     by_key = {}
     for c in s.components:
@@ -435,7 +515,7 @@ def _coconstrain(s: SBOM, ts, cfg: VeraConfig, t_floor, mu, fw) -> int:
         idt = _comp_identity(c)
         declared = _declared(c) or next((r.old for r in c.repairs if r.field == "version"), None)
         allspecs = ([declared] if declared else []) + [sp for sp, _ in specs]
-        cs = generate(idt[0], idt[2], idt[1], allspecs, ts, mu, temporal=cfg.use_temporal, t_floor=t_floor, floor_weight=fw)
+        cs = generate(idt[0], idt[2], idt[1], allspecs, ts, mu, **gkw)
         if cs.dist and (len(cs.dist) < len(c.candidates) or cs.mode != c.version):
             ev = [f"required '{sp}' by {pn}" for sp, pn in specs[:5]] + cs.constraints
             c.repairs = [r for r in c.repairs if r.field != "version"]
@@ -444,13 +524,128 @@ def _coconstrain(s: SBOM, ts, cfg: VeraConfig, t_floor, mu, fw) -> int:
     return n
 
 
-def _complete_graph(s: SBOM, ts, cfg: VeraConfig, t_floor=None, mu=120.0, fw=1.0) -> int:
+def _root_release_date(s: SBOM) -> str | None:
+    root = s.root
+    if not root or not root.version or looks_like_range(root.version):
+        return None
+    p = root.purl_obj()
+    if p and p.type in LANG_TYPES:
+        pt, ns, nm = p.type, p.namespace, p.name
+    elif root.group:
+        pt, ns, nm = "maven", root.group, root.name
+    else:
+        return None
+    if pt == "maven" and not ns:
+        return None
+    vs = registry.package_versions(pt, nm, ns) or []
+    return next((x.get("published") for x in vs if x["version"] == root.version and _parse_ts(x.get("published"))), None)
+
+
+def _lock_evidence(s: SBOM, resolved_like: bool, workers: int = 12, limit: int = 1500) -> list:
+    """Evidence on the lock time from every component whose version is known or range-bounded (see vera.locktime)."""
+    comps = s.components[:limit]
+    # ranges the known components impose on each other: a resolved version is the newest one satisfying THEM
+    req_on: dict = {}
+    if resolved_like:
+        def reqs(c: Component):
+            idt = _comp_identity(c)
+            if not idt or idt[0] not in ("npm", "pypi") or not c.version or _needs_version(c):
+                return None
+            try:
+                return idt[0], registry.requirements(idt[0], idt[2], c.version, idt[1])
+            except Exception:
+                return None
+        with ThreadPoolExecutor(workers) as ex:
+            for r in ex.map(reqs, comps):
+                for dep, spec in (r[1] if r else []):
+                    if dep and spec:
+                        req_on.setdefault((r[0], registry.norm_pypi(dep) if r[0] == "pypi" else dep.lower()), set()).add(spec)
+
+    def one(c: Component):
+        idt = _comp_identity(c)
+        if not idt:
+            return None
+        pt, ns, nm = idt
+        eco = eco_of(pt)
+        vs = registry.package_versions(pt, nm, ns) or []
+        if c.version and not _needs_version(c):
+            if resolved_like and pt in ("npm", "pypi"):
+                # versions of a lockfile-derived SBOM were chosen by the resolver: v was the newest version allowed
+                key = (pt, registry.norm_pypi(nm) if pt == "pypi" else (f"{ns}/{nm}" if ns else nm).lower())
+                mine = [sp for sp in req_on.get(key, ()) if satisfies(c.version, sp, eco)]   # this copy's requirements
+                allowed = (lambda u: all(satisfies(u, sp, eco) for sp in mine)) if mine else None
+                w = locktime.release_window(vs, c.version, eco, _parse_ts, comparator(eco), is_prerelease, allowed)
+                if w:
+                    return locktime.Evidence(w[0], w[1], "window" if w[1] else "floor", c.key())
+            t = next((_parse_ts(x.get("published")) for x in vs if x["version"] == c.version), None)
+            return locktime.Evidence(t, None, "floor", c.key()) if t else None
+        d = _declared(c)
+        if not d or "${" in d:
+            return None
+        sat = [x for x in vs if x.get("published") and not is_prerelease(x["version"], eco) and satisfies(x["version"], d, eco)]
+        if not sat:
+            return None
+        lo = sort_versions([x["version"] for x in sat], eco)[0]
+        t = next((_parse_ts(x["published"]) for x in sat if x["version"] == lo), None)
+        return locktime.Evidence(t, None, "range", c.key()) if t else None
+
+    def safe(c):
+        try:
+            return one(c)
+        except Exception:
+            return None
+    with ThreadPoolExecutor(workers) as ex:
+        return [e for e in ex.map(safe, comps) if e]
+
+
+def _sibling_index(s: SBOM) -> dict:
+    """{(ptype, namespace): Counter(version)} over components whose exact version came with the SBOM."""
+    idx: dict = {}
+    for c in s.components:
+        idt = _comp_identity(c)
+        if not idt or not idt[1] or not c.version or _needs_version(c) or any(r.field == "version" for r in c.repairs):
+            continue
+        idx.setdefault((idt[0], idt[1].lower()), Counter())[c.version] += 1
+    return idx
+
+
+def _close_graph(s: SBOM, ts, cfg: VeraConfig, mu, gkw: dict, sib, kappa, majority) -> int:
+    nodes = []
+    for c in s.components:
+        idt = _comp_identity(c)
+        if idt and c.version and not _needs_version(c):
+            nodes.append((idt[0], idt[2], idt[1], c.version))
+    rec = closure(nodes, ts, mu, cfg.workers, temporal=cfg.use_temporal,
+                  gen={k: v for k, v in gkw.items() if k != "temporal"}, sibling_index=sib, kappa=kappa,
+                  markers=_v2(cfg, majority, "closure_markers"), optional=_v2(cfg, majority, "closure_optional"),
+                  ecosystems=tuple(_v2(cfg, majority, "closure_ecos")))
+    links = []
+    for r in rec:
+        cs = r["cands"]
+        comp = Component(name=r["name"], version=cs.mode, group=r["namespace"],
+                         purl=_make_purl(r["ptype"], r["namespace"], r["name"], cs.mode),
+                         bom_ref=f"vera-{len(s.components)}")
+        comp.candidates = dict(cs.dist) if len(cs.dist) > 1 else {}
+        spec = ", ".join(x for x in r["specs"][:3] if x) or "any version"
+        comp.repairs.append(Repair("component", None, comp.purl, "closure",
+                                   [f"required ({spec}) by {r['via']}, which is in the SBOM (dependency closure)"] + cs.constraints,
+                                   cs.confidence))
+        s.components.append(comp)
+        links.append((comp.bom_ref, r["parents"]))
+    _link_parents(s, links)
+    return len(rec)
+
+
+def _complete_graph(s: SBOM, ts, cfg: VeraConfig, mu=120.0, gkw: dict | None = None, sib=None, kappa: float = 0.0) -> int:
     direct = []
     for c in s.components:
         idt = _comp_identity(c)
         if idt and c.version and not _needs_version(c):
             direct.append((idt[0], idt[2], idt[1], c.version))
-    rec = complete(direct, ts, mu, cfg.workers, temporal=cfg.use_temporal, t_floor=t_floor, floor_weight=fw)
+    gkw = dict(gkw or {})
+    rec = complete(direct, ts, mu, cfg.workers, temporal=gkw.pop("temporal", cfg.use_temporal),
+                   t_floor=gkw.pop("t_floor", None), floor_weight=gkw.pop("floor_weight", 1.0),
+                   gen=gkw, sibling_index=sib, kappa=kappa, dedupe=cfg.use_dedupe)
     have = set()
     for c in s.components:
         idt = _comp_identity(c)
@@ -473,7 +668,12 @@ def _complete_graph(s: SBOM, ts, cfg: VeraConfig, t_floor=None, mu=120.0, fw=1.0
         s.components.append(comp)
         links.append((comp.bom_ref, r.get("parents") or [r["via"]]))
         added += 1
-    # second pass: link every recovered node to all of its parents (parents may be recovered nodes themselves)
+    _link_parents(s, links)
+    return added
+
+
+def _link_parents(s: SBOM, links: list) -> None:
+    """link every recovered node to all of its parents (parents may be recovered nodes themselves)"""
     def full(c):
         idt = _comp_identity(c)
         if not idt:
@@ -493,7 +693,6 @@ def _complete_graph(s: SBOM, ts, cfg: VeraConfig, t_floor=None, mu=120.0, fw=1.0
             for pref in prefs[:1]:
                 if pref != ref and ref not in s.dependencies.setdefault(pref, []):
                     s.dependencies[pref].append(ref)
-    return added
 
 
 def _apply_agent(c: Component, res: dict, kind: str, ts, cfg: VeraConfig):

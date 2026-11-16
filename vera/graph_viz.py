@@ -99,6 +99,8 @@ def build_graph(s: SBOM, max_nodes: int = 300, only_vuln_paths: bool = False, mi
         for rp in c.repairs:
             if rp.field != "license":
                 tip.append(f"[{rp.method}] {rp.field}: {rp.old} → {rp.new} (conf {rp.confidence:.2f})")
+                if rp.field == "component" and rp.evidence:     # why a recovered component is believed to exist
+                    tip.append(f"   ↳ {rp.evidence[0][:110]}")
         if c.candidates:
             top = sorted(c.candidates.items(), key=lambda x: -x[1])[:4]
             tip.append("P(version): " + ", ".join(f"{v}={p:.2f}" for v, p in top))

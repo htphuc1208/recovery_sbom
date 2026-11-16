@@ -76,6 +76,8 @@ else:
         truth = sbom_io.load(upt.getvalue())
 
 st.sidebar.subheader("Cấu hình")
+is_v2 = st.sidebar.radio("Phiên bản thuật toán", ["VERA v2", "VERA v1"], horizontal=True,
+                         help="v2 = v1 + các thành phần đánh dấu (v2) bên dưới") == "VERA v2"
 use_llm = st.sidebar.toggle("Dùng LLM agent", value=True)
 model = st.sidebar.selectbox("Model", config.AGENT_MODELS, index=2, disabled=not use_llm)
 budget = st.sidebar.slider("Ngân sách agent (task/SBOM)", 0, 40, 10)
@@ -86,6 +88,13 @@ with st.sidebar.expander("Ablation"):
     use_graph = st.checkbox("Khôi phục transitive", True)
     use_vug = st.checkbox("Ưu tiên VUG", True)
     use_ver = st.checkbox("Verifier", True)
+    st.caption("Thành phần của v2")
+    D2 = VeraConfig()        # mặc định của v2 (đã chọn trên tập dev)
+    use_lock = st.checkbox("Suy luận thời điểm lock (v2)", D2.use_locktime, disabled=not is_v2)
+    use_sib = st.checkbox("Release-train: version anh em cùng namespace (v2)", D2.use_siblings, disabled=not is_v2)
+    use_dedupe = st.checkbox("npm dedupe (v2)", D2.use_dedupe, disabled=not is_v2)
+    use_closure = st.checkbox("Closure: tìm lại component bị xoá (v2)", D2.use_closure, disabled=not is_v2)
+    use_prop = st.checkbox("LLM đề xuất version có kiểm chứng (v2)", D2.use_llm_proposals, disabled=not is_v2)
 
 st.title("Khôi phục SBOM lỗi & tác động tới đánh giá lỗ hổng")
 if bad is None:
@@ -110,8 +119,10 @@ else:
     run_clicked = st.sidebar.button("▶ Chạy VERA", type="primary")
     if run_clicked or st.session_state.get("rep_key") == bad_key:
         if run_clicked or "rep" not in st.session_state:
-            cfg = VeraConfig(model=model, use_llm=use_llm, budget=budget, use_temporal=use_temporal, use_anchor=use_anchor,
-                             use_coconstraints=use_co, use_graph=use_graph, use_vug=use_vug, use_verifier=use_ver)
+            common = dict(model=model, use_llm=use_llm, budget=budget, use_temporal=use_temporal, use_anchor=use_anchor,
+                          use_coconstraints=use_co, use_graph=use_graph, use_vug=use_vug, use_verifier=use_ver)
+            cfg = VeraConfig(**common, use_locktime=use_lock, use_siblings=use_sib, use_dedupe=use_dedupe,
+                             use_closure=use_closure, use_llm_proposals=use_prop) if is_v2 else VeraConfig.v1(**common)
             with st.spinner("Đang khôi phục (tra registry, deps.dev, OSV, LLM agent)..."):
                 st.session_state["rep"] = repair(bad, cfg)
                 st.session_state["rep_key"] = bad_key
@@ -137,6 +148,15 @@ else:
             if not df.empty:
                 meth = st.multiselect("Lọc theo phương pháp", sorted(df["phương pháp"].unique()), default=sorted(df["phương pháp"].unique()))
                 st.dataframe(df[df["phương pháp"].isin(meth)], use_container_width=True, height=380)
+            if rep.locktime and rep.locktime.get("curve"):
+                lt = rep.locktime
+                lo, hi = lt["ci80_days_before_ts"]
+                st.markdown("**Thời điểm lock suy ra từ toàn bộ SBOM (v2)**")
+                st.caption(f"Trung vị: {lt['median_days_before_ts']:.0f} ngày trước timestamp của SBOM · 80% trong khoảng "
+                           f"{lo:.0f}–{hi:.0f} ngày · {lt['n_evidence']} bằng chứng ({lt['n_window']} cửa sổ phát hành, "
+                           f"{lt['n_floor']} cận dưới từ version chính xác, {lt['n_range']} cận dưới từ range khai báo). "
+                           "Version còn thiếu được chọn theo phân phối này thay vì giả định mỗi component một cách độc lập.")
+                st.area_chart(pd.DataFrame(lt["curve"]).set_index("date")["prob"].rename("P(thời điểm lock)"), height=180)
             unc = [c for c in fixed.components if c.candidates]
             if unc:
                 sel = st.selectbox("Phân phối xác suất version (temporal resolver model)", [c.purl for c in unc])
@@ -167,11 +187,20 @@ else:
             if not rep.agent_traces:
                 st.info("Không có task nào cần LLM agent (hoặc LLM bị tắt).")
             st.caption(f"Tổng task: {rep.stats.get('tasks_total')} · task có giá trị VUG > 0: {rep.stats.get('tasks_positive_value')} · đã chạy: {rep.stats.get('agent_tasks')}")
+            if rep.stats.get("proposals_targets") is not None:
+                st.caption(f"LLM đề xuất version (v2): {rep.stats.get('proposals_proposed', 0)} đề xuất cho "
+                           f"{rep.stats.get('proposals_targets', 0)} component chưa chắc version · "
+                           f"{rep.stats.get('proposals_verified', 0)} qua kiểm chứng · {rep.stats.get('proposals_changed', 0)} làm đổi version")
             for tr in rep.agent_traces:
                 icon = "✅" if tr["accepted"] else "⛔"
                 with st.expander(f"{icon} [{tr['kind']}] {tr['component']} · VUG={tr['value']:.1f} · {tr['tool_calls']} tool call"):
                     st.write("Verifier:", tr["reason"])
-                    st.json(tr["proposal"] or {})
+                    if tr["kind"] == "proposal" and tr["proposal"]:
+                        a, b = st.columns(2)
+                        a.markdown("**Được chấp nhận**"); a.dataframe(pd.DataFrame(tr["proposal"]["accepted"]), use_container_width=True)
+                        b.markdown("**Bị verifier bác**"); b.dataframe(pd.DataFrame(tr["proposal"]["rejected"]), use_container_width=True)
+                    else:
+                        st.json(tr["proposal"] or {})
 
 
 
@@ -200,11 +229,11 @@ def render_graph_tab(bad, truth, bad_key):
     m[1].metric("Cạnh", stats.get("edges", 0))
     m[2].metric("Có lỗ hổng", stats.get("vulnerable", 0))
     m[3].metric("Được sửa", stats.get("repaired", 0))
-    m[4].metric("Khôi phục transitive", stats.get("recovered", 0))
+    m[4].metric("Component tìm lại", stats.get("recovered", 0))
     m[5].metric("Chưa quét được", stats.get("broken", 0))
     legend = " ".join(f"<span style='background:{COLORS[k]};padding:2px 8px;border-radius:8px;margin-right:6px'>{v}</span>"
                       for k, v in [("root", "SBOM gốc"), ("original", "giữ nguyên"), ("repaired", "được sửa"),
-                                   ("recovered", "khôi phục transitive"), ("broken", "chưa quét được")])
+                                   ("recovered", "tìm lại (transitive / closure)"), ("broken", "chưa quét được")])
     st.markdown(legend + "<span style='border:3px solid #D63031;padding:1px 8px;border-radius:8px'>viền đỏ = có lỗ hổng "
                 "(kích thước ∝ CVSS × xác suất)</span>", unsafe_allow_html=True)
     st.caption("Kéo/zoom để khám phá; di chuột lên node để xem PURL, sửa đổi, bằng chứng, phân phối version và lỗ hổng. "

@@ -1,0 +1,676 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-12T13:40:37+03:00",
+  "component": {
+   "type": "application",
+   "name": "usablica/intro.js",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "b0",
+   "name": "core",
+   "version": "^7.12.3",
+   "purl": "pkg:npm/%40babel/core",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@babel"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b1",
+   "name": "preset-env",
+   "version": "^7.20.2",
+   "purl": "pkg:npm/%40babel/preset-env",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@babel"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b2",
+   "name": "preset-typescript",
+   "version": "^7.21.0",
+   "purl": "pkg:npm/%40babel/preset-typescript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@babel"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b3",
+   "name": "plugin-commonjs",
+   "version": "^24.0.1",
+   "purl": "pkg:npm/%40rollup/plugin-commonjs",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@rollup"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b4",
+   "name": "plugin-json",
+   "version": "^6.0.0",
+   "purl": "pkg:npm/%40rollup/plugin-json",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@rollup"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b5",
+   "name": "plugin-node-resolve",
+   "version": "^15.0.1",
+   "purl": "pkg:npm/%40rollup/plugin-node-resolve",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@rollup"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b6",
+   "name": "plugin-typescript",
+   "version": "^11.1.2",
+   "purl": "pkg:npm/%40rollup/plugin-typescript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@rollup"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b7",
+   "name": "jest",
+   "version": "^29.4.2",
+   "purl": "pkg:npm/%40types/jest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b8",
+   "name": "jest-axe",
+   "version": "^3.5.9",
+   "purl": "pkg:npm/%40types/jest-axe",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b9",
+   "name": "node",
+   "version": "^20.4.9",
+   "purl": "pkg:npm/%40types/node",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b10",
+   "name": "autoprefixer",
+   "version": "^9.0.0",
+   "purl": "pkg:npm/autoprefixer",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b11",
+   "name": "babel-jest",
+   "version": "^29.2.2",
+   "purl": "pkg:npm/babel-jest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b12",
+   "name": "core-js",
+   "version": "^3.6.5",
+   "purl": "pkg:npm/core-js",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b13",
+   "name": "cypress",
+   "version": "^13.12.0",
+   "purl": "pkg:npm/cypress",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b14",
+   "name": "cypress-real-events",
+   "version": "^1.13.0",
+   "purl": "pkg:npm/cypress-real-events",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b15",
+   "name": "cypress-visual-regression",
+   "version": "^5.2.1",
+   "purl": "pkg:npm/cypress-visual-regression",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b16",
+   "name": "eslint",
+   "version": "^8.0.1",
+   "purl": "pkg:npm/eslint",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b17",
+   "name": "jest",
+   "version": "^29.7.0",
+   "purl": "pkg:npm/jest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b18",
+   "name": "jest-axe",
+   "version": "^10.0.0",
+   "purl": "pkg:npm/jest-axe",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b19",
+   "name": "jest-environment-jsdom",
+   "version": "^30.0.5",
+   "purl": "pkg:npm/jest-environment-jsdom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b20",
+   "name": "jest-extended",
+   "version": "^3.2.4",
+   "purl": "pkg:npm/jest-extended",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b21",
+   "name": "jsdom",
+   "version": "^21.1.1",
+   "purl": "pkg:npm/jsdom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b22",
+   "name": "lerna-changelog",
+   "version": "^2.1.0",
+   "purl": "pkg:npm/lerna-changelog",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b23",
+   "name": "minify",
+   "version": "^9.1.0",
+   "purl": "pkg:npm/minify",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b24",
+   "name": "npm-run-all",
+   "version": "^4.1.5",
+   "purl": "pkg:npm/npm-run-all",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b25",
+   "name": "postcss",
+   "version": "^8.4.21",
+   "purl": "pkg:npm/postcss",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b26",
+   "name": "postcss-clean",
+   "version": "^1.2.0",
+   "purl": "pkg:npm/postcss-clean",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b27",
+   "name": "postcss-normalize",
+   "version": "^8.0.1",
+   "purl": "pkg:npm/postcss-normalize",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b28",
+   "name": "prettier",
+   "version": "2.8.8",
+   "purl": "pkg:npm/prettier",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b29",
+   "name": "rimraf",
+   "version": "^3.0.2",
+   "purl": "pkg:npm/rimraf",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b30",
+   "name": "rollup",
+   "version": "^2.48.0",
+   "purl": "pkg:npm/rollup",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b31",
+   "name": "rollup-plugin-babel",
+   "version": "^4.4.0",
+   "purl": "pkg:npm/rollup-plugin-babel",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b32",
+   "name": "rollup-plugin-commonjs",
+   "version": "^10.1.0",
+   "purl": "pkg:npm/rollup-plugin-commonjs",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b33",
+   "name": "rollup-plugin-eslint",
+   "version": "^7.0.0",
+   "purl": "pkg:npm/rollup-plugin-eslint",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b34",
+   "name": "rollup-plugin-filesize",
+   "version": "^10.0.0",
+   "purl": "pkg:npm/rollup-plugin-filesize",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b35",
+   "name": "rollup-plugin-multi-entry",
+   "version": "^2.1.0",
+   "purl": "pkg:npm/rollup-plugin-multi-entry",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b36",
+   "name": "rollup-plugin-node-resolve",
+   "version": "^5.2.0",
+   "purl": "pkg:npm/rollup-plugin-node-resolve",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b37",
+   "name": "rollup-plugin-postcss",
+   "version": "^4.0.0",
+   "purl": "pkg:npm/rollup-plugin-postcss",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b38",
+   "name": "rollup-plugin-progress",
+   "version": "^1.1.2",
+   "purl": "pkg:npm/rollup-plugin-progress",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b39",
+   "name": "rollup-plugin-serve",
+   "version": "^1.1.1",
+   "purl": "pkg:npm/rollup-plugin-serve",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b40",
+   "name": "rollup-plugin-terser",
+   "version": "^7.0.2",
+   "purl": "pkg:npm/rollup-plugin-terser",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b41",
+   "name": "sass",
+   "version": "^1.101.0",
+   "purl": "pkg:npm/sass",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b42",
+   "name": "start-server-and-test",
+   "version": "^2.0.4",
+   "purl": "pkg:npm/start-server-and-test",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b43",
+   "name": "ts-jest",
+   "version": "^29.1.1",
+   "purl": "pkg:npm/ts-jest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b44",
+   "name": "tslib",
+   "version": "^2.6.0",
+   "purl": "pkg:npm/tslib",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b45",
+   "name": "typescript",
+   "version": "^5.1.6",
+   "purl": "pkg:npm/typescript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21",
+    "b22",
+    "b23",
+    "b24",
+    "b25",
+    "b26",
+    "b27",
+    "b28",
+    "b29",
+    "b30",
+    "b31",
+    "b32",
+    "b33",
+    "b34",
+    "b35",
+    "b36",
+    "b37",
+    "b38",
+    "b39",
+    "b40",
+    "b41",
+    "b42",
+    "b43",
+    "b44",
+    "b45"
+   ]
+  }
+ ]
+}

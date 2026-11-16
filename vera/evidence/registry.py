@@ -106,6 +106,68 @@ def requirements(ptype: str, name: str, version: str, namespace: str | None = No
     return out
 
 
+_NPM_NON_REGISTRY = ("npm:", "git", "http", "file:", "link:", "workspace:", "github:")
+_PY_ENVS: list[dict] | None = None
+
+
+def _py_envs(mode: str) -> list[dict]:
+    """Marker environments a lockfile has to cover. 'linux' = one CPython-on-Linux environment;
+    'universal' = what uv/poetry lock for: every mainstream platform and supported Python."""
+    global _PY_ENVS
+    if _PY_ENVS is None:
+        plats = [("linux", "Linux", "posix", "x86_64"), ("win32", "Windows", "nt", "AMD64"), ("darwin", "Darwin", "posix", "arm64")]
+        _PY_ENVS = [{"python_version": py, "python_full_version": py + ".0", "sys_platform": sp, "platform_system": ps,
+                     "os_name": on, "platform_machine": pm, "implementation_name": "cpython",
+                     "platform_python_implementation": "CPython", "implementation_version": py + ".0",
+                     "platform_release": "", "platform_version": "", "extra": ""}
+                    for py in ("3.12", "3.10", "3.13", "3.9") for sp, ps, on, pm in plats]
+    return _PY_ENVS[:1] if mode == "linux" else _PY_ENVS
+
+
+def direct_requirements(ptype: str, name: str, version: str, namespace: str | None = None, markers: str = "universal",
+                        optional: bool = True) -> list[tuple[str, str]]:
+    """What a resolver MUST install next to this exact package version (the dependency-closure rule)
+    -> [(dep_full_name, spec)]. Unlike `requirements`, environment markers are evaluated (PyPI), optional/platform
+    packages can be excluded (npm) and Maven uses the build's resolved direct dependencies."""
+    out: list[tuple[str, str]] = []
+    if ptype == "npm":
+        full = f"{namespace}/{name}" if namespace else name
+        j = get(f"https://registry.npmjs.org/{full.replace('/', '%2F')}/{quote(version)}") or {}
+        opt = set((j.get("optionalDependencies") or {}))
+        for k, v in (j.get("dependencies") or {}).items():
+            if not isinstance(v, str) or v.startswith(_NPM_NON_REGISTRY) or (not optional and k in opt):
+                continue
+            out.append((k, v))
+    elif ptype == "pypi":
+        from packaging.requirements import Requirement, InvalidRequirement
+        j = get(f"https://pypi.org/pypi/{quote(norm_pypi(name))}/{quote(version)}/json")
+        for r in ((j or {}).get("info", {}) or {}).get("requires_dist") or []:
+            try:
+                req = Requirement(r)
+            except InvalidRequirement:
+                continue
+            if req.url:
+                continue
+            if req.marker is not None:
+                if markers == "none":
+                    if "extra" in str(req.marker):
+                        continue
+                else:
+                    try:
+                        if not any(req.marker.evaluate(e) for e in _py_envs(markers)):
+                            continue
+                    except Exception:
+                        continue
+            out.append((norm_pypi(req.name), str(req.specifier)))
+    elif ptype == "maven":
+        g = resolved_dependencies(ptype, name, version, namespace) or {}
+        for n in g.get("nodes", []):
+            vk = n.get("versionKey") or {}
+            if n.get("relation") == "DIRECT" and vk.get("name") and vk.get("version"):
+                out.append((vk["name"], vk["version"]))
+    return out
+
+
 def search_by_hash(alg: str, value: str) -> list[dict]:
     """deps.dev hash query -> [{system,name,version}]"""
     alg = {"SHA-1": "SHA1", "SHA1": "SHA1", "SHA-256": "SHA256", "SHA256": "SHA256", "MD5": "MD5", "SHA-512": "SHA512"}.get(alg.upper())

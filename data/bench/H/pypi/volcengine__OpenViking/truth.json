@@ -1,0 +1,4116 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-15T02:47:26-08:00",
+  "component": {
+   "type": "application",
+   "name": "volcengine/OpenViking",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "c0",
+   "name": "agent-sandbox",
+   "version": "0.0.26",
+   "purl": "pkg:pypi/agent-sandbox@0.0.26",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6421fc4eb6144f10ddfdd2668c6644e132056eaeb6ab89d76a0b2e4bcf327a0a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c1",
+   "name": "aiohappyeyeballs",
+   "version": "2.6.1",
+   "purl": "pkg:pypi/aiohappyeyeballs@2.6.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f349ba8f4b75cb25c99c5c2d84e997e485204d2902a9597802b0371f09331fb8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c2",
+   "name": "aiohttp",
+   "version": "3.14.2",
+   "purl": "pkg:pypi/aiohttp@3.14.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ceb77c159b2b4c1a179b96a26af36bcaa68eb79c393ec4f569386a69d013cbe9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c3",
+   "name": "aiomysql",
+   "version": "0.3.2",
+   "purl": "pkg:pypi/aiomysql@0.3.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c82c5ba04137d7afd5c693a258bea8ead2aad77101668044143a991e04632eb2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c4",
+   "name": "aiosignal",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/aiosignal@1.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c5",
+   "name": "alabaster",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/alabaster@1.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c6",
+   "name": "annotated-doc",
+   "version": "0.0.4",
+   "purl": "pkg:pypi/annotated-doc@0.0.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "571ac1dc6991c450b25a9c2d84a3705e2ae7a53467b5d111c24fa8baabbed320"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c7",
+   "name": "annotated-types",
+   "version": "0.7.0",
+   "purl": "pkg:pypi/annotated-types@0.7.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c8",
+   "name": "anyio",
+   "version": "4.12.1",
+   "purl": "pkg:pypi/anyio@4.12.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c9",
+   "name": "appdirs",
+   "version": "1.4.4",
+   "purl": "pkg:pypi/appdirs@1.4.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a841dacd6b99318a741b166adb07e19ee71a274450e68237b4650ca1055ab128"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c10",
+   "name": "apscheduler",
+   "version": "3.11.2",
+   "purl": "pkg:pypi/apscheduler@3.11.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ce005177f741409db4e4dd40a7431b76feb856b9dd69d57e0da49d6715bfd26d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c11",
+   "name": "argon2-cffi",
+   "version": "25.1.0",
+   "purl": "pkg:pypi/argon2-cffi@25.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c12",
+   "name": "argon2-cffi-bindings",
+   "version": "25.1.0",
+   "purl": "pkg:pypi/argon2-cffi-bindings@25.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3d3f05610594151994ca9ccb3c771115bdb4daef161976a266f0dd8aa9996b8f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c13",
+   "name": "async-timeout",
+   "version": "5.0.1",
+   "purl": "pkg:pypi/async-timeout@5.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c14",
+   "name": "attrs",
+   "version": "25.4.0",
+   "purl": "pkg:pypi/attrs@25.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "adcf7e2a1fb3b36ac48d97835bb6d8ade15b8dcce26aba8bf1d14847b57a3373"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c15",
+   "name": "automat",
+   "version": "25.4.16",
+   "purl": "pkg:pypi/automat@25.4.16",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "04e9bce696a8d5671ee698005af6e5a9fa15354140a87f4870744604dcdd3ba1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c16",
+   "name": "babel",
+   "version": "2.18.0",
+   "purl": "pkg:pypi/babel@2.18.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e2b422b277c2b9a9630c1d7903c2a00d0830c409c59ac8cae9081c92f1aeba35"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c17",
+   "name": "backoff",
+   "version": "2.2.1",
+   "purl": "pkg:pypi/backoff@2.2.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "63579f9a0628e06278f7e47b7d7d5b6ce20dc65c5e96a6f3ca99a6adca0396e8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c18",
+   "name": "backports-asyncio-runner",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/backports-asyncio-runner@1.2.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0da0a936a8aeb554eccb426dc55af3ba63bcdc69fa1a600b5bb305413a4477b5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c19",
+   "name": "beautifulsoup4",
+   "version": "4.14.3",
+   "purl": "pkg:pypi/beautifulsoup4@4.14.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0918bfe44902e6ad8d57732ba310582e98da931428d231a5ecb9e7c703a735bb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c20",
+   "name": "bidict",
+   "version": "0.23.1",
+   "purl": "pkg:pypi/bidict@0.23.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5dae8d4d79b552a71cbabc7deb25dfe8ce710b17ff41711e13010ead2abfc3e5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c21",
+   "name": "boto3",
+   "version": "1.43.126",
+   "purl": "pkg:pypi/boto3@1.43.126",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "dd701a973b02a73930e546a6a15d13edbfbedc3180bb3d55b0a88678c284ccd6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c22",
+   "name": "botocore",
+   "version": "1.43.126",
+   "purl": "pkg:pypi/botocore@1.43.126",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2f2239a47025a2fa173cd145ab8803ac02b76114864bf5b66475ff1cb88e6b0a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c23",
+   "name": "build",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/build@1.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6a07c1b8eb6f2b311b96fcbdbce5dab5fe637ffda0fd83c9cac622e927501596"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c24",
+   "name": "cairocffi",
+   "version": "1.7.1",
+   "purl": "pkg:pypi/cairocffi@1.7.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9803a0e11f6c962f3b0ae2ec8ba6ae45e957a146a004697a1ac1bbf16b073b3f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c25",
+   "name": "cairosvg",
+   "version": "2.9.1",
+   "purl": "pkg:pypi/cairosvg@2.9.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f91c5628e834be024a0ed4544d76261cd84016a4c73bcdf26c386495825c05a1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c26",
+   "name": "certifi",
+   "version": "2026.10.23",
+   "purl": "pkg:pypi/certifi@2026.10.23",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c27",
+   "name": "cffi",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/cffi@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0cf2d91ecc3fcc0625c2c530fe004f82c110405f101548512cce44322fa8ac44"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c28",
+   "name": "chardet",
+   "version": "7.0.1",
+   "purl": "pkg:pypi/chardet@7.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8a8d87853c7f191029933307094a8896b087c2c436703281cb289a22aa4ae8bd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c29",
+   "name": "charset-normalizer",
+   "version": "3.4.5",
+   "purl": "pkg:pypi/charset-normalizer@3.4.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4167a621a9a1a986c73777dbc15d4b5eac8ac5c10393374109a343d4013ec765"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c30",
+   "name": "click",
+   "version": "8.1.8",
+   "purl": "pkg:pypi/click@8.1.8",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c31",
+   "name": "cmake",
+   "version": "4.2.3",
+   "purl": "pkg:pypi/cmake@4.2.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8604578dd087631b1c829315e78e6c81d9549708df2085c89722d5be6174a71f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c32",
+   "name": "colorama",
+   "version": "0.4.6",
+   "purl": "pkg:pypi/colorama@0.4.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c33",
+   "name": "constantly",
+   "version": "23.10.4",
+   "purl": "pkg:pypi/constantly@23.10.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3fd9b4d1c3dc1ec9757f3c52aef7e53ad9323dbe39f51dfd4c43853b68dfa3f9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c34",
+   "name": "courlan",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/courlan@1.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ad1dbdefd912ca7238d4607dc855df5df097f56bac175dd662c84eed3802f49e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c35",
+   "name": "coverage",
+   "version": "7.13.4",
+   "purl": "pkg:pypi/coverage@7.13.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0fc31c787a84f8cd6027eba44010517020e0d18487064cd3d8968941856d1415"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c36",
+   "name": "croniter",
+   "version": "6.0.0",
+   "purl": "pkg:pypi/croniter@6.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2f878c3856f17896979b2a4379ba1f09c83e374931ea15cc835c5dd2eee9b368"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c37",
+   "name": "cryptography",
+   "version": "49.0.0",
+   "purl": "pkg:pypi/cryptography@49.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "966fe0e9c67490071f14c0d2b1cb2dfb3023c5ce39457343931415f08382f2db"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c38",
+   "name": "cssselect",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/cssselect@1.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c0ec5c0191c8ee39fcc8afc1540331d8b55b0183478c50e9c8a79d44dbceb1d8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c39",
+   "name": "cssselect2",
+   "version": "0.10.1",
+   "purl": "pkg:pypi/cssselect2@0.10.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "25cc4494d55985d6a6da359be48da6ce98c28dcbafa2314c383ace3fc32ec868"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c40",
+   "name": "dataclasses-json",
+   "version": "0.6.7",
+   "purl": "pkg:pypi/dataclasses-json@0.6.7",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0dbf33f26c8d5305befd61b39d2b3414e8a407bedc2834dea9b8d642666fb40a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c41",
+   "name": "datasets",
+   "version": "4.6.1",
+   "purl": "pkg:pypi/datasets@4.6.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f53228e6dadc9f837037b1bf3051d7d8c054abbb3eb29f1f022926e08090e0da"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c42",
+   "name": "dateparser",
+   "version": "1.4.1",
+   "purl": "pkg:pypi/dateparser@1.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f25d4e051a84be27a35bd297e3e1dc59ff78373701b89be352ba80372d22d0d0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c43",
+   "name": "ddgs",
+   "version": "9.11.3",
+   "purl": "pkg:pypi/ddgs@9.11.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "596d656d00219b4748d839de1fa9a9c3eb5dd36db07365331f7526201115f18a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c44",
+   "name": "decorator",
+   "version": "5.2.1",
+   "purl": "pkg:pypi/decorator@5.2.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d316bb415a2d9e2d2b3abcc4084c6502fc09240e292cd76a76afc106a1c8e04a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c45",
+   "name": "defusedxml",
+   "version": "0.7.1",
+   "purl": "pkg:pypi/defusedxml@0.7.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c46",
+   "name": "diff-match-patch",
+   "version": "20241021",
+   "purl": "pkg:pypi/diff-match-patch@20241021",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "93cea333fb8b2bc0d181b0de5e16df50dd344ce64828226bda07728818936782"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c47",
+   "name": "dill",
+   "version": "0.4.0",
+   "purl": "pkg:pypi/dill@0.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "44f54bf6412c2c8464c14e8243eb163690a9800dbe2c367330883b19c7561049"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c48",
+   "name": "dingtalk-stream",
+   "version": "0.24.3",
+   "purl": "pkg:pypi/dingtalk-stream@0.24.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2160403656985962878bf60cdf5adf41619f21067348e06f07a7c7eebf5943ad"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c49",
+   "name": "diskcache",
+   "version": "5.6.3",
+   "purl": "pkg:pypi/diskcache@5.6.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c50",
+   "name": "distro",
+   "version": "1.9.0",
+   "purl": "pkg:pypi/distro@1.9.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c51",
+   "name": "docker",
+   "version": "7.1.0",
+   "purl": "pkg:pypi/docker@7.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c96b93b7f0a746f9e77d325bcfb87422a3d8bd4f03136ae8a85b37f1898d5fc0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c52",
+   "name": "docutils",
+   "version": "0.21.2",
+   "purl": "pkg:pypi/docutils@0.21.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c53",
+   "name": "docutils",
+   "version": "0.22.4",
+   "purl": "pkg:pypi/docutils@0.22.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d0013f540772d1420576855455d050a2180186c91c15779301ac2ccb3eeb68de"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c54",
+   "name": "durationpy",
+   "version": "0.10",
+   "purl": "pkg:pypi/durationpy@0.10",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3b41e1b601234296b4fb368338fdcd3e13e0b4fb5b67345948f4f2bf9868b286"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c55",
+   "name": "ecdsa",
+   "version": "0.19.2",
+   "purl": "pkg:pypi/ecdsa@0.19.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "840f5dc5e375c68f36c1a7a5b9caad28f95daa65185c9253c0c08dd952bb7399"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c56",
+   "name": "exceptiongroup",
+   "version": "1.3.1",
+   "purl": "pkg:pypi/exceptiongroup@1.3.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a7a39a3bd276781e98394987d3a5701d0c4edffb633bb7a5144577f82c773598"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c57",
+   "name": "execnet",
+   "version": "2.1.2",
+   "purl": "pkg:pypi/execnet@2.1.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "67fba928dd5a544b783f6056f449e5e3931a5c378b128bc18501f7ea79e296ec"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c58",
+   "name": "fakeredis",
+   "version": "2.40.0",
+   "purl": "pkg:pypi/fakeredis@2.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b155ef2442134372eb1cc5664cf5638ccbe0a6dde9d1942153708e2782f315c9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c59",
+   "name": "fastapi",
+   "version": "0.135.1",
+   "purl": "pkg:pypi/fastapi@0.135.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "46e2fc5745924b7c840f71ddd277382af29ce1cdb7d5eab5bf697e3fb9999c9e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c60",
+   "name": "fastuuid",
+   "version": "0.14.0",
+   "purl": "pkg:pypi/fastuuid@0.14.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6e6243d40f6c793c3e2ee14c13769e341b90be5ef0c23c82fa6515a96145181a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c61",
+   "name": "feedparser",
+   "version": "6.0.12",
+   "purl": "pkg:pypi/feedparser@6.0.12",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6bbff10f5a52662c00a2e3f86a38928c37c48f77b3c511aedcd51de933549324"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c62",
+   "name": "filelock",
+   "version": "3.25.0",
+   "purl": "pkg:pypi/filelock@3.25.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5ccf8069f7948f494968fc0713c10e5c182a9c9d9eef3a636307a20c2490f047"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c63",
+   "name": "firecrawl-anydoc",
+   "version": "0.2.4",
+   "purl": "pkg:pypi/firecrawl-anydoc@0.2.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e3745a8b108d6575beafd37bcefe52e3f6c7ab44138e05cbdf4c6adf63caba84"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c64",
+   "name": "frozenlist",
+   "version": "1.8.0",
+   "purl": "pkg:pypi/frozenlist@1.8.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b37f6d31b3dcea7deb5e9696e529a6aa4a898adc33db82da12e4c60a7c4d2011"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c65",
+   "name": "fsspec",
+   "version": "2026.2.0",
+   "purl": "pkg:pypi/fsspec@2026.2.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "98de475b5cb3bd66bedd5c4679e87b4fdfe1a3bf4d707b151b3c07e58c9a2437"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c66",
+   "name": "fusepy",
+   "version": "3.0.1",
+   "purl": "pkg:pypi/fusepy@3.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "72ff783ec2f43de3ab394e3f7457605bf04c8cf288a2f4068b4cde141d4ee6bd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c67",
+   "name": "google",
+   "version": "3.0.0",
+   "purl": "pkg:pypi/google@3.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "889cf695f84e4ae2c55fbc0cfdaf4c1e729417fa52ab1db0485202ba173e4935"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c68",
+   "name": "google-auth",
+   "version": "2.49.1",
+   "purl": "pkg:pypi/google-auth@2.49.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "195ebe3dca18eddd1b3db5edc5189b76c13e96f29e73043b923ebcf3f1a860f7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c69",
+   "name": "google-genai",
+   "version": "1.68.0",
+   "purl": "pkg:pypi/google-genai@1.68.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a1bc9919c0e2ea2907d1e319b65471d3d6d58c54822039a249fe1323e4178d15"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c70",
+   "name": "googleapis-common-protos",
+   "version": "1.73.0",
+   "purl": "pkg:pypi/googleapis-common-protos@1.73.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "dfdaaa2e860f242046be561e6d6cb5c5f1541ae02cfbcb034371aadb2942b4e8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c71",
+   "name": "greenlet",
+   "version": "3.3.2",
+   "purl": "pkg:pypi/greenlet@3.3.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9bc885b89709d901859cf95179ec9f6bb67a3d2bb1f0e88456461bd4b7f8fd0d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c72",
+   "name": "grep-ast",
+   "version": "0.9.0",
+   "purl": "pkg:pypi/grep-ast@0.9.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a3973dca99f1abc026a01bbbc70e00a63860c8ff94a56182ff18b089836826d7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c73",
+   "name": "grpcio",
+   "version": "1.80.0",
+   "purl": "pkg:pypi/grpcio@1.80.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "886457a7768e408cdce226ad1ca67d2958917d306523a0e21e1a2fdaa75c9c9c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c74",
+   "name": "h11",
+   "version": "0.16.0",
+   "purl": "pkg:pypi/h11@0.16.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c75",
+   "name": "h2",
+   "version": "4.4.1",
+   "purl": "pkg:pypi/h2@4.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0e25f1462b23c9cb82d9eb02e28bc706dac2a68cb457c6a0d74d63c8a2a5d0e6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c76",
+   "name": "hf-xet",
+   "version": "1.3.2",
+   "purl": "pkg:pypi/hf-xet@1.3.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "335a8f36c55fd35a92d0062f4e9201b4015057e62747b7e7001ffb203c0ee1d2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c77",
+   "name": "hpack",
+   "version": "4.2.0",
+   "purl": "pkg:pypi/hpack@4.2.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "858ac0b02280fa582b5080d68db0899c62a80375e0e5413a74970c5e518b6986"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c78",
+   "name": "html2text",
+   "version": "2025.4.15",
+   "purl": "pkg:pypi/html2text@2025.4.15",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "00569167ffdab3d7767a4cdf589b7f57e777a5ed28d12907d8c58769ec734acc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c79",
+   "name": "htmldate",
+   "version": "1.10.0",
+   "purl": "pkg:pypi/htmldate@1.10.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9211dae35ab94147c8ed9e5fc2c9287a5cf31d2394cb7857e7f5dd814eb2aad6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c80",
+   "name": "httpcore",
+   "version": "1.0.9",
+   "purl": "pkg:pypi/httpcore@1.0.9",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c81",
+   "name": "httptools",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/httptools@0.8.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bf3b6f807c8541503cecfbb8a8dffb385640d0d96102f3d112aa8740f9b7c826"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c82",
+   "name": "httpx",
+   "version": "0.28.1",
+   "purl": "pkg:pypi/httpx@0.28.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c83",
+   "name": "httpx-sse",
+   "version": "0.4.3",
+   "purl": "pkg:pypi/httpx-sse@0.4.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0ac1c9fe3c0afad2e0ebb25a934a59f4c7823b60792691f779fad2c5568830fc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c84",
+   "name": "huggingface-hub",
+   "version": "1.6.0",
+   "purl": "pkg:pypi/huggingface-hub@1.6.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ef40e2d5cb85e48b2c067020fa5142168342d5108a1b267478ed384ecbf18961"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c85",
+   "name": "hvac",
+   "version": "2.4.0",
+   "purl": "pkg:pypi/hvac@2.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "008db5efd8c2f77bd37d2368ea5f713edceae1c65f11fd608393179478649e0f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c86",
+   "name": "hyperframe",
+   "version": "6.1.0",
+   "purl": "pkg:pypi/hyperframe@6.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b03380493a519fce58ea5af42e4a42317bf9bd425596f7a0835ffce80f1a42e5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c87",
+   "name": "hyperlink",
+   "version": "21.0.0",
+   "purl": "pkg:pypi/hyperlink@21.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e6b14c37ecb73e89c77d78cdb4c2cc8f3fb59a885c5b3f819ff4ed80f25af1b4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c88",
+   "name": "idna",
+   "version": "3.11",
+   "purl": "pkg:pypi/idna@3.11",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c89",
+   "name": "imagesize",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/imagesize@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5667c5bbb57ab3f1fa4bc366f4fbc971db3d5ed011fd2715fd8001f782718d96"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c90",
+   "name": "importlib-metadata",
+   "version": "8.5.0",
+   "purl": "pkg:pypi/importlib-metadata@8.5.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "45e54197d28b7a7f1559e60b95e7c567032b602131fbd588f1497f47880aa68b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c91",
+   "name": "incremental",
+   "version": "24.11.0",
+   "purl": "pkg:pypi/incremental@24.11.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a34450716b1c4341fe6676a0598e88a39e04189f4dce5dc96f656e040baa10b3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c92",
+   "name": "iniconfig",
+   "version": "2.3.0",
+   "purl": "pkg:pypi/iniconfig@2.3.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c93",
+   "name": "itemadapter",
+   "version": "0.13.1",
+   "purl": "pkg:pypi/itemadapter@0.13.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f3c6b1babb4fb6cca4aa9061ef0b0c25c783c24a571c30e3667e7bcfea41815b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c94",
+   "name": "itemloaders",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/itemloaders@1.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "202b6f855299b4cadfdf78bb93a6cf977899e3c40c4c54524e120a444e65b5ac"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c95",
+   "name": "jinja2",
+   "version": "3.1.6",
+   "purl": "pkg:pypi/jinja2@3.1.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c96",
+   "name": "jiter",
+   "version": "0.13.0",
+   "purl": "pkg:pypi/jiter@0.13.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2ffc63785fd6c7977defe49b9824ae6ce2b2e2b77ce539bdaf006c26da06342e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c97",
+   "name": "jmespath",
+   "version": "1.1.0",
+   "purl": "pkg:pypi/jmespath@1.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c98",
+   "name": "json-repair",
+   "version": "0.58.5",
+   "purl": "pkg:pypi/json-repair@0.58.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "16f65addc58d8e0b2b8514e3f6ea9ff568267ce94ead95f4faf90e40dd35d526"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c99",
+   "name": "jsonpatch",
+   "version": "1.33",
+   "purl": "pkg:pypi/jsonpatch@1.33",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0ae28c0cd062bbd8b8ecc26d7d164fbbea9652a1a3693f3b956c1eae5145dade"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c100",
+   "name": "jsonpointer",
+   "version": "3.0.0",
+   "purl": "pkg:pypi/jsonpointer@3.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "13e088adc14fca8b6aa8177c044e12701e6ad4b28ff10e65f2267a90109c9942"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c101",
+   "name": "jsonschema",
+   "version": "4.23.0",
+   "purl": "pkg:pypi/jsonschema@4.23.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c102",
+   "name": "jsonschema-specifications",
+   "version": "2025.9.1",
+   "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c103",
+   "name": "justext",
+   "version": "3.0.2",
+   "purl": "pkg:pypi/justext@3.0.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "62b1c562b15c3c6265e121cc070874243a443bfd53060e869393f09d6b6cc9a7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c104",
+   "name": "kafka-python",
+   "version": "3.0.12",
+   "purl": "pkg:pypi/kafka-python@3.0.12",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "67add72052e3ad0c37ed9963ebe2b1696adc7f063c64eaf19862c21b69a64a18"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c105",
+   "name": "kubernetes",
+   "version": "35.0.0",
+   "purl": "pkg:pypi/kubernetes@35.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "39e2b33b46e5834ef6c3985ebfe2047ab39135d41de51ce7641a7ca5b372a13d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c106",
+   "name": "langchain",
+   "version": "1.2.10",
+   "purl": "pkg:pypi/langchain@1.2.10",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e07a377204451fffaed88276b8193e894893b1003e25c5bca6539288ccca3698"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c107",
+   "name": "langchain-classic",
+   "version": "1.0.2",
+   "purl": "pkg:pypi/langchain-classic@1.0.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ae3480f488d2cf778f75e59ce0316b336fe2bcd4f8828aeb1aef1e2f26987d7f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c108",
+   "name": "langchain-community",
+   "version": "0.3.31",
+   "purl": "pkg:pypi/langchain-community@0.3.31",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1c727e3ebbacd4d891b07bd440647668001cea3e39cbe732499ad655ec5cb569"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c109",
+   "name": "langchain-community",
+   "version": "0.4.1",
+   "purl": "pkg:pypi/langchain-community@0.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2135abb2c7748a35c84613108f7ebf30f8505b18c3c18305ffaecfc7651f6c6a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c110",
+   "name": "langchain-core",
+   "version": "1.2.17",
+   "purl": "pkg:pypi/langchain-core@1.2.17",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bf6bd6ce503874e9c2da1669a69383e967c3de1ea808921d19a9a6bff1a9fbbe"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c111",
+   "name": "langchain-openai",
+   "version": "1.1.10",
+   "purl": "pkg:pypi/langchain-openai@1.1.10",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d91b2c09e9fbc70f7af45345d3aa477744962d41c73a029beb46b4f83b824827"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c112",
+   "name": "langchain-text-splitters",
+   "version": "1.1.1",
+   "purl": "pkg:pypi/langchain-text-splitters@1.1.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5ed0d7bf314ba925041e7d7d17cd8b10f688300d5415fb26c29442f061e329dc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c113",
+   "name": "langfuse",
+   "version": "3.14.5",
+   "purl": "pkg:pypi/langfuse@3.14.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5054b1c705ec69bce2d7077ce7419727ac629159428da013790979ca9cae77d5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c114",
+   "name": "langgraph",
+   "version": "1.0.10",
+   "purl": "pkg:pypi/langgraph@1.0.10",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7c298bef4f6ea292fcf9824d6088fe41a6727e2904ad6066f240c4095af12247"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c115",
+   "name": "langgraph-checkpoint",
+   "version": "4.0.1",
+   "purl": "pkg:pypi/langgraph-checkpoint@4.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e3adcd7a0e0166f3b48b8cf508ce0ea366e7420b5a73aa81289888727769b034"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c116",
+   "name": "langgraph-prebuilt",
+   "version": "1.0.8",
+   "purl": "pkg:pypi/langgraph-prebuilt@1.0.8",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d16a731e591ba4470f3e313a319c7eee7dbc40895bcf15c821f985a3522a7ce0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c117",
+   "name": "langgraph-sdk",
+   "version": "0.3.9",
+   "purl": "pkg:pypi/langgraph-sdk@0.3.9",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "94654294250c920789b6ed0d8a70c0117fed5736b61efc24ff647157359453c5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c118",
+   "name": "langsmith",
+   "version": "0.7.14",
+   "purl": "pkg:pypi/langsmith@0.7.14",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "754dcb474a3f3f83cfefbd9694b897bce2a1a0b412bf75e256f85a64206ddcb7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c119",
+   "name": "lark-oapi",
+   "version": "1.5.3",
+   "purl": "pkg:pypi/lark-oapi@1.5.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fda6b32bb38d21b6bdaae94979c600b94c7c521e985adade63a54e4b3e20cc36"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c120",
+   "name": "librt",
+   "version": "0.8.1",
+   "purl": "pkg:pypi/librt@0.8.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "81fd938344fecb9373ba1b155968c8a329491d2ce38e7ddb76f30ffb938f12dc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c121",
+   "name": "litellm",
+   "version": "1.103.10",
+   "purl": "pkg:pypi/litellm@1.103.10",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0085bb61fdb321ce17014eac697d8d7513f36e6681d490af845e8d8b9af8e613"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c122",
+   "name": "llama-cpp-python",
+   "version": "0.3.21",
+   "purl": "pkg:pypi/llama-cpp-python@0.3.21",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "533636e23953d1efcf16ddf5862d963405e4bc0bccfc04ba90e9ee7afefefa75"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c123",
+   "name": "loguru",
+   "version": "0.7.3",
+   "purl": "pkg:pypi/loguru@0.7.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "31a33c10c8e1e10422bfd431aeb5d351c7cf7fa671e3c4df004162264b28220c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c124",
+   "name": "lupa",
+   "version": "2.8",
+   "purl": "pkg:pypi/lupa@2.8",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c2a5fd15dc62374e1661a55f01744c9ec1c56f291ba4a0749d3af2174556e78f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c125",
+   "name": "lxml",
+   "version": "6.1.1",
+   "purl": "pkg:pypi/lxml@6.1.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "09dd5b7075dc2f7709654a46543ba1ea3c2e217b2ed8fbd413a8a945a0f40f60"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c126",
+   "name": "lxml-html-clean",
+   "version": "0.4.4",
+   "purl": "pkg:pypi/lxml-html-clean@0.4.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ce2ef506614ecb85ee1c5fe0a2aa45b06a19514ec7949e9c8f34f06925cfabcb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c127",
+   "name": "markdown-it-py",
+   "version": "3.0.0",
+   "purl": "pkg:pypi/markdown-it-py@3.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c128",
+   "name": "markdown-it-py",
+   "version": "4.0.0",
+   "purl": "pkg:pypi/markdown-it-py@4.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "87327c59b172c5011896038353a81343b6754500a08cd7a4973bb48c6d578147"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c129",
+   "name": "markupsafe",
+   "version": "3.0.3",
+   "purl": "pkg:pypi/markupsafe@3.0.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2f981d352f04553a7171b8e44369f2af4055f888dfb147d55e42d29e29e74559"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c130",
+   "name": "marshmallow",
+   "version": "3.26.2",
+   "purl": "pkg:pypi/marshmallow@3.26.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "013fa8a3c4c276c24d26d84ce934dc964e2aa794345a0f8c7e5a7191482c8a73"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c131",
+   "name": "mcp",
+   "version": "1.27.0",
+   "purl": "pkg:pypi/mcp@1.27.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5ce1fa81614958e267b21fb2aa34e0aea8e2c6ede60d52aba45fd47246b4d741"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c132",
+   "name": "mdit-py-plugins",
+   "version": "0.5.0",
+   "purl": "pkg:pypi/mdit-py-plugins@0.5.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "07a08422fc1936a5d26d146759e9155ea466e842f5ab2f7d2266dd084c8dab1f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c133",
+   "name": "mdurl",
+   "version": "0.1.2",
+   "purl": "pkg:pypi/mdurl@0.1.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c134",
+   "name": "msgpack",
+   "version": "1.1.2",
+   "purl": "pkg:pypi/msgpack@1.1.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0051fffef5a37ca2cd16978ae4f0aef92f164df86823871b5162812bebecd8e2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c135",
+   "name": "multidict",
+   "version": "6.7.1",
+   "purl": "pkg:pypi/multidict@6.7.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c93c3db7ea657dd4637d57e74ab73de31bccefe144d3d4ce370052035bc85fb5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c136",
+   "name": "multiprocess",
+   "version": "0.70.18",
+   "purl": "pkg:pypi/multiprocess@0.70.18",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "25d4012dcaaf66b9e8e955f58482b42910c2ee526d532844d8bcf661bbc604df"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c137",
+   "name": "mypy",
+   "version": "1.19.1",
+   "purl": "pkg:pypi/mypy@1.19.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5f05aa3d375b385734388e844bc01733bd33c644ab48e9684faa54e5389775ec"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c138",
+   "name": "mypy-extensions",
+   "version": "1.1.0",
+   "purl": "pkg:pypi/mypy-extensions@1.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1be4cccdb0f2482337c4743e60421de3a356cd97508abadd57d47403e94f5505"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c139",
+   "name": "myst-parser",
+   "version": "4.0.1",
+   "purl": "pkg:pypi/myst-parser@4.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9134e88959ec3b5780aedf8a99680ea242869d012e8821db3126d427edc9c95d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c140",
+   "name": "myst-parser",
+   "version": "5.0.0",
+   "purl": "pkg:pypi/myst-parser@5.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ab31e516024918296e169139072b81592336f2fef55b8986aa31c9f04b5f7211"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c141",
+   "name": "nest-asyncio",
+   "version": "1.6.0",
+   "purl": "pkg:pypi/nest-asyncio@1.6.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "87af6efd6b5e897c81050477ef65c62e2b2f35d51703cae01aff2905b1852e1c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c142",
+   "name": "numpy",
+   "version": "2.2.6",
+   "purl": "pkg:pypi/numpy@2.2.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b412caa66f72040e6d268491a59f2c43bf03eb6c96dd8f0307829feb7fa2b6fb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c143",
+   "name": "numpy",
+   "version": "2.4.3",
+   "purl": "pkg:pypi/numpy@2.4.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "33b3bf58ee84b172c067f56aeadc7ee9ab6de69c5e800ab5b10295d54c581adb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c144",
+   "name": "oauthlib",
+   "version": "3.3.1",
+   "purl": "pkg:pypi/oauthlib@3.3.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "88119c938d2b8fb88561af5f6ee0eec8cc8d552b7bb1f712743136eb7523b7a1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c145",
+   "name": "openai",
+   "version": "2.24.0",
+   "purl": "pkg:pypi/openai@2.24.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fed30480d7d6c884303287bde864980a4b137b60553ffbcf9ab4a233b7a73d94"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c146",
+   "name": "opencode-ai",
+   "version": "0.1.0a36",
+   "purl": "pkg:pypi/opencode-ai@0.1.0a36",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "73bce046ec3d841dadb31bed658a5049f25cf0c2e3ebda2e2d1ff37d792ea1b5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c147",
+   "name": "opensandbox",
+   "version": "0.1.5",
+   "purl": "pkg:pypi/opensandbox@0.1.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f21d2f45c88695c341067e3b932a71bae220e5260c06cfeb7a6f0e2e8c0677e0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c148",
+   "name": "opensandbox-server",
+   "version": "0.1.6",
+   "purl": "pkg:pypi/opensandbox-server@0.1.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ee77a30db083c97e4408c0d0efc09cd675ee84ba4b5963b84207388dc7823a9d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c149",
+   "name": "opentelemetry-api",
+   "version": "1.40.0",
+   "purl": "pkg:pypi/opentelemetry-api@1.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "82dd69331ae74b06f6a874704be0cfaa49a1650e1537d4a813b86ecef7d0ecf9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c150",
+   "name": "opentelemetry-exporter-otlp-proto-common",
+   "version": "1.40.0",
+   "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-common@1.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7081ff453835a82417bf38dccf122c827c3cbc94f2079b03bba02a3165f25149"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c151",
+   "name": "opentelemetry-exporter-otlp-proto-grpc",
+   "version": "1.40.0",
+   "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-grpc@1.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2aa0ca53483fe0cf6405087a7491472b70335bc5c7944378a0a8e72e86995c52"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c152",
+   "name": "opentelemetry-exporter-otlp-proto-http",
+   "version": "1.40.0",
+   "purl": "pkg:pypi/opentelemetry-exporter-otlp-proto-http@1.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a8d1dab28f504c5d96577d6509f80a8150e44e8f45f82cdbe0e34c99ab040069"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c153",
+   "name": "opentelemetry-instrumentation",
+   "version": "0.61b0",
+   "purl": "pkg:pypi/opentelemetry-instrumentation@0.61b0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "92a93a280e69788e8f88391247cc530fd81f16f2b011979d4d6398f805cfbc63"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c154",
+   "name": "opentelemetry-instrumentation-asyncio",
+   "version": "0.61b0",
+   "purl": "pkg:pypi/opentelemetry-instrumentation-asyncio@0.61b0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "43273d5b74880b06c5a766f779fa480a50fc5a09a7c81468a60457b794e3f3cd"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c155",
+   "name": "opentelemetry-proto",
+   "version": "1.40.0",
+   "purl": "pkg:pypi/opentelemetry-proto@1.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "266c4385d88923a23d63e353e9761af0f47a6ed0d486979777fe4de59dc9b25f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c156",
+   "name": "opentelemetry-sdk",
+   "version": "1.40.0",
+   "purl": "pkg:pypi/opentelemetry-sdk@1.40.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "787d2154a71f4b3d81f20524a8ce061b7db667d24e46753f32a7bc48f1c1f3f1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c157",
+   "name": "opentelemetry-semantic-conventions",
+   "version": "0.61b0",
+   "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.61b0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fa530a96be229795f8cef353739b618148b0fe2b4b3f005e60e262926c4d38e2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c158",
+   "name": "openviking-sdk",
+   "version": "0.1.17",
+   "purl": "pkg:pypi/openviking-sdk@0.1.17",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9bd2b4df917d8d807876b10acee3cc69d4ce7d292bb3b0ac44379a6ed959d205"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c159",
+   "name": "orjson",
+   "version": "3.11.7",
+   "purl": "pkg:pypi/orjson@3.11.7",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a02c833f38f36546ba65a452127633afce4cf0dd7296b753d3bb54e55e5c0174"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c160",
+   "name": "ormsgpack",
+   "version": "1.12.2",
+   "purl": "pkg:pypi/ormsgpack@1.12.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c1429217f8f4d7fcb053523bbbac6bed5e981af0b85ba616e6df7cce53c19657"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c161",
+   "name": "packaging",
+   "version": "25.0",
+   "purl": "pkg:pypi/packaging@25.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c162",
+   "name": "pandas",
+   "version": "2.3.3",
+   "purl": "pkg:pypi/pandas@2.3.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "376c6446ae31770764215a6c937f72d917f214b43560603cd60da6408f183b6c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c163",
+   "name": "pandas",
+   "version": "3.0.1",
+   "purl": "pkg:pypi/pandas@3.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "de09668c1bf3b925c07e5762291602f0d789eca1b3a781f99c1c78f6cac0e7ea"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c164",
+   "name": "parsel",
+   "version": "1.11.0",
+   "purl": "pkg:pypi/parsel@1.11.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bda82575df1774dd64e1c1396163f3cadb3e383e0f8080d43d45fa6705355daa"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c165",
+   "name": "pathspec",
+   "version": "1.1.1",
+   "purl": "pkg:pypi/pathspec@1.1.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c166",
+   "name": "pdfminer-six",
+   "version": "20251230",
+   "purl": "pkg:pypi/pdfminer-six@20251230",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9ff2e3466a7dfc6de6fd779478850b6b7c2d9e9405aa2a5869376a822771f485"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c167",
+   "name": "pdfplumber",
+   "version": "0.11.9",
+   "purl": "pkg:pypi/pdfplumber@0.11.9",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "33ec5580959ba524e9100138746e090879504c42955df1b8a997604dd326c443"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c168",
+   "name": "pillow",
+   "version": "12.1.1",
+   "purl": "pkg:pypi/pillow@12.1.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1f1625b72740fdda5d77b4def688eb8fd6490975d06b909fd19f13f391e077e0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c169",
+   "name": "pluggy",
+   "version": "1.6.0",
+   "purl": "pkg:pypi/pluggy@1.6.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c170",
+   "name": "primp",
+   "version": "1.1.3",
+   "purl": "pkg:pypi/primp@1.1.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "24383cfc267f620769be102b7fa4b64c7d47105f86bd21d047f1e07709e83c6e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c171",
+   "name": "prometheus-client",
+   "version": "0.26.0",
+   "purl": "pkg:pypi/prometheus-client@0.26.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fa93d06737aa02bacd05794768508bb97d2fbee28cb3bca04eaae92f0ca953d6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c172",
+   "name": "prompt-toolkit",
+   "version": "3.0.52",
+   "purl": "pkg:pypi/prompt-toolkit@3.0.52",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9aac639a3bbd33284347de5ad8d68ecc044b91a762dc39b7c21095fcd6a19955"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c173",
+   "name": "propcache",
+   "version": "0.4.1",
+   "purl": "pkg:pypi/propcache@0.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7c2d1fa3201efaf55d730400d945b5b3ab6e672e100ba0f9a409d950ab25d7db"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c174",
+   "name": "protego",
+   "version": "0.6.1",
+   "purl": "pkg:pypi/protego@0.6.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cc8e328c7698b352e8967e5feae770aa597e4965c60bbf7e8200ba8c5017d77b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c175",
+   "name": "protobuf",
+   "version": "6.33.5",
+   "purl": "pkg:pypi/protobuf@6.33.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d71b040839446bac0f4d162e758bea99c8251161dae9d0983a3b88dee345153b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c176",
+   "name": "psycopg",
+   "version": "3.3.9",
+   "purl": "pkg:pypi/psycopg@3.3.9",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c177",
+   "name": "psycopg-binary",
+   "version": "3.3.9",
+   "purl": "pkg:pypi/psycopg-binary@3.3.9",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "49fc0189d72ceba21853d3d35aa65801b44758350416cdf7ee9f884aa8fafa51"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c178",
+   "name": "psycopg2-binary",
+   "version": "2.9.12",
+   "purl": "pkg:pypi/psycopg2-binary@2.9.12",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9b818ceff717f98851a64bffd4c5eb5b3059ae280276dcecc52ac658dcf006a4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c179",
+   "name": "py",
+   "version": "1.11.0",
+   "purl": "pkg:pypi/py@1.11.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "607c53218732647dff4acdfcd50cb62615cedf612e72d1724fb1a0cc6405b378"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c180",
+   "name": "py-machineid",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/py-machineid@1.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "910df0d5f2663bcf6739d835c4949f4e9cc6bb090a58b3dd766e12e5f768e3b9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c181",
+   "name": "pyarrow",
+   "version": "23.0.1",
+   "purl": "pkg:pypi/pyarrow@23.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3fab8f82571844eb3c460f90a75583801d14ca0cc32b1acc8c361650e006fd56"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c182",
+   "name": "pyasn1",
+   "version": "0.6.3",
+   "purl": "pkg:pypi/pyasn1@0.6.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a80184d120f0864a52a073acc6fc642847d0be408e7c7252f31390c0f4eadcde"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c183",
+   "name": "pyasn1-modules",
+   "version": "0.4.2",
+   "purl": "pkg:pypi/pyasn1-modules@0.4.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "29253a9207ce32b64c3ac6600edc75368f98473906e8fd1043bd6b5b1de2c14a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c184",
+   "name": "pycparser",
+   "version": "3.0",
+   "purl": "pkg:pypi/pycparser@3.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c185",
+   "name": "pycryptodome",
+   "version": "3.23.0",
+   "purl": "pkg:pypi/pycryptodome@3.23.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0011f7f00cdb74879142011f95133274741778abba114ceca229adbf8e62c3e4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c186",
+   "name": "pydantic",
+   "version": "2.12.5",
+   "purl": "pkg:pypi/pydantic@2.12.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e561593fccf61e8a20fc46dfc2dfe075b8be7d0188df33f221ad1f0139180f9d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c187",
+   "name": "pydantic-core",
+   "version": "2.41.5",
+   "purl": "pkg:pypi/pydantic-core@2.41.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "77b63866ca88d804225eaa4af3e664c5faf3568cea95360d21f4725ab6e07146"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c188",
+   "name": "pydantic-settings",
+   "version": "2.14.1",
+   "purl": "pkg:pypi/pydantic-settings@2.14.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6e3c7edfd8277687cdc598f56e5cff0e9bfff0910a3749deaa8d4401c3a2b9de"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c189",
+   "name": "pydispatcher",
+   "version": "2.0.7",
+   "purl": "pkg:pypi/pydispatcher@2.0.7",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "96543bea04115ffde08f851e1d45cacbfd1ee866ac42127d9b476dc5aefa7de0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c190",
+   "name": "pygments",
+   "version": "2.19.2",
+   "purl": "pkg:pypi/pygments@2.19.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c191",
+   "name": "pyjwt",
+   "version": "2.12.1",
+   "purl": "pkg:pypi/pyjwt@2.12.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "28ca37c070cad8ba8cd9790cd940535d40274d22f80ab87f3ac6a713e6e8454c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c192",
+   "name": "pymysql",
+   "version": "1.1.3",
+   "purl": "pkg:pypi/pymysql@1.1.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8164ba62c552f6105f3b11753352d0f16b90d1703ba67d81923d5a8a5d1c5289"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c193",
+   "name": "pyopenssl",
+   "version": "26.3.0",
+   "purl": "pkg:pypi/pyopenssl@26.3.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "46367f8f66b92271e6d218da9c87607e1ef5a0bc5c8dea5bb3db82f395c385a3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c194",
+   "name": "pypdfium2",
+   "version": "5.6.0",
+   "purl": "pkg:pypi/pypdfium2@5.6.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fb7858c9707708555b4a719b5548a6e7f5d26bc82aef55ae4eb085d7a2190b11"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c195",
+   "name": "pyproject-hooks",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/pyproject-hooks@1.2.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c196",
+   "name": "pypydispatcher",
+   "version": "2.1.2",
+   "purl": "pkg:pypi/pypydispatcher@2.1.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b6bec5dfcff9d2535bca2b23c80eae367b1ac250a645106948d315fcfa9130f2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c197",
+   "name": "pytesseract",
+   "version": "0.3.13",
+   "purl": "pkg:pypi/pytesseract@0.3.13",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7a99c6c2ac598360693d83a416e36e0b33a67638bb9d77fdcac094a3589d4b34"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c198",
+   "name": "pytest",
+   "version": "9.0.2",
+   "purl": "pkg:pypi/pytest@9.0.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "711ffd45bf766d5264d487b917733b453d917afd2b0ad65223959f59089f875b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c199",
+   "name": "pytest-asyncio",
+   "version": "1.3.0",
+   "purl": "pkg:pypi/pytest-asyncio@1.3.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "611e26147c7f77640e6d0a92a38ed17c3e9848063698d5c93d5aa7aa11cebff5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c200",
+   "name": "pytest-cov",
+   "version": "7.0.0",
+   "purl": "pkg:pypi/pytest-cov@7.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3b8e9558b16cc1479da72058bdecf8073661c7f57f7d3c5f22a1c23507f2d861"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c201",
+   "name": "pytest-xdist",
+   "version": "3.8.0",
+   "purl": "pkg:pypi/pytest-xdist@3.8.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "202ca578cfeb7370784a8c33d6d05bc6e13b4f25b5053c30a152269fd10f0b88"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c202",
+   "name": "python-dateutil",
+   "version": "2.9.0.post0",
+   "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c203",
+   "name": "python-docx",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/python-docx@1.2.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c204",
+   "name": "python-dotenv",
+   "version": "1.0.1",
+   "purl": "pkg:pypi/python-dotenv@1.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f7b63ef50f1b690dddf550d03497b66d609393b40b564ed0d674909a68ebf16a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c205",
+   "name": "python-engineio",
+   "version": "4.13.3",
+   "purl": "pkg:pypi/python-engineio@4.13.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1f60ecaf1358190f0e26c48c578a60428dc02a8f1295bc3dbf53d1b31116821f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c206",
+   "name": "python-jose",
+   "version": "3.5.0",
+   "purl": "pkg:pypi/python-jose@3.5.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "abd1202f23d34dfad2c3d28cb8617b90acf34132c7afd60abd0b0b7d3cb55771"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c207",
+   "name": "python-ldap",
+   "version": "3.4.7",
+   "purl": "pkg:pypi/python-ldap@3.4.7",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bacd9fb680d20263d8570ade1cf234d90d281149a8beb4f079dd8f33f7613dc8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c208",
+   "name": "python-multipart",
+   "version": "0.0.32",
+   "purl": "pkg:pypi/python-multipart@0.0.32",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ff6d3f776f16878c894e52e107296ffc890e913c611b1a4ec6c44e2821fe2e23"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c209",
+   "name": "python-socketio",
+   "version": "5.16.3",
+   "purl": "pkg:pypi/python-socketio@5.16.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e7ad14202a5e6448824c7c2f86161d04e13dec05992257df5c709e6a2798c041"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c210",
+   "name": "python-socks",
+   "version": "2.8.1",
+   "purl": "pkg:pypi/python-socks@2.8.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "28232739c4988064e725cdbcd15be194743dd23f1c910f784163365b9d7be035"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c211",
+   "name": "python-telegram-bot",
+   "version": "22.6",
+   "purl": "pkg:pypi/python-telegram-bot@22.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e598fe171c3dde2dfd0f001619ee9110eece66761a677b34719fb18934935ce0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c212",
+   "name": "pytz",
+   "version": "2026.1.post1",
+   "purl": "pkg:pypi/pytz@2026.1.post1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f2fd16142fda348286a75e1a524be810bb05d444e5a081f37f7affc635035f7a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c213",
+   "name": "pywin32",
+   "version": "311",
+   "purl": "pkg:pypi/pywin32@311",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d03ff496d2a0cd4a5893504789d4a15399133fe82517455e78bad62efbb7f0a3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c214",
+   "name": "pyyaml",
+   "version": "6.0.3",
+   "purl": "pkg:pypi/pyyaml@6.0.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "214ed4befebe12df36bcc8bc2b64b396ca31be9304b8f59e25c11cf94a4c033b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c215",
+   "name": "qq-botpy",
+   "version": "1.2.1",
+   "purl": "pkg:pypi/qq-botpy@1.2.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "18b215690dfed88f711322136ec54b6760040b9b1608eb5db7a44e00f59e4f01"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c216",
+   "name": "queuelib",
+   "version": "1.9.0",
+   "purl": "pkg:pypi/queuelib@1.9.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c5fd3bebf2c924446fa94fca6b72e81168f79cf4c2a9143b8b26f266a423fcf3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c217",
+   "name": "ragas",
+   "version": "0.3.1",
+   "purl": "pkg:pypi/ragas@0.3.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b61ba63c56d460e43edb0f99a65559766961ac64e628bc5ccaa61da7e8687fa5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c218",
+   "name": "rapidfuzz",
+   "version": "3.14.5",
+   "purl": "pkg:pypi/rapidfuzz@3.14.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "071d96b957a33b9296b9284b6350a0fb6d030b154a04efd7c15e56b98b79a517"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c219",
+   "name": "rapidfuzz",
+   "version": "3.14.6",
+   "purl": "pkg:pypi/rapidfuzz@3.14.6",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1c0dd0d765184366b6e213a8af3b0b3bb39dad27943bbfb193515d4ff96ac82a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c220",
+   "name": "readability-lxml",
+   "version": "0.8.4.1",
+   "purl": "pkg:pypi/readability-lxml@0.8.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "874c0cea22c3bf2b78c7f8df831bfaad3c0a89b7301d45a188db581652b4b465"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c221",
+   "name": "redis",
+   "version": "6.4.0",
+   "purl": "pkg:pypi/redis@6.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f0544fa9604264e9464cdf4814e7d4830f74b165d52f2a330a760a88dd248b7f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c222",
+   "name": "referencing",
+   "version": "0.37.0",
+   "purl": "pkg:pypi/referencing@0.37.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c223",
+   "name": "regex",
+   "version": "2026.2.28",
+   "purl": "pkg:pypi/regex@2026.2.28",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fc48c500838be6882b32748f60a15229d2dea96e59ef341eaa96ec83538f498d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c224",
+   "name": "requests",
+   "version": "2.34.2",
+   "purl": "pkg:pypi/requests@2.34.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c225",
+   "name": "requests-file",
+   "version": "3.0.1",
+   "purl": "pkg:pypi/requests-file@3.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d0f5eb94353986d998f80ac63c7f146a307728be051d4d1cd390dbdb59c10fa2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c226",
+   "name": "requests-oauthlib",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/requests-oauthlib@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c227",
+   "name": "requests-toolbelt",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cccfdd665f0a24fcf4726e690f65639d272bb0637b9b92dfd91a5568ccf6bd06"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c228",
+   "name": "retry",
+   "version": "0.9.2",
+   "purl": "pkg:pypi/retry@0.9.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ccddf89761fa2c726ab29391837d4327f819ea14d244c232a1d24c67a2f98606"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c229",
+   "name": "rich",
+   "version": "14.3.3",
+   "purl": "pkg:pypi/rich@14.3.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "793431c1f8619afa7d3b52b2cdec859562b950ea0d4b6b505397612db8d5362d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c230",
+   "name": "roman-numerals",
+   "version": "4.1.0",
+   "purl": "pkg:pypi/roman-numerals@4.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c231",
+   "name": "rpds-py",
+   "version": "0.30.0",
+   "purl": "pkg:pypi/rpds-py@0.30.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "679ae98e00c0e8d68a7fda324e16b90fd5260945b45d3b824c892cec9eea3288"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c232",
+   "name": "rsa",
+   "version": "4.9.1",
+   "purl": "pkg:pypi/rsa@4.9.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "68635866661c6836b8d39430f97a996acbd61bfa49406748ea243539fe239762"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c233",
+   "name": "ruff",
+   "version": "0.15.5",
+   "purl": "pkg:pypi/ruff@0.15.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4ae44c42281f42e3b06b988e442d344a5b9b72450ff3c892e30d11b29a96a57c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c234",
+   "name": "s3transfer",
+   "version": "0.19.3",
+   "purl": "pkg:pypi/s3transfer@0.19.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "24eb7535804306355e31c952a90022bf5b2f9d760f9a11062c7493a217c08553"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c235",
+   "name": "scrapy",
+   "version": "2.16.0",
+   "purl": "pkg:pypi/scrapy@2.16.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fcb83db5500743503b1fea4d55c81aac056b15481d0aad46b6f929d324d9bcf5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c236",
+   "name": "service-identity",
+   "version": "26.1.0",
+   "purl": "pkg:pypi/service-identity@26.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "68c32dadbb69135fb951077677e07cd7f6031020f3a8c8f47a28cda8a0742118"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c237",
+   "name": "setuptools",
+   "version": "82.0.1",
+   "purl": "pkg:pypi/setuptools@82.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a59e362652f08dcd477c78bb6e7bd9d80a7995bc73ce773050228a348ce2e5bb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c238",
+   "name": "setuptools-scm",
+   "version": "10.0.5",
+   "purl": "pkg:pypi/setuptools-scm@10.0.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f611037d8aae618221503b8fa89319f073438252ae3420e01c9ceec249131a0a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c239",
+   "name": "sgmllib3k",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/sgmllib3k@1.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7868fb1c8bfa764c1ac563d3cf369c381d1325d36124933a726f29fcdaa812e9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c240",
+   "name": "shellingham",
+   "version": "1.5.4",
+   "purl": "pkg:pypi/shellingham@1.5.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c241",
+   "name": "simple-websocket",
+   "version": "1.1.0",
+   "purl": "pkg:pypi/simple-websocket@1.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4af6069630a38ed6c561010f0e11a5bc0d4ca569b36306eb257cd9a192497c8c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c242",
+   "name": "six",
+   "version": "1.17.0",
+   "purl": "pkg:pypi/six@1.17.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c243",
+   "name": "slack-sdk",
+   "version": "3.40.1",
+   "purl": "pkg:pypi/slack-sdk@3.40.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cd8902252979aa248092b0d77f3a9ea3cc605bc5d53663ad728e892e26e14a65"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c244",
+   "name": "sniffio",
+   "version": "1.3.1",
+   "purl": "pkg:pypi/sniffio@1.3.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c245",
+   "name": "snowballstemmer",
+   "version": "3.0.1",
+   "purl": "pkg:pypi/snowballstemmer@3.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6cd7b3897da8d6c9ffb968a6781fa6532dce9c3618a4b127d920dab764a19064"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c246",
+   "name": "socksio",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/socksio@1.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "95dc1f15f9b34e8d7b16f06d74b8ccf48f609af32ab33c608d08761c5dcbb1f3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c247",
+   "name": "sortedcontainers",
+   "version": "2.4.0",
+   "purl": "pkg:pypi/sortedcontainers@2.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c248",
+   "name": "soupsieve",
+   "version": "2.8.3",
+   "purl": "pkg:pypi/soupsieve@2.8.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ed64f2ba4eebeab06cc4962affce381647455978ffc1e36bb79a545b91f45a95"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c249",
+   "name": "sphinx",
+   "version": "8.1.3",
+   "purl": "pkg:pypi/sphinx@8.1.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "09719015511837b76bf6e03e42eb7595ac8c2e41eeb9c29c5b755c6b677992a2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c250",
+   "name": "sphinx",
+   "version": "9.0.4",
+   "purl": "pkg:pypi/sphinx@9.0.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5bebc595a5e943ea248b99c13814c1c5e10b3ece718976824ffa7959ff95fffb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c251",
+   "name": "sphinx",
+   "version": "9.1.0",
+   "purl": "pkg:pypi/sphinx@9.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c84fdd4e782504495fe4f2c0b3413d6c2bf388589bb352d439b2a3bb99991978"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c252",
+   "name": "sphinx-rtd-theme",
+   "version": "3.1.0",
+   "purl": "pkg:pypi/sphinx-rtd-theme@3.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1785824ae8e6632060490f67cf3a72d404a85d2d9fc26bce3619944de5682b89"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c253",
+   "name": "sphinxcontrib-applehelp",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/sphinxcontrib-applehelp@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4cd3f0ec4ac5dd9c17ec65e9ab272c9b867ea77425228e68ecf08d6b28ddbdb5"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c254",
+   "name": "sphinxcontrib-devhelp",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/sphinxcontrib-devhelp@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "aefb8b83854e4b0998877524d1029fd3e6879210422ee3780459e28a1f03a8a2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c255",
+   "name": "sphinxcontrib-htmlhelp",
+   "version": "2.1.0",
+   "purl": "pkg:pypi/sphinxcontrib-htmlhelp@2.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "166759820b47002d22914d64a075ce08f4c46818e17cfc9470a9786b759b19f8"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c256",
+   "name": "sphinxcontrib-jquery",
+   "version": "4.1",
+   "purl": "pkg:pypi/sphinxcontrib-jquery@4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f936030d7d0147dd026a4f2b5a57343d233f1fc7b363f68b3d4f1cb0993878ae"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c257",
+   "name": "sphinxcontrib-jsmath",
+   "version": "1.0.1",
+   "purl": "pkg:pypi/sphinxcontrib-jsmath@1.0.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2ec2eaebfb78f3f2078e73666b1415417a116cc848b72e5172e596c871103178"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c258",
+   "name": "sphinxcontrib-qthelp",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/sphinxcontrib-qthelp@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b18a828cdba941ccd6ee8445dbe72ffa3ef8cbe7505d8cd1fa0d42d3f2d5f3eb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c259",
+   "name": "sphinxcontrib-serializinghtml",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/sphinxcontrib-serializinghtml@2.0.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6e2cb0eef194e10c27ec0023bfeb25badbbb5868244cf5bc5bdc04e4464bf331"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c260",
+   "name": "sqlalchemy",
+   "version": "2.0.54",
+   "purl": "pkg:pypi/sqlalchemy@2.0.54",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "24ae093dec196ba37fc2beb0316de53e7871d3d246a50faecbbb53034e41ded2"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c261",
+   "name": "sse-starlette",
+   "version": "3.3.4",
+   "purl": "pkg:pypi/sse-starlette@3.3.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "84bb06e58939a8b38d8341f1bc9792f06c2b53f48c608dd207582b664fc8f3c1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c262",
+   "name": "starlette",
+   "version": "0.52.1",
+   "purl": "pkg:pypi/starlette@0.52.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0029d43eb3d273bc4f83a08720b4912ea4b071087a3b48db01b7c839f7954d74"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c263",
+   "name": "tabulate",
+   "version": "0.10.0",
+   "purl": "pkg:pypi/tabulate@0.10.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c264",
+   "name": "tavily-python",
+   "version": "0.7.23",
+   "purl": "pkg:pypi/tavily-python@0.7.23",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "52ef85c44b926bce3f257570cd32bc1bd4db54666acf3105617f27411a59e188"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c265",
+   "name": "tenacity",
+   "version": "9.1.4",
+   "purl": "pkg:pypi/tenacity@9.1.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6095a360c919085f28c6527de529e76a06ad89b23659fa881ae0649b867a9d55"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c266",
+   "name": "tiktoken",
+   "version": "0.12.0",
+   "purl": "pkg:pypi/tiktoken@0.12.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3de02f5a491cfd179aec916eddb70331814bd6bf764075d39e21d5862e533970"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c267",
+   "name": "tinycss2",
+   "version": "1.5.1",
+   "purl": "pkg:pypi/tinycss2@1.5.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c268",
+   "name": "tld",
+   "version": "0.13.2",
+   "purl": "pkg:pypi/tld@0.13.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9b8fdbdb880e7ba65b216a4937f2c94c49a7226723783d5838fc958ac76f4e0c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c269",
+   "name": "tldextract",
+   "version": "5.3.1",
+   "purl": "pkg:pypi/tldextract@5.3.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6bfe36d518de569c572062b788e16a659ccaceffc486d243af0484e8ecf432d9"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c270",
+   "name": "tokenizers",
+   "version": "0.22.2",
+   "purl": "pkg:pypi/tokenizers@0.22.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "544dd704ae7238755d790de45ba8da072e9af3eea688f698b137915ae959281c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c271",
+   "name": "tomli",
+   "version": "2.4.0",
+   "purl": "pkg:pypi/tomli@2.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b5ef256a3fd497d4973c11bf142e9ed78b150d36f5773f1ca6088c230ffc5867"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c272",
+   "name": "tqdm",
+   "version": "4.67.3",
+   "purl": "pkg:pypi/tqdm@4.67.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ee1e4c0e59148062281c49d80b25b67771a127c85fc9676d3be5f243206826bf"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c273",
+   "name": "trafilatura",
+   "version": "2.1.0",
+   "purl": "pkg:pypi/trafilatura@2.1.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0eded5207a806445ddebbe36eae30b9035fe6a2f233c36f6fe82663fca8b9d30"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c274",
+   "name": "tree-sitter",
+   "version": "0.25.2",
+   "purl": "pkg:pypi/tree-sitter@0.25.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "72a510931c3c25f134aac2daf4eb4feca99ffe37a35896d7150e50ac3eee06c7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c275",
+   "name": "tree-sitter-c-sharp",
+   "version": "0.23.1",
+   "purl": "pkg:pypi/tree-sitter-c-sharp@0.23.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e87be7572991552606a3155d2f6c2045ded8bce94bfd9f74bf521d949c219a1c"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c276",
+   "name": "tree-sitter-cpp",
+   "version": "0.23.4",
+   "purl": "pkg:pypi/tree-sitter-cpp@0.23.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "aacb1759f0efd9dbc25bd8ee88184a340483018869f75412d9c3bc32c039a520"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c277",
+   "name": "tree-sitter-go",
+   "version": "0.25.0",
+   "purl": "pkg:pypi/tree-sitter-go@0.25.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b852993063a3429a443e7bd0aa376dd7dd329d595819fabf56ac4cf9d7257b54"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c278",
+   "name": "tree-sitter-java",
+   "version": "0.23.5",
+   "purl": "pkg:pypi/tree-sitter-java@0.23.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "355ce0308672d6f7013ec913dee4a0613666f4cda9044a7824240d17f38209df"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c279",
+   "name": "tree-sitter-javascript",
+   "version": "0.25.0",
+   "purl": "pkg:pypi/tree-sitter-javascript@0.25.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b70f887fb269d6e58c349d683f59fa647140c410cfe2bee44a883b20ec92e3dc"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c280",
+   "name": "tree-sitter-language-pack",
+   "version": "1.13.3",
+   "purl": "pkg:pypi/tree-sitter-language-pack@1.13.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9229a14185583a0acfd9946154d491908078cc7a54150bf03268aed5a67cf3c3"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c281",
+   "name": "tree-sitter-lua",
+   "version": "0.5.0",
+   "purl": "pkg:pypi/tree-sitter-lua@0.5.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cc4f2eb734dc9223bf96c0eeffa78a9485db207d00841e27e52c8b036f2164f7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c282",
+   "name": "tree-sitter-php",
+   "version": "0.24.1",
+   "purl": "pkg:pypi/tree-sitter-php@0.24.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d56e2dcf025450f84a2cdbf4b18a09e6cb88b92e9e6858e63de3d4133ab2e43e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c283",
+   "name": "tree-sitter-python",
+   "version": "0.25.0",
+   "purl": "pkg:pypi/tree-sitter-python@0.25.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "14a79a47ddef72f987d5a2c122d148a812169d7484ff5c75a3db9609d419f361"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c284",
+   "name": "tree-sitter-rust",
+   "version": "0.24.0",
+   "purl": "pkg:pypi/tree-sitter-rust@0.24.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7ea455443f5ab245afd8c5ce63a8ae38da455ef27437b459ce3618a9d4ec4f9a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c285",
+   "name": "tree-sitter-typescript",
+   "version": "0.23.2",
+   "purl": "pkg:pypi/tree-sitter-typescript@0.23.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3cd752d70d8e5371fdac6a9a4df9d8924b63b6998d268586f7d374c9fba2a478"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c286",
+   "name": "twisted",
+   "version": "26.4.0",
+   "purl": "pkg:pypi/twisted@26.4.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "dc25ea0ebf6511c24f03232ee9f4afa54b291c5d897990e3a39cc4d14a1ef4c0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c287",
+   "name": "typer",
+   "version": "0.23.1",
+   "purl": "pkg:pypi/typer@0.23.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3291ad0d3c701cbf522012faccfbb29352ff16ad262db2139e6b01f15781f14e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c288",
+   "name": "typing-extensions",
+   "version": "4.15.0",
+   "purl": "pkg:pypi/typing-extensions@4.15.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c289",
+   "name": "typing-inspect",
+   "version": "0.9.0",
+   "purl": "pkg:pypi/typing-inspect@0.9.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c290",
+   "name": "typing-inspection",
+   "version": "0.4.2",
+   "purl": "pkg:pypi/typing-inspection@0.4.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c291",
+   "name": "tzdata",
+   "version": "2025.3",
+   "purl": "pkg:pypi/tzdata@2025.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "06a47e5700f3081aab02b2e513160914ff0694bce9947d6b76ebd6bf57cfc5d1"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c292",
+   "name": "tzlocal",
+   "version": "5.3.1",
+   "purl": "pkg:pypi/tzlocal@5.3.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "eb1a66c3ef5847adf7a834f1be0800581b683b5608e74f86ecbcef8ab91bb85d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c293",
+   "name": "urllib3",
+   "version": "2.7.0",
+   "purl": "pkg:pypi/urllib3@2.7.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c294",
+   "name": "uuid-utils",
+   "version": "0.14.1",
+   "purl": "pkg:pypi/uuid-utils@0.14.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "93a3b5dc798a54a1feb693f2d1cb4cf08258c32ff05ae4929b5f0a2ca624a4f0"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c295",
+   "name": "uvicorn",
+   "version": "0.41.0",
+   "purl": "pkg:pypi/uvicorn@0.41.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "29e35b1d2c36a04b9e180d4007ede3bcb32a85fbdfd6c6aeb3f26839de088187"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c296",
+   "name": "uvloop",
+   "version": "0.23.0",
+   "purl": "pkg:pypi/uvloop@0.23.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ce17bc317d089f361b33521654c13e30eacfd3d2034fd34e613ca9c51c969686"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c297",
+   "name": "vcs-versioning",
+   "version": "1.1.1",
+   "purl": "pkg:pypi/vcs-versioning@1.1.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b541e2ba79fc6aaa3850f8a7f88af43d97c1c80649c01142ee4146eddbc599e4"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c298",
+   "name": "volcengine",
+   "version": "1.0.216",
+   "purl": "pkg:pypi/volcengine@1.0.216",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b25f8d3f71321803ebf6adc211772e0c18b8352d7bd7b63b6e0a626dfa2201ab"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c299",
+   "name": "volcengine-python-sdk",
+   "version": "5.0.14",
+   "purl": "pkg:pypi/volcengine-python-sdk@5.0.14",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5492e80245bed1a7e8381c9c8e03e93cabae1a3c09c6ecb10e81c5e5bf901beb"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c300",
+   "name": "w3lib",
+   "version": "2.4.1",
+   "purl": "pkg:pypi/w3lib@2.4.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "40930132907e68de906a5b89331ab8c8ff4f01bd35b5539ef7896017d814138d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c301",
+   "name": "wcwidth",
+   "version": "0.6.0",
+   "purl": "pkg:pypi/wcwidth@0.6.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1a3a1e510b553315f8e146c54764f4fb6264ffad731b3d78088cdb1478ffbdad"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c302",
+   "name": "webencodings",
+   "version": "0.6.1",
+   "purl": "pkg:pypi/webencodings@0.6.1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c303",
+   "name": "websocket-client",
+   "version": "1.9.0",
+   "purl": "pkg:pypi/websocket-client@1.9.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "af248a825037ef591efbf6ed20cc5faa03d3b47b9e5a2230a529eeee1c1fc3ef"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c304",
+   "name": "websockets",
+   "version": "16.0",
+   "purl": "pkg:pypi/websockets@16.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "04cdd5d2d1dacbad0a7bf36ccbcd3ccd5a30ee188f2560b7a62a30d14107b31a"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c305",
+   "name": "wheel",
+   "version": "0.46.3",
+   "purl": "pkg:pypi/wheel@0.46.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4b399d56c9d9338230118d705d9737a2a468ccca63d5e813e2a4fc7815d8bc4d"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c306",
+   "name": "win32-setctime",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/win32-setctime@1.2.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "95d644c4e708aba81dc3704a116d8cbc974d70b3bdb8be1d150e36be6e9d1390"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c307",
+   "name": "winregistry",
+   "version": "2.1.4",
+   "purl": "pkg:pypi/winregistry@2.1.4",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8a2ead541bf9737d2cf4aa7c36363054a792a9f5c8fdaf0f7e3739ff9ddb092f"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c308",
+   "name": "wrapt",
+   "version": "1.17.3",
+   "purl": "pkg:pypi/wrapt@1.17.3",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "88bbae4d40d5a46142e70d58bf664a89b6b4befaea7b2ecc14e03cedb8e06c04"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c309",
+   "name": "wsproto",
+   "version": "1.3.2",
+   "purl": "pkg:pypi/wsproto@1.3.2",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "61eea322cdf56e8cc904bd3ad7573359a242ba65688716b0710a5eb12beab584"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c310",
+   "name": "xxhash",
+   "version": "3.6.0",
+   "purl": "pkg:pypi/xxhash@3.6.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "87ff03d7e35c61435976554477a7f4cd1704c3596a89a8300d5ce7fc83874a71"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c311",
+   "name": "yarl",
+   "version": "1.23.0",
+   "purl": "pkg:pypi/yarl@1.23.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cff6d44cb13d39db2663a22b22305d10855efa0fa8015ddeacc40bc59b9d8107"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c312",
+   "name": "zipp",
+   "version": "3.23.0",
+   "purl": "pkg:pypi/zipp@3.23.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "071652d6115ed432f5ce1d34c336c0adfd6a884660d1e9712a256d3d3bd4b14e"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c313",
+   "name": "zope-interface",
+   "version": "8.5",
+   "purl": "pkg:pypi/zope-interface@8.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c0c8aa2bf8f3911ef37b87deb1bbe225a310e6eb6522a16d77f5d8330c4f6fbe"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "c314",
+   "name": "zstandard",
+   "version": "0.25.0",
+   "purl": "pkg:pypi/zstandard@0.25.0",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e59fdc271772f6686e01e1b3b74537259800f57e24280be3f29c8a0deb1904dd"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": []
+  }
+ ]
+}

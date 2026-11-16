@@ -1,0 +1,694 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-09-15T14:13:26-07:00",
+  "component": {
+   "type": "application",
+   "name": "electron-react-boilerplate/electron-react-boilerplate",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "b0",
+   "name": "notarize",
+   "version": "^3.1.1",
+   "purl": "pkg:npm/%40electron/notarize",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ],
+   "group": "@electron"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b1",
+   "name": "electron-debug",
+   "version": "^4.1.0",
+   "purl": "pkg:npm/electron-debug",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b2",
+   "name": "electron-log",
+   "version": "^5.4.4",
+   "purl": "pkg:npm/electron-log",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b3",
+   "name": "electron-updater",
+   "version": "^6.8.9",
+   "purl": "pkg:npm/electron-updater",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b4",
+   "name": "react",
+   "version": "^19.3.0",
+   "purl": "pkg:npm/react",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b5",
+   "name": "react-dom",
+   "version": "^19.3.0",
+   "purl": "pkg:npm/react-dom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b6",
+   "name": "react-router-dom",
+   "version": "^7.18.4",
+   "purl": "pkg:npm/react-router-dom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b7",
+   "name": "rebuild",
+   "version": "^4.2.0",
+   "purl": "pkg:npm/%40electron/rebuild",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@electron"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b8",
+   "name": "compat",
+   "version": "^2.1.1",
+   "purl": "pkg:npm/%40eslint/compat",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@eslint"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b9",
+   "name": "js",
+   "version": "^10.0.1",
+   "purl": "pkg:npm/%40eslint/js",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@eslint"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b10",
+   "name": "core",
+   "version": "^1.16.2",
+   "purl": "pkg:npm/%40swc/core",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@swc"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b11",
+   "name": "jest-dom",
+   "version": "^7.0.1",
+   "purl": "pkg:npm/%40testing-library/jest-dom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@testing-library"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b12",
+   "name": "react",
+   "version": "^16.3.3",
+   "purl": "pkg:npm/%40testing-library/react",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@testing-library"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b13",
+   "name": "jest",
+   "version": "^30.0.0",
+   "purl": "pkg:npm/%40types/jest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b14",
+   "name": "node",
+   "version": "26.6.0",
+   "purl": "pkg:npm/%40types/node",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b15",
+   "name": "react",
+   "version": "^19.3.0",
+   "purl": "pkg:npm/%40types/react",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b16",
+   "name": "react-dom",
+   "version": "^19.3.0",
+   "purl": "pkg:npm/%40types/react-dom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b17",
+   "name": "react-test-renderer",
+   "version": "^19.3.0",
+   "purl": "pkg:npm/%40types/react-test-renderer",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b18",
+   "name": "semver",
+   "version": "^7.8.0",
+   "purl": "pkg:npm/%40types/semver",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b19",
+   "name": "plugin-react",
+   "version": "^5.2.0",
+   "purl": "pkg:npm/%40vitejs/plugin-react",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@vitejs"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b20",
+   "name": "browserslist-config-erb",
+   "version": "^0.0.3",
+   "purl": "pkg:npm/browserslist-config-erb",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b21",
+   "name": "cross-env",
+   "version": "^10.1.0",
+   "purl": "pkg:npm/cross-env",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b22",
+   "name": "electron",
+   "version": "^44.4.0",
+   "purl": "pkg:npm/electron",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b23",
+   "name": "electron-builder",
+   "version": "^26.15.3",
+   "purl": "pkg:npm/electron-builder",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b24",
+   "name": "electron-devtools-installer",
+   "version": "^4.0.0",
+   "purl": "pkg:npm/electron-devtools-installer",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b25",
+   "name": "electron-vite",
+   "version": "^5.0.0",
+   "purl": "pkg:npm/electron-vite",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b26",
+   "name": "eslint",
+   "version": "^10.10.0",
+   "purl": "pkg:npm/eslint",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b27",
+   "name": "eslint-config-prettier",
+   "version": "^10.1.8",
+   "purl": "pkg:npm/eslint-config-prettier",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b28",
+   "name": "eslint-plugin-compat",
+   "version": "^7.0.2",
+   "purl": "pkg:npm/eslint-plugin-compat",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b29",
+   "name": "eslint-plugin-import",
+   "version": "^2.32.0",
+   "purl": "pkg:npm/eslint-plugin-import",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b30",
+   "name": "eslint-plugin-jsx-a11y",
+   "version": "^6.10.2",
+   "purl": "pkg:npm/eslint-plugin-jsx-a11y",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b31",
+   "name": "eslint-plugin-prettier",
+   "version": "^5.5.6",
+   "purl": "pkg:npm/eslint-plugin-prettier",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b32",
+   "name": "eslint-plugin-promise",
+   "version": "^7.3.0",
+   "purl": "pkg:npm/eslint-plugin-promise",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b33",
+   "name": "eslint-plugin-react",
+   "version": "^7.37.5",
+   "purl": "pkg:npm/eslint-plugin-react",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b34",
+   "name": "eslint-plugin-react-hooks",
+   "version": "^7.1.1",
+   "purl": "pkg:npm/eslint-plugin-react-hooks",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b35",
+   "name": "globals",
+   "version": "^17.12.0",
+   "purl": "pkg:npm/globals",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b36",
+   "name": "identity-obj-proxy",
+   "version": "^3.0.0",
+   "purl": "pkg:npm/identity-obj-proxy",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b37",
+   "name": "jest",
+   "version": "^30.5.1",
+   "purl": "pkg:npm/jest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b38",
+   "name": "jest-environment-jsdom",
+   "version": "^30.5.1",
+   "purl": "pkg:npm/jest-environment-jsdom",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b39",
+   "name": "prettier",
+   "version": "^3.9.6",
+   "purl": "pkg:npm/prettier",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b40",
+   "name": "react-test-renderer",
+   "version": "^19.3.0",
+   "purl": "pkg:npm/react-test-renderer",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b41",
+   "name": "sass",
+   "version": "^1.104.1",
+   "purl": "pkg:npm/sass",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b42",
+   "name": "svgo",
+   "version": "^4.1.0",
+   "purl": "pkg:npm/svgo",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b43",
+   "name": "type-fest",
+   "version": "^5.9.0",
+   "purl": "pkg:npm/type-fest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b44",
+   "name": "typescript",
+   "version": "^7.0.2",
+   "purl": "pkg:npm/typescript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b45",
+   "name": "vite",
+   "version": "^7.3.6",
+   "purl": "pkg:npm/vite",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b46",
+   "name": "vite-plugin-svgr",
+   "version": "^4.5.0",
+   "purl": "pkg:npm/vite-plugin-svgr",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21",
+    "b22",
+    "b23",
+    "b24",
+    "b25",
+    "b26",
+    "b27",
+    "b28",
+    "b29",
+    "b30",
+    "b31",
+    "b32",
+    "b33",
+    "b34",
+    "b35",
+    "b36",
+    "b37",
+    "b38",
+    "b39",
+    "b40",
+    "b41",
+    "b42",
+    "b43",
+    "b44",
+    "b45",
+    "b46"
+   ]
+  }
+ ]
+}

@@ -200,11 +200,15 @@ def build_py(repo, sha, ts, lock_text, kind, pyproj):
     return cdx(comps, ts, repo, [{"ref": "root", "dependsOn": []}]), cdx(bad, ts, repo, bad_deps)
 
 
-def collect(eco: str, target: int, max_pkgs: int, queries: list[str]):
-    outdir = BENCH / "A" / eco
+def collect(eco: str, target: int, max_pkgs: int, queries: list[str], bset: str = "A"):
+    """bset: 'A' = the benchmark (dev/test); 'H' = hold-out: the NEXT repositories of the same ranked search results,
+    collected after v1 was frozen and never looked at while designing or tuning v2."""
+    outdir = BENCH / bset / eco
     outdir.mkdir(parents=True, exist_ok=True)
     have = {p.name for p in outdir.iterdir() if (p / "truth.json").exists()}
     n = len(have)
+    if bset != "A" and (BENCH / "A" / eco).exists():
+        have |= {p.name for p in (BENCH / "A" / eco).iterdir()}
     for q in queries:
         for page in (1, 2, 3):
             res = get(GH.format(q=q, p=page))
@@ -277,6 +281,7 @@ if __name__ == "__main__":
     ap.add_argument("--eco", choices=["npm", "pypi"], required=True)
     ap.add_argument("--target", type=int, default=40)
     ap.add_argument("--max-pkgs", type=int, default=1200)
+    ap.add_argument("--set", default="A", choices=["A", "H"], help="A = benchmark, H = hold-out (v2)")
     a = ap.parse_args()
     if a.eco == "npm":
         qs = ["language:TypeScript+stars:>3000+pushed:>2026-06-01", "language:JavaScript+stars:>3000+pushed:>2026-06-01",
@@ -284,4 +289,4 @@ if __name__ == "__main__":
     else:
         qs = ["language:Python+stars:>3000+pushed:>2026-06-01", "language:Python+stars:1000..3000+pushed:>2026-06-01",
               "language:Python+stars:500..1000+pushed:>2026-06-01"]
-    collect(a.eco, a.target, a.max_pkgs, qs)
+    collect(a.eco, a.target, a.max_pkgs, qs, a.set)

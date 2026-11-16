@@ -26,7 +26,7 @@ then call submit_components (you may call it several times) and finally finish. 
 def repair(s: SBOM, model: str, budget: int = 40, max_turns: int = 30) -> tuple[SBOM, dict]:
     out = s.copy()
     ts = s.metadata.get("timestamp")
-    tb = ToolBox(ts=ts)
+    tb = ToolBox(ts=ts, strict=False)   # v1-era baseline: keep the tool outputs its cached conversations were built on
     rows = "\n".join(f"{c.bom_ref} | {c.name} | {c.group or ''} | {c.version or ''} | {c.purl or ''}" for c in out.components[:150])
     msgs = [{"role": "system", "content": SYSTEM.format(ts=ts, budget=budget)},
             {"role": "user", "content": "Components (ref | name | group | version | purl):\n" + rows}]

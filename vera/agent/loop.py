@@ -15,10 +15,10 @@ as it most likely was when the SBOM was generated. Use the tools to gather evide
 
 
 def run_agent(component: dict, context: dict, model: str, max_steps: int = 8, use_verifier: bool = True,
-              toolbox: ToolBox | None = None) -> dict:
+              toolbox: ToolBox | None = None, strict: bool = True) -> dict:
     """component: dict describing the broken component; context: SBOM-level hints.
     Returns {'proposal': dict|None, 'accepted': bool, 'reason': str, 'steps': int, 'toolbox': ToolBox}"""
-    tb = toolbox or ToolBox(ts=context.get("timestamp"))
+    tb = toolbox or ToolBox(ts=context.get("timestamp"), strict=strict)
     msgs = [{"role": "system", "content": SYSTEM.format(max_steps=max_steps)},
             {"role": "user", "content": "Component:\n" + json.dumps(component, indent=1) +
              "\n\nSBOM context:\n" + json.dumps(context, indent=1)}]

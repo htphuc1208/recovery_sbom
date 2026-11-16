@@ -1,0 +1,354 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-01T14:30:50+00:00",
+  "component": {
+   "type": "application",
+   "name": "homebridge/homebridge",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "b0",
+   "name": "hap-nodejs",
+   "version": "2.3.0",
+   "purl": "pkg:npm/%40homebridge/hap-nodejs",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ],
+   "group": "@homebridge"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b1",
+   "name": "main",
+   "version": "0.18.0",
+   "purl": "pkg:npm/%40matter/main",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ],
+   "group": "@matter"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b2",
+   "name": "chalk",
+   "version": "6.0.1",
+   "purl": "pkg:npm/chalk",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b3",
+   "name": "commander",
+   "version": "15.0.0",
+   "purl": "pkg:npm/commander",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b4",
+   "name": "fs-extra",
+   "version": "11.4.1",
+   "purl": "pkg:npm/fs-extra",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b5",
+   "name": "qrcode-terminal",
+   "version": "0.12.0",
+   "purl": "pkg:npm/qrcode-terminal",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b6",
+   "name": "semver",
+   "version": "7.8.5",
+   "purl": "pkg:npm/semver",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b7",
+   "name": "source-map-support",
+   "version": "0.5.21",
+   "purl": "pkg:npm/source-map-support",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b8",
+   "name": "eslint-config",
+   "version": "^10.0.0",
+   "purl": "pkg:npm/%40antfu/eslint-config",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@antfu"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b9",
+   "name": "plugin-xml",
+   "version": "^3.4.2",
+   "purl": "pkg:npm/%40prettier/plugin-xml",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@prettier"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b10",
+   "name": "debug",
+   "version": "^4.1.13",
+   "purl": "pkg:npm/%40types/debug",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b11",
+   "name": "fs-extra",
+   "version": "^11.0.4",
+   "purl": "pkg:npm/%40types/fs-extra",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b12",
+   "name": "node",
+   "version": "^26.6.6",
+   "purl": "pkg:npm/%40types/node",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b13",
+   "name": "semver",
+   "version": "^7.8.0",
+   "purl": "pkg:npm/%40types/semver",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b14",
+   "name": "source-map-support",
+   "version": "^0.5.10",
+   "purl": "pkg:npm/%40types/source-map-support",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b15",
+   "name": "coverage-v8",
+   "version": "^5.0.5",
+   "purl": "pkg:npm/%40vitest/coverage-v8",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@vitest"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b16",
+   "name": "eslint-plugin-format",
+   "version": "^2.0.1",
+   "purl": "pkg:npm/eslint-plugin-format",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b17",
+   "name": "nodemon",
+   "version": "^3.1.14",
+   "purl": "pkg:npm/nodemon",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b18",
+   "name": "rimraf",
+   "version": "^6.1.3",
+   "purl": "pkg:npm/rimraf",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b19",
+   "name": "ts-node",
+   "version": "^10.9.2",
+   "purl": "pkg:npm/ts-node",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b20",
+   "name": "typedoc",
+   "version": "^0.28.20",
+   "purl": "pkg:npm/typedoc",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b21",
+   "name": "typescript",
+   "version": "^6.0.3",
+   "purl": "pkg:npm/typescript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b22",
+   "name": "vitest",
+   "version": "^5.0.5",
+   "purl": "pkg:npm/vitest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21",
+    "b22"
+   ]
+  }
+ ]
+}

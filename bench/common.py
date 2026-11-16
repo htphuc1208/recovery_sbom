@@ -14,3 +14,11 @@ def save_json(obj, path):
 
 def load_json(path):
     return json.loads(Path(path).read_text())
+
+
+def sample_dir(eco: str, sample: str) -> Path:
+    """Directory of a benchmark sample: set B (containers), set A (dev/test) or set H (hold-out collected for v2)."""
+    if eco == "container":
+        return BENCH / "B" / sample
+    d = BENCH / "A" / eco / sample
+    return d if d.exists() else BENCH / "H" / eco / sample

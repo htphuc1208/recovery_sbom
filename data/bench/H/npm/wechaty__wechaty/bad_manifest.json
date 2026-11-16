@@ -1,0 +1,562 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-15T17:11:38-08:00",
+  "component": {
+   "type": "application",
+   "name": "wechaty/wechaty",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "b0",
+   "name": "brolog",
+   "version": "^1.14.2",
+   "purl": "pkg:npm/brolog",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b1",
+   "name": "clone-class",
+   "version": "^1.1.1",
+   "purl": "pkg:npm/clone-class",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b2",
+   "name": "cmd-ts",
+   "version": "^0.10.0",
+   "purl": "pkg:npm/cmd-ts",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b3",
+   "name": "cockatiel",
+   "version": "^4.0.0",
+   "purl": "pkg:npm/cockatiel",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b4",
+   "name": "cross-spawn",
+   "version": "^7.0.3",
+   "purl": "pkg:npm/cross-spawn",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b5",
+   "name": "dotenv",
+   "version": "^16.0.0",
+   "purl": "pkg:npm/dotenv",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b6",
+   "name": "file-box",
+   "version": "^1.4.15",
+   "purl": "pkg:npm/file-box",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b7",
+   "name": "fp-ts",
+   "version": "^2.11.9",
+   "purl": "pkg:npm/fp-ts",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b8",
+   "name": "gerror",
+   "version": "^1.0.16",
+   "purl": "pkg:npm/gerror",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b9",
+   "name": "get-port",
+   "version": "^6.1.2",
+   "purl": "pkg:npm/get-port",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b10",
+   "name": "json-rpc-peer",
+   "version": "^0.17.0",
+   "purl": "pkg:npm/json-rpc-peer",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b11",
+   "name": "memory-card",
+   "version": "^1.1.2",
+   "purl": "pkg:npm/memory-card",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b12",
+   "name": "open-graph",
+   "version": "^0.2.6",
+   "purl": "pkg:npm/open-graph",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b13",
+   "name": "rx-queue",
+   "version": "^1.0.5",
+   "purl": "pkg:npm/rx-queue",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b14",
+   "name": "state-switch",
+   "version": "^1.6.3",
+   "purl": "pkg:npm/state-switch",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b15",
+   "name": "wechaty-puppet",
+   "version": "^1.20.1",
+   "purl": "pkg:npm/wechaty-puppet",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b16",
+   "name": "wechaty-puppet-service",
+   "version": "^1.19.8",
+   "purl": "pkg:npm/wechaty-puppet-service",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b17",
+   "name": "wechaty-puppet-wechat4u",
+   "version": "^1.13.15",
+   "purl": "pkg:npm/wechaty-puppet-wechat4u",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b18",
+   "name": "wechaty-token",
+   "version": "^1.1.1",
+   "purl": "pkg:npm/wechaty-token",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b19",
+   "name": "ws",
+   "version": "^8.5.0",
+   "purl": "pkg:npm/ws",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b20",
+   "name": "biome",
+   "version": "^2.6.5",
+   "purl": "pkg:npm/%40biomejs/biome",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@biomejs"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b21",
+   "name": "semver",
+   "version": "^0.6.0",
+   "purl": "pkg:npm/%40chatie/semver",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@chatie"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b22",
+   "name": "cross-spawn",
+   "version": "^6.0.2",
+   "purl": "pkg:npm/%40types/cross-spawn",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b23",
+   "name": "glob",
+   "version": "^7.2.0",
+   "purl": "pkg:npm/%40types/glob",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b24",
+   "name": "open-graph",
+   "version": "^0.2.2",
+   "purl": "pkg:npm/%40types/open-graph",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b25",
+   "name": "qrcode-terminal",
+   "version": "^0.12.0",
+   "purl": "pkg:npm/%40types/qrcode-terminal",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b26",
+   "name": "ws",
+   "version": "^8.5.3",
+   "purl": "pkg:npm/%40types/ws",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@types"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b27",
+   "name": "native",
+   "version": "npm:typescript@^7.0.2",
+   "purl": "pkg:npm/%40typescript/native",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ],
+   "group": "@typescript"
+  },
+  {
+   "type": "library",
+   "bom-ref": "b28",
+   "name": "glob",
+   "version": "^7.2.0",
+   "purl": "pkg:npm/glob",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b29",
+   "name": "jsdoc-to-markdown",
+   "version": "^7.1.1",
+   "purl": "pkg:npm/jsdoc-to-markdown",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b30",
+   "name": "markdownlint-cli",
+   "version": "^0.50.0",
+   "purl": "pkg:npm/markdownlint-cli",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b31",
+   "name": "qrcode-terminal",
+   "version": "^0.12.0",
+   "purl": "pkg:npm/qrcode-terminal",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b32",
+   "name": "shx",
+   "version": "^0.3.4",
+   "purl": "pkg:npm/shx",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b33",
+   "name": "sloc",
+   "version": "^0.2.1",
+   "purl": "pkg:npm/sloc",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b34",
+   "name": "tsx",
+   "version": "^4.23.15",
+   "purl": "pkg:npm/tsx",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b35",
+   "name": "typed-emitter",
+   "version": "^1.5.0-from-event",
+   "purl": "pkg:npm/typed-emitter",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b36",
+   "name": "typedoc",
+   "version": "^1.0.0-dev.4",
+   "purl": "pkg:npm/typedoc",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b37",
+   "name": "wechaty-puppet-mock",
+   "version": "^1.18.2",
+   "purl": "pkg:npm/wechaty-puppet-mock",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21",
+    "b22",
+    "b23",
+    "b24",
+    "b25",
+    "b26",
+    "b27",
+    "b28",
+    "b29",
+    "b30",
+    "b31",
+    "b32",
+    "b33",
+    "b34",
+    "b35",
+    "b36",
+    "b37"
+   ]
+  }
+ ]
+}

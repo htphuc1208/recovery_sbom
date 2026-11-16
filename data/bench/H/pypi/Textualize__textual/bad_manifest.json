@@ -1,0 +1,610 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-10-09T18:24:09+01:00",
+  "component": {
+   "type": "application",
+   "name": "Textualize/textual",
+   "bom-ref": "root"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "b0",
+   "name": "markdown-it-py",
+   "version": ">=2.1.0",
+   "purl": "pkg:pypi/markdown-it-py",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b1",
+   "name": "mdit-py-plugins",
+   "version": "",
+   "purl": "pkg:pypi/mdit-py-plugins",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b2",
+   "name": "rich",
+   "version": ">=14.2.0",
+   "purl": "pkg:pypi/rich",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b3",
+   "name": "typing-extensions",
+   "version": ">=4.4.0,<5",
+   "purl": "pkg:pypi/typing-extensions",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b4",
+   "name": "platformdirs",
+   "version": ">=3.6.0,<5",
+   "purl": "pkg:pypi/platformdirs",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b5",
+   "name": "tree-sitter",
+   "version": ">=0.25.0",
+   "purl": "pkg:pypi/tree-sitter",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b6",
+   "name": "tree-sitter-python",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-python",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b7",
+   "name": "tree-sitter-markdown",
+   "version": ">=0.3.0",
+   "purl": "pkg:pypi/tree-sitter-markdown",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b8",
+   "name": "tree-sitter-json",
+   "version": ">=0.24.0",
+   "purl": "pkg:pypi/tree-sitter-json",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b9",
+   "name": "tree-sitter-toml",
+   "version": ">=0.6.0",
+   "purl": "pkg:pypi/tree-sitter-toml",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b10",
+   "name": "tree-sitter-yaml",
+   "version": ">=0.6.0",
+   "purl": "pkg:pypi/tree-sitter-yaml",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b11",
+   "name": "tree-sitter-html",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-html",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b12",
+   "name": "tree-sitter-css",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-css",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b13",
+   "name": "tree-sitter-javascript",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-javascript",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b14",
+   "name": "tree-sitter-rust",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-rust",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b15",
+   "name": "tree-sitter-go",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-go",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b16",
+   "name": "tree-sitter-regex",
+   "version": ">=0.24.0",
+   "purl": "pkg:pypi/tree-sitter-regex",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b17",
+   "name": "tree-sitter-xml",
+   "version": ">=0.7.0",
+   "purl": "pkg:pypi/tree-sitter-xml",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b18",
+   "name": "tree-sitter-sql",
+   "version": ">=0.3.11",
+   "purl": "pkg:pypi/tree-sitter-sql",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b19",
+   "name": "tree-sitter-java",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-java",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b20",
+   "name": "tree-sitter-bash",
+   "version": ">=0.23.0",
+   "purl": "pkg:pypi/tree-sitter-bash",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b21",
+   "name": "pygments",
+   "version": ">=2.19.2,<3",
+   "purl": "pkg:pypi/pygments",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b22",
+   "name": "black",
+   "version": "24.4.2",
+   "purl": "pkg:pypi/black",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b23",
+   "name": "griffe",
+   "version": "0.32.3",
+   "purl": "pkg:pypi/griffe",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b24",
+   "name": "httpx",
+   "version": ">=0.23.1,<0.24",
+   "purl": "pkg:pypi/httpx",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b25",
+   "name": "mkdocs",
+   "version": ">=1.3.0,<2",
+   "purl": "pkg:pypi/mkdocs",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b26",
+   "name": "mkdocs-exclude",
+   "version": ">=1.0.2,<2",
+   "purl": "pkg:pypi/mkdocs-exclude",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b27",
+   "name": "mkdocs-git-revision-date-localized-plugin",
+   "version": ">=1.2.5,<2",
+   "purl": "pkg:pypi/mkdocs-git-revision-date-localized-plugin",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b28",
+   "name": "mkdocs-material",
+   "version": ">=9.0.11,<10",
+   "purl": "pkg:pypi/mkdocs-material",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b29",
+   "name": "mkdocs-rss-plugin",
+   "version": ">=1.5.0,<2",
+   "purl": "pkg:pypi/mkdocs-rss-plugin",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b30",
+   "name": "mkdocstrings",
+   "version": ">=0.20.0,<0.21",
+   "purl": "pkg:pypi/mkdocstrings",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b31",
+   "name": "mkdocstrings-python",
+   "version": ">=1.0.0,<2",
+   "purl": "pkg:pypi/mkdocstrings-python",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b32",
+   "name": "mypy",
+   "version": ">=1.0.0,<2",
+   "purl": "pkg:pypi/mypy",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b33",
+   "name": "pre-commit",
+   "version": ">=2.13.0,<3",
+   "purl": "pkg:pypi/pre-commit",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b34",
+   "name": "pytest",
+   "version": ">=8.3.1,<9",
+   "purl": "pkg:pypi/pytest",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b35",
+   "name": "pytest-xdist",
+   "version": ">=3.6.1,<4",
+   "purl": "pkg:pypi/pytest-xdist",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b36",
+   "name": "pytest-asyncio",
+   "version": "",
+   "purl": "pkg:pypi/pytest-asyncio",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b37",
+   "name": "pytest-cov",
+   "version": ">=5.0.0,<6",
+   "purl": "pkg:pypi/pytest-cov",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b38",
+   "name": "textual-dev",
+   "version": ">=1.7.0,<2",
+   "purl": "pkg:pypi/textual-dev",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b39",
+   "name": "types-setuptools",
+   "version": ">=67.2.0.1,<68",
+   "purl": "pkg:pypi/types-setuptools",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b40",
+   "name": "isort",
+   "version": ">=5.13.2,<6",
+   "purl": "pkg:pypi/isort",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "b41",
+   "name": "pytest-textual-snapshot",
+   "version": ">=1.0.0,<2",
+   "purl": "pkg:pypi/pytest-textual-snapshot",
+   "properties": [
+    {
+     "name": "dev",
+     "value": "true"
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7",
+    "b8",
+    "b9",
+    "b10",
+    "b11",
+    "b12",
+    "b13",
+    "b14",
+    "b15",
+    "b16",
+    "b17",
+    "b18",
+    "b19",
+    "b20",
+    "b21",
+    "b22",
+    "b23",
+    "b24",
+    "b25",
+    "b26",
+    "b27",
+    "b28",
+    "b29",
+    "b30",
+    "b31",
+    "b32",
+    "b33",
+    "b34",
+    "b35",
+    "b36",
+    "b37",
+    "b38",
+    "b39",
+    "b40",
+    "b41"
+   ]
+  }
+ ]
+}

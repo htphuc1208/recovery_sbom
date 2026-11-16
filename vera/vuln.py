@@ -146,14 +146,21 @@ def _affected_version(aff: dict, version: str, eco: str) -> bool:
     return False
 
 
-def vulns_for(eco: str, name: str, version: str) -> list[tuple[str, float, str]]:
-    """[(canonical_id, severity, osv_id)] affecting (eco,name,version). eco like 'PyPI' or 'Debian:12'."""
+def vulns_for(eco: str, name: str, version: str, strict: bool = True) -> list[tuple[str, float, str]]:
+    """[(canonical_id, severity, osv_id)] affecting (eco,name,version). eco like 'PyPI' or 'Debian:12'.
+    strict=False reproduces the v1 matcher, which applied the ranges of EVERY package listed in an advisory to the
+    queried package (e.g. netty-codec-http 4.2.x reported for CVE-2019-20444 because the same advisory lists
+    org.jboss.netty:netty without a fix). Found by comparing with osv-scanner (bench/osv_agreement.py); kept only so
+    that v1's internal task ordering and cached agent conversations replay unchanged. All scoring uses strict=True."""
     if not eco or not name or not version:
         return []
     base = eco.split(":")[0]
+    want = _norm_name(base, name)
     out = {}
     for adv in advisories_for(base, name):
         for aff in adv["affected"]:
+            if strict and aff.get("name") and _norm_name(base, aff["name"]) != want:
+                continue
             ae = aff.get("eco") or base
             if ":" in eco and ":" in ae and not ae.startswith(eco.split(":")[0] + ":" + eco.split(":")[1]):
                 continue  # distro release mismatch

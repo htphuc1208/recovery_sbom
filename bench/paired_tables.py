@@ -140,7 +140,7 @@ def v2_tables():
                 paired(sub, ms, V2, V2, f"paired_v2_ablation_{lv}", f"Ablation v2 – {lv}")
     hv = maybe("degraded_heavy")
     if hv is not None and "VERA2" + Q in set(hv.method):
-        r = one(hv, ["B1-ts", "B3" + Q, V1, "VERA" + Q, V2, "VERA2-noProposals" + Q, "VERA2" + Q], "paired_v2_heavy_llm",
+        r = one(hv, ["B1-ts", "B3" + Q, V1, "VERA" + Q, V2, "VERA2" + Q, "VERA2-proposals" + Q], "paired_v2_heavy_llm",
                 "Suy giảm nặng – có LLM (Qwen3.6-35B)", anchor="VERA2" + Q, ref="VERA2" + Q)
         if r:
             bar(r[1], "v2_heavy_llm.png", "SBOM suy giảm nặng: vuln F1 (cặp mẫu, v1 vs v2)")
@@ -171,7 +171,7 @@ def v2_tables():
 
 
 def proposal_stats():
-    """How good are the LLM version proposals? (runs of VERA2@<model>)"""
+    """How good are the LLM version proposals? (runs of VERA2-proposals@<model>)"""
     out = []
     for exp in ("degraded_heavy", "main_natural", "containers"):
         p = R / f"{exp}.csv"
@@ -180,7 +180,7 @@ def proposal_stats():
         df = pd.read_csv(p)
         if "x_proposals_targets" not in df:
             continue
-        df = df[df.method.str.startswith("VERA2@") & df.error.isna()]
+        df = df[df.method.str.startswith("VERA2-proposals@") & df.error.isna()]
         if exp == "containers":
             df = df[df.degrade == "heavy"]
         if df.empty:
@@ -209,7 +209,7 @@ def proposal_accuracy():
     for exp in ("degraded_heavy", "main_natural"):
         c = defaultdict(int)
         reasons = defaultdict(int)
-        for f in (R / "runs" / exp).glob("VERA2@*/*.traces.json"):
+        for f in (R / "runs" / exp).glob("VERA2-proposals@*/*.traces.json"):
             run = json.loads(f.with_name(f.name.replace(".traces.json", ".json")).read_text())
             truth = sbom_io.load(sample_dir(run["eco"], run["sample"]) / "truth.json")
             tv = defaultdict(set)

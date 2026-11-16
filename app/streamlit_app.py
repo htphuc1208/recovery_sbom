@@ -25,7 +25,7 @@ def demo_samples():
     for eco in ("npm", "pypi", "maven"):
         for d in sorted((BENCH / "A" / eco).iterdir()) if (BENCH / "A" / eco).exists() else []:
             if (d / "truth.json").exists():
-                out[f"[{eco}] {d.name} (manifest-only, lỗi tự nhiên)"] = ("A", str(d))
+                out[f"[{eco}] {d.name}"] = ("A", str(d))
     for d in sorted((BENCH / "B").iterdir()) if (BENCH / "B").exists() else []:
         if (d / "truth.json").exists():
             out[f"[container] {d.name} (suy giảm mức medium)"] = ("B", str(d))
@@ -33,12 +33,13 @@ def demo_samples():
 
 
 @st.cache_resource(show_spinner=False)
-def load_demo(kind, path):
+def load_demo(kind, path, level=None):
+    """level None: natural bad SBOM (manifest-only, set A); otherwise the ground truth degraded at that level."""
     truth = sbom_io.load(Path(path) / "truth.json")
-    if kind == "A":
+    if kind == "A" and not level:
         bad = sbom_io.load(Path(path) / "bad_manifest.json")
     else:
-        bad, _ = degrade(truth, "medium", 0)
+        bad, _ = degrade(truth, level or "medium", 0)
         bad.metadata["timestamp"] = truth.metadata.get("timestamp")
     return bad, truth
 
@@ -60,8 +61,14 @@ if src.startswith("Mẫu"):
     ds = demo_samples()
     if ds:
         key = st.sidebar.selectbox("Chọn mẫu", list(ds))
-        bad, truth = load_demo(*ds[key])
-        bad_key = f"demo:{key}"
+        level = None
+        if ds[key][0] == "A":
+            kinds = {"Lỗi tự nhiên (manifest-only: range, thiếu transitive)": None,
+                     "Suy giảm nặng (mất version / PURL / 30% component)": "heavy",
+                     "Suy giảm trung bình": "medium"}
+            level = kinds[st.sidebar.radio("Dạng lỗi của SBOM đầu vào", list(kinds))]
+        bad, truth = load_demo(*ds[key], level)
+        bad_key = f"demo:{key}:{level}"
 else:
     up = st.sidebar.file_uploader("SBOM (CycloneDX / SPDX JSON)", type=["json"])
     if up:

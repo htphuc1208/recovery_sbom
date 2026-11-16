@@ -44,7 +44,10 @@ class VeraConfig:
     use_dedupe: bool = False         # npm: one copy when a chosen version satisfies another requirement
                                      # (opt-in: no gain on the dev split - macro vuln F1 0.700 -> 0.686, micro 0.602 -> 0.603)
     use_closure: bool = True         # recover dropped components through dependency closure
-    use_llm_proposals: bool = True   # batched LLM version proposals, accepted only if verified
+    # LLM proposals are OFF by default: on the dev split (Qwen3.6-35B) vuln F1 fell 0.777 -> 0.739 (alpha 0.3) / 0.720.
+    # Where the verified proposal differs from the symbolic choice it is right less often (npm 21% vs 38%, PyPI 13% vs
+    # 24%): the verifier removes invented values, it cannot make an existing version the correct one.
+    use_llm_proposals: bool = False  # batched LLM version proposals, accepted only if verified
     agent_version_tasks: bool = False  # v1's per-component ReAct version tasks (costly, no measured gain)
     use_root_timestamp: bool = True  # SBOM without timestamp: use the release date of its root artifact
     strict_matcher: bool = True      # False = v1's vulnerability matcher inside VUG / agent tools (see vuln.vulns_for)
@@ -88,7 +91,7 @@ def _eco_params(cfg, majority):
 
 
 # v2 parameters: global defaults + per-ecosystem overrides, tuned on the dev split only (bench/tune.py v2)
-V2_DEFAULTS = {"lock_model": "shared", "eps": 0.6, "lock_weight": 0.5, "kappa": 3000.0, "alpha": 0.7,
+V2_DEFAULTS = {"lock_model": "shared", "eps": 0.6, "lock_weight": 0.5, "kappa": 3000.0, "alpha": 0.3,
                "closure_markers": "linux", "closure_optional": False, "closure_ecos": ("npm", "pypi", "maven")}
 ECO_DEFAULTS_V2: dict = {"npm": {}, "pypi": {}, "maven": {}}
 

@@ -30,7 +30,8 @@ stream4() {  # model comparison (Opus 5 vs Qwen family)
   $R main_natural --methods B4 --model claude-opus-5 --split test --limit 3
 }
 # ---------------------------------------------------------------- VERA v2 (run after the v1 streams; v1 runs are never overwritten)
-# VERA = v1, VERA2 = v2 (closure, release train, npm dedupe, root-release timestamp, verified LLM proposals).
+# VERA = v1, VERA2 = v2 (dependency closure, release train, root-release timestamp).
+# Opt-in v2 components that did not help on the dev split: -locktime, -dedupe, -proposals (reported as ablations).
 # Set H (hold-out) was collected after v1 was frozen: python -m bench.collect_repos --eco npm|pypi --target 12 --set H
 stream5() {  # v2 symbolic: full test split, containers, hold-out, ablation
   $R main_natural --methods VERA2-noLLM --split test
@@ -45,7 +46,7 @@ stream5() {  # v2 symbolic: full test split, containers, hold-out, ablation
   $R ablation_v2 --methods $A,$A-dedupe,$A-noSiblings,$A-locktime --split test
 }
 stream6() {  # v2 with LLM; heavy subset doubled to 16 per ecosystem (n = 48) for v1, v2 and B3
-  $R degraded_heavy --methods VERA2,VERA2-noProposals --model $Q --degrade heavy --split test --limit 16
+  $R degraded_heavy --methods VERA2,VERA2-proposals --model $Q --degrade heavy --split test --limit 16
   $R main_natural --methods VERA2 --model $Q --split test --limit 12
   $R containers --sets container --methods VERA2 --model $Q --degrade heavy --seeds 0,1
 }

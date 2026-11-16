@@ -72,7 +72,7 @@ def method_fn(name: str, model: str | None):
             if o == "noClosure": cfg.use_closure = False
             if o == "noSiblings": cfg.use_siblings = False
             if o == "dedupe": cfg.use_dedupe = True          # opt-in (off by default, see VeraConfig)
-            if o == "noProposals": cfg.use_llm_proposals = False
+            if o == "proposals": cfg.use_llm_proposals = True    # opt-in (off by default, see VeraConfig)
             if o == "versionTasks": cfg.agent_version_tasks = True
             if o == "noLLM": cfg.use_llm = False
             if o == "noTemporal": cfg.use_temporal = False

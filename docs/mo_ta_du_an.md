@@ -101,12 +101,15 @@ Chia dev/test cố định theo hash tên (34 dev / 78 test). Tham số chỉ ti
 
 | Kịch bản | Kết quả |
 |---|---|
-| RQ1 | SBOM manifest‑only chỉ phát hiện 11.1% (Maven), 1.6% (npm), 0.1% (PyPI) lỗ hổng thật |
-| RQ2/RQ3, SBOM lỗi tự nhiên (n = 78) | vuln F1: SBOM gốc 0.17 → heuristic 0.29 → re‑resolve 0.49 → **VERA 0.63** (p = 0.006); recall High/Critical 0.04 → 0.66 |
-| RQ4, LLM tổng quát | B3/B4 đạt 0.25–0.30 và bịa 1–14% giá trị; VERA 0.68–0.74 trên cùng mẫu, không bịa |
-| RQ4, lỗi định danh | Container mất distro: 0.47 → **0.66** (p = 0.005); Maven mất groupId: 0.73 → 0.82 |
-| RQ5 | VUG đạt F1 tối đa với ~11 lời gọi LLM; FIFO cần ~23 lời gọi |
-| Chi phí | VERA không LLM: 2.8 s/SBOM, 0 token; khi bật agent: 34k–76k token/SBOM |
+| RQ1 | SBOM manifest‑only chỉ phát hiện 11.8% (Maven), 1.6% (npm), 0.1% (PyPI) lỗ hổng thật |
+| RQ2/RQ3, SBOM lỗi tự nhiên (n = 78) | vuln F1: SBOM gốc 0.24 → heuristic 0.31 → re‑resolve 0.43 → **VERA 0.60** (p = 0.003); recall High/Critical 0.04 → 0.57; lặp lại trên 24 repo hold‑out (VERA 0.58, re‑resolve 0.41) |
+| RQ4, LLM tổng quát | B3/B4 đạt 0.21–0.29 và bịa 1–14% giá trị; VERA 0.66–0.73 trên cùng mẫu, không bịa |
+| RQ4, lỗi định danh | Container mất distro: 0.48 → **0.65** (p = 0.005); Maven mất groupId: 0.61 → 0.73 |
+| v2, SBOM suy giảm nặng | closure + release‑train: recall lỗ hổng 0.60 → 0.72; vuln F1 0.63 → 0.65 (test), 0.64 → 0.70 (hold‑out), 0.67 → 0.71 (có agent, n = 48) |
+| v2, độ tin cậy của phép đo | matcher khớp 100% với osv‑scanner trong cùng snapshot; một lỗi chấm điểm của v1 được phát hiện, sửa, và mọi số liệu được chấm lại |
+| v2, kết quả âm tính | LLM đề xuất version có kiểm chứng (47% đúng), suy luận thời điểm lock chung (không ổn định qua các tập), npm dedupe (không tác động) |
+| RQ5 | VUG đạt F1 tối đa với ~5,5 lời gọi LLM/SBOM; FIFO cần 12–23 lời gọi |
+| Chi phí | VERA không LLM: 2–5 s/SBOM, 0 token; khi bật agent: 34k–76k token/SBOM |
 
 **Kết luận:** lõi ký hiệu dựa trên ngữ nghĩa package manager giải quyết phần lớn lỗi version và transitive. AI Agent chỉ có
 ích khi đứng sau lõi đó, chỉ nhận lỗi định danh, và bị verifier kiểm soát.

@@ -5,6 +5,8 @@
 > **Lưu ý về số liệu.** Các con số trong tài liệu này lấy từ **tập dev** (25% repo, chỉ dùng để tinh chỉnh) hoặc từ các
 > **lần chạy thử minh hoạ** trong quá trình phát triển. Số liệu chính thức (tập test, ablation, đường cong ngân sách RQ5)
 > nằm trong báo cáo chính sau khi thí nghiệm chạy xong; khi trích dẫn kết quả nên dùng số của tập test.
+> Các con số ở §3.1–3.8 được đo **trước** khi matcher lỗ hổng được sửa (báo cáo §6.9) nên lệch nhẹ so với số chính thức;
+> §3.9 (thành phần của v2) dùng matcher đã sửa.
 
 ---
 
@@ -175,6 +177,48 @@ phân tầng: *confirmed* (≥ 0,95), *likely* (≥ 0,5), *possible* (< 0,5, c�
 
 ---
 
+### 3.9 Các thành phần của v2 (cơ sở và bằng chứng trên tập dev)
+
+Mọi con số dưới đây là trung bình vuln F1 trên **tập dev** (34 SBOM × mức lỗi tương ứng; `results/tuning_dev_v2.csv`).
+
+**Closure — tính đóng của đồ thị phụ thuộc.**
+- *Cơ sở:* package manager cài *bao đóng bắc cầu* của các phụ thuộc: nếu `A@v` có mặt thì mọi requirement không‑optional của
+  `A@v` cũng có mặt. Đây là bất biến của lockfile, không phải heuristic.
+- *Kiểm tra bất biến trước khi dùng:* áp luật lên ground truth **chưa suy giảm** của dev — mọi thứ luật thêm vào là sai. npm:
+  5/6.551 component (0.08%); PyPI: 10/3.766 (0.27%) khi đánh giá marker cho Linux, 41 (1.1%) khi coi mọi nền tảng, 88 (2.3%)
+  khi bỏ qua marker; Maven: 6/84 (7%, phụ thuộc optional/provided) (`tuning_dev_v2_closure_check.csv`).
+- *Bằng chứng:* suy giảm nhẹ/trung bình/nặng: 0.786 → 0.814; npm suy giảm nặng 0.69 → 0.79; F1 comp@version 0.76 → 0.79.
+- *Giới hạn:* component tìm lại có version bất định; trên test closure đổi precision lấy recall (báo cáo §6.8).
+
+**Release‑train mềm.**
+- *Cơ sở:* nhiều namespace phát hành mọi package cùng một version (monorepo: `@babel/*`, `org.eclipse.jetty:*`). B3 (LLM
+  zero‑shot) sửa đúng nhiều version bị xoá hơn v1 chính nhờ tri thức này (báo cáo §6.3).
+- *Thiết kế:* tỉ số hợp lý `1 + κ·w` thay vì lọc cứng — namespace đánh version độc lập (`org.apache.commons:*`) hiếm khi có
+  version trùng tồn tại ở package đích nên không bị ảnh hưởng.
+- *Bằng chứng:* F1 comp@version npm suy giảm nặng 0.60 → 0.63 khi κ tăng 0 → 3000; vuln F1 gần như phẳng (0.757 → 0.759).
+
+**Timestamp từ artifact gốc.**
+- *Cơ sở:* phần mềm được build trước khi phát hành, nên ngày phát hành của component gốc là cận trên của thời điểm resolve.
+  v1 dùng giờ hệ thống khi thiếu timestamp, khiến kết quả trôi theo ngày chạy và có thể chọn version ra đời sau artifact.
+- *Bằng chứng:* F1 comp@version Maven suy giảm nặng 0.62 → 0.68; vuln F1 không đổi có ý nghĩa.
+
+**Suy luận thời điểm lock (không được chọn).**
+- *Cơ sở:* các package của một lockfile được resolve cùng nhau; version đã biết là quan sát bị kiểm duyệt khoảng của thời
+  điểm resolve (Turnbull 1976). Với cửa sổ tính theo dòng major, mô hình suy ra lock quá cũ (vd. `microsoft/playwright`:
+  124 ngày thay vì ~40) vì component bị cha ghim ở dải hẹp trông như "bị khoá từ lâu"; cửa sổ phải tính theo đúng range mà
+  các component cha trong SBOM yêu cầu.
+- *Bằng chứng:* F1 comp@version 0.723 → 0.746 nhưng vuln F1 0.757 → 0.699–0.745 và Brier không cải thiện.
+- *Giả thuyết đã kiểm tra và bác bỏ:* "package có advisory được cập nhật nhanh hơn". Trên truth của dev, package có advisory
+  thậm chí *cũ* hơn một chút (tỉ lệ không ở bản mới nhất: npm 28% so với 24%, PyPI 52% so với 45%); khác biệt thật là chúng
+  phát hành dày hơn nhiều (trung vị tuổi version cài đặt trên PyPI: 146 ngày so với 307).
+
+**LLM đề xuất version có kiểm chứng (không được chọn).**
+- *Cơ sở:* dùng LLM làm bộ sinh đề xuất, verifier làm bộ lọc (generate‑then‑verify) để lấy recall của B3 mà không bịa.
+- *Bằng chứng:* vuln F1 0.777 → 0.739 (α = 0.3), 0.720 (α ≥ 0.5). Khi đề xuất đã qua verifier khác lựa chọn ký hiệu, LLM đúng
+  21% còn lõi ký hiệu đúng 38% (npm); 13% so với 24% (PyPI). Verifier kiểm được *tồn tại*, không kiểm được *đúng*.
+
+**npm dedupe (không được chọn).** Macro vuln F1 0.700 → 0.686, micro 0.602 → 0.603 trên SBOM tự nhiên npm.
+
 ## 4. Phụ lục: công thức
 
 **Temporal resolver model.** Gọi `v_1, …, v_n` là các version thoả range, sắp theo ngày phát hành `p_1 < … < p_n ≤ ts`.
@@ -224,3 +268,4 @@ ground truth.
 - E. T. Jaynes, *Information Theory and Statistical Mechanics*, Physical Review 106(4), 1957
 - G. W. Brier, *Verification of Forecasts Expressed in Terms of Probability*, Monthly Weather Review 78(1), 1950
 - T. Gneiting, A. E. Raftery, *Strictly Proper Scoring Rules, Prediction, and Estimation*, JASA 102(477), 2007
+- B. W. Turnbull, *The Empirical Distribution Function with Arbitrarily Grouped, Censored and Truncated Data*, JRSS B 38(3), 1976

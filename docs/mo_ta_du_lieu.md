@@ -22,6 +22,7 @@ Có đủ 5 gói thì có thể tái lập **chính xác** mọi số liệu tro
 | A‑npm | `data/bench/A/npm/` | 40 repo | GitHub, ≥1000★, có `package-lock.json` | `bad_manifest.json` | `truth.json` (từ lockfile) | RQ2–RQ5, suy giảm |
 | A‑PyPI | `data/bench/A/pypi/` | 40 repo | GitHub, có `uv.lock`/`poetry.lock` | `bad_manifest.json` | `truth.json` (từ lockfile) | RQ2–RQ5, suy giảm |
 | A‑Maven | `data/bench/A/maven/` | 32 bản phát hành (19 artifact) | Maven Central | `bad_manifest.json` (từ `pom.xml`) | `truth.json` (SBOM do `cyclonedx-maven-plugin` công bố) | RQ2–RQ5, suy giảm |
+| H‑hold‑out | `data/bench/H/{npm,pypi}/` | 24 repo (12 + 12) | Các repo *kế tiếp* trong cùng danh sách tìm kiếm GitHub của tập A, thu ngày 16/11/2026 sau khi đóng băng v1 | `bad_manifest.json` | `truth.json` (từ lockfile) | §6.8: phép thử độc lập cho v1 vs v2; không dùng để thiết kế/tinh chỉnh, không tách dev/test |
 | B‑container | `data/bench/B/` | 12 image | Docker Hub, pin digest | sinh lúc chạy bằng toán tử suy giảm | `truth.json` (Syft v1.18.1) | §6.4 |
 | Khảo sát | `data/bench/survey/<ngôn ngữ>/` | 88 file (83 SBOM phân tích được) | GitHub dependency graph API | — (dữ liệu quan sát) | — | RQ1 |
 | OSV | `data/osv/` | 364.040 advisory | osv.dev (PyPI, npm, Maven, Debian, Alpine) | — | — | đối chiếu lỗ hổng |
@@ -132,13 +133,20 @@ Kết quả là tất định theo `(mẫu, mức, seed)`, nên cùng tham số 
 results/runs/<kịch bản>/<phương pháp>[@model]/<eco>__<mẫu>__<natural|light|medium|heavy>__s<seed>.json
                                               …/<cùng tên>.traces.json   # chỉ với phương pháp dùng LLM
 ```
-* `<kịch bản>`: `main_natural`, `degraded_{light,medium,heavy}`, `containers`, `ablation`, `ablation_llm`, `rq5_budget`.
+* `<kịch bản>`: `main_natural`, `degraded_{light,medium,heavy}`, `containers`, `ablation`, `ablation_llm`, `rq5_budget`;
+  của v2: `holdout` (tập H, cả ba mức lỗi), `ablation_v2`. Phương pháp `VERA…` là v1, `VERA2…` là v2 (hậu tố `-noClosure`,
+  `-noSiblings`, `-noRootTs`, `-locktime`, `-dedupe`, `-proposals`).
+* **Phiên bản số liệu:** mọi `vuln_*` trong các file hiện tại được chấm bằng matcher đã sửa và đối chiếu với osv‑scanner
+  (báo cáo §6.9). Số chấm bằng matcher cũ nằm ở commit `221980d`.
 * `*.json`: metric của một SBOM. Gồm thời gian, số lời gọi evidence/LLM, token; P/R/F1 component, `exact_*` (component@version),
   `version_acc`, `defective_fixed`; P/R/F1 lỗ hổng (`vuln_*`), `vuln_r_high`, `vuln_brier`, danh sách `vuln_fp`/`vuln_fn`;
   `ntia`, `hallucination`; thống kê task agent (`x_*`).
 * `*.traces.json`: danh sách quyết định của agent. Mỗi phần tử có `component`, `kind` (version/identity/distro), `value` (giá trị
   VUG), `proposal` (giá trị đề xuất, bằng chứng, lập luận), `accepted` và `reason` của verifier.
 * `results/<kịch bản>.csv`: gộp các run. `results/table_*.csv`: bảng trong báo cáo. `figures/*.png`: hình.
+* Riêng v2: `table_v1_vs_v2.csv` (so sánh cặp mọi kịch bản), `table_paired_v2_*.csv`, `table_v2_proposals.csv` (độ chính xác đề
+  xuất của LLM so với ground truth), `tuning_dev_v2*.csv` (chọn thành phần trên dev), `table_osv_agreement.csv` +
+  `osv_agreement_diff.csv` (đối chiếu matcher với osv‑scanner).
 
 ## 3. Cách khai thác
 
@@ -184,9 +192,16 @@ for (aid, js) in db.execute("select id, json from adv where eco='npm' and name='
 ### 3.4 Tái lập thí nghiệm
 ```bash
 export VERA_OFFLINE=1                    # mọi HTTP/LLM lấy từ cache, số liệu khớp báo cáo
-bash bench/run_all.sh                    # toàn bộ kịch bản (xem README, mục "Dataset & code theo kịch bản")
+bash bench/run_all.sh                    # kịch bản v1 (xem README, mục "Dataset & code theo kịch bản")
+bash bench/run_all.sh v2                 # kịch bản v2: test, hold-out, ablation, LLM n = 48
+.venv/bin/python -m bench.reevaluate --check   # replay mọi run từ cache và so với số đã lưu (không ghi gì)
 .venv/bin/python -m bench.paired_tables  # bảng + kiểm định Wilcoxon + hình
-.venv/bin/python -m bench.analysis rq1 budget calibration
+.venv/bin/python -m bench.significance   # micro-F1 + hiệu chỉnh Holm
+.venv/bin/python -m bench.analysis rq1 main degraded ablation budget calibration
+```
+SBOM không có timestamp (26/32 mẫu Maven) dùng ngày snapshot OSV (`data/osv/SNAPSHOT_DATE`, 15:00 UTC) làm mốc thời gian nên
+kết quả không phụ thuộc ngày chạy; đổi mốc bằng biến môi trường `VERA_NOW=<ISO>`.
+```bash
 ```
 Một kịch bản lẻ: `.venv/bin/python -m bench.run_experiments <kịch bản> --methods <...> [--model M] [--degrade L] [--split test] [--limit N] [--seeds 0,1]`.
 

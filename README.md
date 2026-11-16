@@ -4,8 +4,19 @@
 groupId, distro, license, thiếu component transitive) và đo tác động của việc khôi phục lên **đánh giá lỗ hổng**.
 Mô tả dự án: [docs/mo_ta_du_an.md](docs/mo_ta_du_an.md) · Báo cáo đầy đủ (tiếng Việt): [docs/bao_cao.md](docs/bao_cao.md) · Outline thuyết trình: [docs/thuyet_trinh_outline.md](docs/thuyet_trinh_outline.md).
 
-**Kết quả chính (tập test, SBOM lỗi tự nhiên, n=78):** vuln F1 0.17 (SBOM gốc) → 0.29 (heuristic) → 0.49 (re‑resolve bằng npm/uv) → **0.63 (VERA)**;
-LLM agent tổng quát 0.25–0.30 với 1–14% giá trị bịa; VERA 0% (verifier). Agent có kiểm chứng giúp ở lỗi định danh (container mất distro: 0.47 → 0.66).
+**Kết quả chính (tập test, SBOM lỗi tự nhiên, n=78):** vuln F1 0.24 (SBOM gốc) → 0.31 (heuristic) → 0.43 (re‑resolve bằng npm/uv) → **0.60 (VERA)**;
+LLM agent tổng quát 0.21–0.29 với 1–14% giá trị bịa; VERA 0% (verifier). Agent có kiểm chứng giúp ở lỗi định danh (container mất distro: 0.48 → 0.65).
+Trên 24 repo hold‑out thu sau khi đóng băng phương pháp: VERA 0.58, re‑resolve 0.41.
+
+**VERA v2** (tag `VERA2…`; `VeraConfig()` mặc định là v2, `VeraConfig.v1()` / `vera repair --v1` là v1):
+* tìm lại component bị xoá bằng tính đóng của đồ thị phụ thuộc (closure) + bằng chứng release‑train + timestamp từ artifact gốc.
+  SBOM suy giảm nặng: recall lỗ hổng 0.60 → 0.72, vuln F1 0.63 → 0.65 (test, p = 0.03), 0.64 → 0.70 (hold‑out, p = 0.007),
+  0.67 → 0.71 khi có agent (n = 48). Không đổi trên SBOM lỗi tự nhiên; không giúp ở mức suy giảm nhẹ.
+* matcher lỗ hổng được đối chiếu với osv‑scanner: **khớp 100%** trên các advisory trong cùng snapshot (30 SBOM, 1.052 phát hiện).
+  Việc đối chiếu tìm ra một lỗi chấm điểm của v1 (dải version của package khác trong cùng advisory bị áp nhầm); **mọi số liệu
+  đã được chấm lại** — con số tiêu đề cũ là 0.17 → 0.63. Chi tiết: [báo cáo §6.9](docs/bao_cao.md).
+* ba kết quả âm tính (tắt mặc định, vẫn chạy được): LLM đề xuất version có kiểm chứng (chỉ 47% đề xuất đã qua verifier là đúng),
+  suy luận thời điểm lock chung (dev −, test +, hold‑out trái chiều), npm dedupe (không tác động). Xem [báo cáo §6.8](docs/bao_cao.md).
 
 ## Cài đặt
 ```bash
@@ -32,19 +43,23 @@ for e in PyPI npm Maven Debian Alpine; do curl -o data/osv/$e.zip https://osv-vu
 ## Sử dụng
 ```bash
 .venv/bin/vera diagnose sbom.json
-.venv/bin/vera repair sbom.json -o fixed.cdx.json --report report.json   # thêm --no-llm để chạy thuần ký hiệu
+.venv/bin/vera repair sbom.json -o fixed.cdx.json --report report.json   # thêm --no-llm để chạy thuần ký hiệu, --v1 để chạy bản v1
 .venv/bin/vera scan fixed.cdx.json
 .venv/bin/streamlit run app/streamlit_app.py                               # UI demo
 ```
 
 ## Thí nghiệm
 ```bash
-.venv/bin/python -m bench.tune          # tinh chỉnh (mu, w) trên tập dev (25% repo)
-bench/run_all.sh                        # toàn bộ thí nghiệm (4 luồng song song)
-.venv/bin/python -m bench.reevaluate    # replay mọi run từ cache + chấm lại bằng metric hiện tại
-.venv/bin/python -m bench.paired_tables # bảng so sánh cặp + Wilcoxon + hình (figures/*.png)
-.venv/bin/python -m bench.analysis rq1 budget calibration
-.venv/bin/python -m pytest -q           # unit test (offline)
+.venv/bin/python -m bench.tune v1       # tinh chỉnh (mu, w) trên tập dev (25% repo)
+.venv/bin/python -m bench.tune v2 base siblings dedupe locktime closure alpha   # chọn thành phần v2 trên dev
+bench/run_all.sh                        # thí nghiệm v1 (4 luồng song song)
+bench/run_all.sh v2                     # thí nghiệm v2: test, hold-out, ablation, LLM n = 48
+.venv/bin/python -m bench.reevaluate    # replay mọi run từ cache + chấm lại bằng metric hiện tại (--check: chỉ so sánh)
+.venv/bin/python -m bench.paired_tables # bảng so sánh cặp + Wilcoxon + hình (figures/*.png), v1 và v2
+.venv/bin/python -m bench.significance  # micro-F1 + hiệu chỉnh Holm
+.venv/bin/python -m bench.osv_agreement # đối chiếu matcher với osv-scanner (cần Docker)
+.venv/bin/python -m bench.analysis rq1 main degraded ablation budget calibration
+.venv/bin/python -m pytest -q           # 39 unit test (offline)
 ```
 Mọi lời gọi HTTP và LLM được cache trong `data/cache/*.sqlite`; đặt `VERA_OFFLINE=1` để chạy lại hoàn toàn từ cache.
 
@@ -70,14 +85,21 @@ gồm SBOM đã sửa + metric (`*.json`) và với phương pháp dùng LLM có
 | RQ5 – ngân sách VUG vs FIFO (§6.6) | suy giảm nặng, tập con | `vera/prioritizer.py` | lệnh `rq5_budget` trong `bench/run_all.sh`; `python -m bench.analysis budget` | `results/runs/rq5_budget/`, `results/table_rq5_budget.csv`, `figures/rq5_budget_curve.png` |
 | Hiệu chỉnh xác suất (§6.7) | các run VERA‑noLLM trên test | `vera/vuln.py`, `bench/analysis.py` | `python -m bench.analysis calibration` | `results/table_calibration.csv`, `figures/calibration.png` |
 | Bảng cặp + Wilcoxon (toàn §6) | `results/runs/` | `bench/reevaluate.py`, `bench/paired_tables.py` | `python -m bench.reevaluate`; `python -m bench.paired_tables` | `results/table_paired_*.csv`, `figures/*.png` |
+| Chọn thành phần v2 trên dev (§6.8) | `data/bench/A`, split dev (34 SBOM) × 4 mức lỗi | `bench/tune.py` | `python -m bench.tune v2 base siblings dedupe locktime closure alpha`; `python -m bench.tune closure-check` | `results/tuning_dev_v2.csv`, `results/tuning_dev_v2_closure_check.csv` |
+| v2 – ký hiệu, toàn bộ test + container (§6.8) | như RQ2 và suy giảm | `vera/graph_completion.py` (closure), `vera/candidates.py` (release‑train), `vera/pipeline.py` | `$R main_natural --methods VERA2-noLLM --split test`; `$R degraded_heavy --methods VERA2-noLLM --degrade heavy --split test` (tương tự `light`, `medium`, `containers`) | `results/runs/*/VERA2-noLLM/`, `results/table_paired_v2_*.csv`, `results/table_v1_vs_v2.csv`, `figures/v1_vs_v2.png` |
+| v2 – tập hold‑out (§6.8) | `data/bench/H/{npm,pypi}/` (24 repo thu sau khi đóng băng v1) | `bench/collect_repos.py --set H` | `python -m bench.collect_repos --eco npm --target 12 --set H`; `$R holdout --sets holdout:npm,holdout:pypi --methods B0,B1-ts,B2,VERA-noLLM,VERA2-noLLM` (thêm `--degrade medium|heavy`) | `results/runs/holdout/`, `results/table_paired_v2_holdout_*.csv` |
+| v2 – ablation (§6.8) | test, tự nhiên / trung bình / nặng | cờ `VeraConfig` | `$R ablation_v2 --methods VERA2-noLLM,VERA2-noLLM-noClosure,VERA2-noLLM-noSiblings,VERA2-noLLM-noRootTs,VERA2-noLLM-locktime --degrade heavy --split test` | `results/runs/ablation_v2/`, `results/table_paired_v2_ablation_*.csv` |
+| v2 – có LLM, n = 48 (§6.8) | suy giảm nặng, 16 mẫu/ecosystem | `vera/agent/`, `vera/agent/proposals.py` | `$R degraded_heavy --methods VERA2,VERA2-proposals,VERA,B3 --model $Q --degrade heavy --split test --limit 16` | `results/table_paired_v2_heavy_llm.csv`, `results/table_v2_proposals.csv`, `figures/v2_heavy_llm.png` |
+| Đối chiếu matcher với osv‑scanner (§6.9) | `truth.json` của 30 SBOM test | `bench/osv_agreement.py`, `vera/vuln.py` | `python -m bench.osv_agreement` (Docker, image `ghcr.io/google/osv-scanner`) | `results/table_osv_agreement.csv`, `results/osv_agreement_diff.csv` |
+| Micro‑F1 + hiệu chỉnh Holm | `results/*.csv` | `bench/significance.py` | `python -m bench.significance` | `results/table_micro.csv`, `results/table_holm.csv` |
 
-Toàn bộ kịch bản: `bench/run_all.sh`. Không có trong repo (vượt giới hạn GitHub): snapshot OSV `data/osv/` (~800 MB, tải lại
+Toàn bộ kịch bản: `bench/run_all.sh` (v1) và `bench/run_all.sh v2`. Không có trong repo (vượt giới hạn GitHub): snapshot OSV `data/osv/` (~800 MB, tải lại
 theo mục Dữ liệu) và cache HTTP/LLM `data/cache/` (~600 MB, cần để tái lập *chính xác* số liệu khi registry/OSV đã thay đổi).
 
 ## Cấu trúc
 | Thư mục | Nội dung |
 |---|---|
-| `vera/` | thư viện: `sbom_io`, `quality`, `versions`, `vuln` (OSV offline + báo cáo xác suất), `candidates` (temporal resolver model), `graph_completion`, `prioritizer` (VUG), `agent/` (LLM tool-use + verifier), `pipeline`, `baselines/` (B1–B4) |
+| `vera/` | thư viện: `sbom_io`, `quality`, `versions`, `vuln` (OSV offline + báo cáo xác suất), `candidates` (temporal resolver model, release‑train), `graph_completion` (transitive + closure), `locktime` (suy luận thời điểm lock, tuỳ chọn), `prioritizer` (VUG), `agent/` (LLM tool-use + verifier + đề xuất version), `pipeline`, `baselines/` (B1–B4) |
 | `bench/` | thu thập dữ liệu, suy giảm có kiểm soát, metric, chạy thí nghiệm, phân tích |
 | `app/` | UI Streamlit |
 | `results/`, `figures/` | kết quả thí nghiệm |

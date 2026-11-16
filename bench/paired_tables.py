@@ -94,6 +94,148 @@ def cost_quality(tables: list[tuple[str, pd.DataFrame]]):
     fig.tight_layout(); fig.savefig(F / "rq4_cost_quality.png"); plt.close(fig)
 
 
+def v2_tables():
+    """VERA v2 against v1 and the baselines, always on identical samples (paired Wilcoxon on vuln F1 vs VERA2)."""
+    Q = "@Qwen3.6-35B"
+    V1, V2 = "VERA-noLLM", "VERA2-noLLM"
+    rows = []
+
+    def one(df, methods, name, title, anchor=V2, ref=V2):
+        if df is None or not {anchor, ref} <= set(df.method):
+            print(f"(skip {name}: runs missing)")
+            return None
+        methods = [m for m in methods if m in set(df.method)]
+        t, pe = paired(df, methods, anchor, ref, name, title)
+        a, b = t[t.method == ref], t[t.method == V1 if ref == V2 else t.method == "VERA" + Q]
+        if len(a) and len(b):
+            col = "p_wilcoxon_vs_" + ref
+            rows.append({"scenario": title, "n": int(a.n.iloc[0]), "v1_vuln_f1": b.vuln_f1.iloc[0], "v2_vuln_f1": a.vuln_f1.iloc[0],
+                         "delta": a.vuln_f1.iloc[0] - b.vuln_f1.iloc[0], "v1_exact_f1": b.exact_f1.iloc[0], "v2_exact_f1": a.exact_f1.iloc[0],
+                         "v1_comp_f1": b.comp_f1.iloc[0], "v2_comp_f1": a.comp_f1.iloc[0],
+                         "v1_vuln_p": b.vuln_p.iloc[0], "v2_vuln_p": a.vuln_p.iloc[0], "v1_vuln_r": b.vuln_r.iloc[0], "v2_vuln_r": a.vuln_r.iloc[0],
+                         "p_wilcoxon": b[col].iloc[0] if col in b else float("nan")})
+        return t, pe
+
+    def maybe(exp):
+        return load(exp) if (R / f"{exp}.csv").exists() else None
+
+    one(maybe("main_natural"), ["B0", "B1-ts", "B2", V1, V2], "paired_v2_natural", "Tự nhiên (test)")
+    for lv, vn in (("light", "nhẹ"), ("medium", "trung bình"), ("heavy", "nặng")):
+        one(maybe(f"degraded_{lv}"), ["B0", "B1-ts", V1, V2], f"paired_v2_{lv}", f"Suy giảm {vn} (test)")
+    ct = maybe("containers")
+    if ct is not None:
+        for lv, vn in (("medium", "trung bình"), ("heavy", "nặng")):
+            one(ct[ct.degrade == lv], ["B0", "B1-ts", V1, V2], f"paired_v2_containers_{lv}", f"Container – suy giảm {vn}")
+    ho = maybe("holdout")
+    if ho is not None:
+        one(ho[ho.degrade == "natural"], ["B0", "B1-ts", "B2", V1, V2], "paired_v2_holdout_natural", "Hold-out – tự nhiên")
+        for lv, vn in (("medium", "trung bình"), ("heavy", "nặng")):
+            one(ho[ho.degrade == lv], ["B0", "B1-ts", V1, V2], f"paired_v2_holdout_{lv}", f"Hold-out – suy giảm {vn}")
+    ab = maybe("ablation_v2")
+    if ab is not None:
+        for lv in ("natural", "medium", "heavy"):
+            sub = ab[ab.degrade == lv]
+            ms = [V2] + sorted(m for m in set(sub.method) if m.startswith(V2 + "-"))
+            if len(sub) and len(ms) > 1:
+                paired(sub, ms, V2, V2, f"paired_v2_ablation_{lv}", f"Ablation v2 – {lv}")
+    hv = maybe("degraded_heavy")
+    if hv is not None and "VERA2" + Q in set(hv.method):
+        r = one(hv, ["B1-ts", "B3" + Q, V1, "VERA" + Q, V2, "VERA2-noProposals" + Q, "VERA2" + Q], "paired_v2_heavy_llm",
+                "Suy giảm nặng – có LLM (Qwen3.6-35B)", anchor="VERA2" + Q, ref="VERA2" + Q)
+        if r:
+            bar(r[1], "v2_heavy_llm.png", "SBOM suy giảm nặng: vuln F1 (cặp mẫu, v1 vs v2)")
+    nat = maybe("main_natural")
+    if nat is not None and "VERA2" + Q in set(nat.method):
+        one(nat, ["B2", "B3" + Q, V1, "VERA" + Q, V2, "VERA2" + Q], "paired_v2_natural_llm", "Tự nhiên – có LLM (Qwen3.6-35B)",
+            anchor="VERA2" + Q, ref="VERA2" + Q)
+    if ct is not None and "VERA2" + Q in set(ct.method):
+        one(ct[ct.degrade == "heavy"], ["B1-ts", V1, "VERA" + Q, V2, "VERA2" + Q], "paired_v2_containers_llm",
+            "Container nặng – có LLM (Qwen3.6-35B)", anchor="VERA2" + Q, ref="VERA2" + Q)
+    if rows:
+        s = pd.DataFrame(rows)
+        s.to_csv(R / "table_v1_vs_v2.csv", index=False)
+        print("\n### v1 vs v2 (cặp mẫu)\n", s.round(3).to_string(index=False))
+        sym = s[~s.scenario.str.contains("LLM")]
+        fig, ax = plt.subplots(figsize=(1.5 + 0.95 * len(sym), 3.3))
+        x = np.arange(len(sym))
+        ax.bar(x - 0.2, sym.v1_vuln_f1, 0.4, label="VERA v1 (không LLM)", color=PAL[0])
+        ax.bar(x + 0.2, sym.v2_vuln_f1, 0.4, label="VERA v2 (không LLM)", color=PAL[2])
+        for i, (_, r_) in enumerate(sym.iterrows()):
+            star = "*" if r_.p_wilcoxon == r_.p_wilcoxon and r_.p_wilcoxon < 0.05 else ""
+            ax.annotate(f"{r_.delta:+.2f}{star}", (i + 0.2, r_.v2_vuln_f1), ha="center", fontsize=7, xytext=(0, 2), textcoords="offset points")
+        ax.set_xticks(x, [f"{t_}\n(n={n})" for t_, n in zip(sym.scenario, sym.n)], fontsize=6)
+        ax.set_ylim(0, 1.08); ax.set_ylabel("vuln F1"); ax.legend(fontsize=7, loc="lower left")
+        ax.set_title("VERA v1 vs v2 trên cùng mẫu (* p < 0,05, Wilcoxon cặp)", fontsize=9)
+        fig.tight_layout(); fig.savefig(F / "v1_vs_v2.png"); plt.close(fig)
+    proposal_stats()
+
+
+def proposal_stats():
+    """How good are the LLM version proposals? (runs of VERA2@<model>)"""
+    out = []
+    for exp in ("degraded_heavy", "main_natural", "containers"):
+        p = R / f"{exp}.csv"
+        if not p.exists():
+            continue
+        df = pd.read_csv(p)
+        if "x_proposals_targets" not in df:
+            continue
+        df = df[df.method.str.startswith("VERA2@") & df.error.isna()]
+        if exp == "containers":
+            df = df[df.degrade == "heavy"]
+        if df.empty:
+            continue
+        g = df[["x_proposals_targets", "x_proposals_chunks", "x_proposals_proposed", "x_proposals_verified", "x_proposals_changed"]].sum()
+        out.append({"exp": exp, "n_sbom": len(df), "targets": int(g.iloc[0]), "llm_calls": int(g.iloc[1]), "proposed": int(g.iloc[2]),
+                    "verified": int(g.iloc[3]), "changed_version": int(g.iloc[4]),
+                    "verified_rate": g.iloc[3] / g.iloc[2] if g.iloc[2] else float("nan")})
+    if out:
+        t = pd.DataFrame(out)
+        acc = proposal_accuracy()
+        if acc is not None:
+            t = t.merge(acc, on="exp", how="left")
+        t.to_csv(R / "table_v2_proposals.csv", index=False)
+        print("\n### Đề xuất version của LLM (v2)\n", t.round(3).to_string(index=False))
+
+
+def proposal_accuracy():
+    """Check every LLM proposal against the ground truth (from the saved agent traces):
+    how many verified proposals are right, and how many of the rejected ones were in fact right."""
+    import json
+    from collections import defaultdict
+    from vera import sbom_io
+    from bench.common import sample_dir
+    rows = []
+    for exp in ("degraded_heavy", "main_natural"):
+        c = defaultdict(int)
+        reasons = defaultdict(int)
+        for f in (R / "runs" / exp).glob("VERA2@*/*.traces.json"):
+            run = json.loads(f.with_name(f.name.replace(".traces.json", ".json")).read_text())
+            truth = sbom_io.load(sample_dir(run["eco"], run["sample"]) / "truth.json")
+            tv = defaultdict(set)
+            for comp in truth.components:
+                tv[comp.osv_name().lower()].add(comp.version)
+            for tr in json.loads(f.read_text()):
+                if tr.get("kind") != "proposal" or not tr.get("proposal"):
+                    continue
+                for a in tr["proposal"]["accepted"]:
+                    ok, was = a["version"] in tv[a["component"].lower()], a["was"] in tv[a["component"].lower()]
+                    c["verified"] += 1; c["verified_correct"] += ok
+                    if a["applied"] and a["version"] != a["was"]:
+                        c["fixed"] += ok and not was; c["broken"] += was and not ok
+                for r_ in tr["proposal"]["rejected"]:
+                    c["rejected"] += 1; c["rejected_but_correct"] += r_["version"] in tv[r_["component"].lower()]
+                    reasons[("outside candidate set" if "outside" in r_["reason"] else "does not exist" if "does not exist" in r_["reason"]
+                             else "violates range" if "violates" in r_["reason"] else "published after timestamp" if "published after" in r_["reason"]
+                             else "other")] += 1
+        if c["verified"] + c["rejected"]:
+            rows.append({"exp": exp, "verified_correct": c["verified_correct"],
+                         "verified_precision": c["verified_correct"] / max(c["verified"], 1), "wrong_to_right": c["fixed"],
+                         "right_to_wrong": c["broken"], "rejected": c["rejected"], "rejected_but_correct": c["rejected_but_correct"],
+                         **{f"rej_{k.replace(' ', '_')}": v for k, v in reasons.items()}})
+    return pd.DataFrame(rows) if rows else None
+
+
 def main():
     nat = load("main_natural")
     Q, O = "@Qwen3.6-35B", "@Opus5"
@@ -133,4 +275,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "v2" not in sys.argv[1:]:
+        main()
+    if "v1" not in sys.argv[1:]:
+        v2_tables()

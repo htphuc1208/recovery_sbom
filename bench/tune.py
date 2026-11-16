@@ -10,6 +10,7 @@ v2 stages (coordinate-wise; each stage starts from the choices frozen in vera.pi
   siblings  kappa
   dedupe    npm dedupe on/off
   closure   closure_markers x closure_optional
+  alpha     weight of a verified LLM proposal (calls the LLM gateway; heavy + medium degradation)
 """
 from __future__ import annotations
 import itertools
@@ -140,6 +141,11 @@ def stage_configs(stage: str) -> dict:
         for mk, opt in itertools.product(("none", "linux", "universal"), (True, False)):
             c[f"closure markers={mk} optional={opt}"] = ({"use_closure": True, "closure_markers": mk, "closure_optional": opt}, True)
         return c
+    if stage == "alpha":   # LLM proposals only (no agent tasks: budget 0); alpha only changes the post-processing
+        c = {"proposals=off": ({}, True)}
+        for a in (0.3, 0.5, 0.7, 0.9):
+            c[f"alpha={a}"] = (dict(use_llm=True, budget=0, alpha=a), True)
+        return c
     raise SystemExit(f"unknown stage {stage}")
 
 
@@ -174,8 +180,9 @@ if __name__ == "__main__":
         closure_check()
     else:
         for st in sys.argv[2:]:
-            lv = ("natural",) if st == "dedupe" else ("light", "medium", "heavy") if st == "closure" else LEVELS
-            df = run(stage_configs(st), lv)
+            lv = ("natural",) if st == "dedupe" else ("light", "medium", "heavy") if st == "closure" else \
+                ("medium", "heavy") if st == "alpha" else LEVELS
+            df = run(stage_configs(st), lv, workers=4 if st == "alpha" else 6)
             for m in ("vuln_f1", "exact_f1"):
                 show(df, m)
             micro(df)

@@ -183,30 +183,32 @@ def budget_curve(exp="rq5_budget"):
 
 
 def calibration(exp="main_natural", method_prefix="VERA"):
-    """Reliability of probabilistic findings: bin predicted prob vs empirical precision."""
-    import glob as _g
-    rows = []
+    """Reliability of probabilistic findings: bin predicted prob vs empirical precision (symbolic VERA v1 and v2,
+    natural bad SBOMs of the first 30 npm/PyPI test samples)."""
     from vera.pipeline import repair, VeraConfig
-    # cheap: recompute on dev samples with symbolic VERA
     from bench.run_experiments import samples
-    for eco, d in samples(("npm", "pypi"), "test")[:30]:
-        t = sbom_io.load(d / "truth.json"); b = sbom_io.load(d / "bad_manifest.json")
-        T = {(f.component, f.vuln) for f in vuln.scan(t, False)}
-        pred = repair(b, VeraConfig(use_llm=False, fill_licenses=False)).sbom
-        for f in vuln.scan(pred):
-            rows.append({"p": f.prob, "y": (f.component, f.vuln) in T})
-    df = pd.DataFrame(rows)
-    if df.empty:
-        return
-    df["bin"] = pd.cut(df["p"], [0, .2, .4, .6, .8, .95, 1.0001], include_lowest=True)
-    g = df.groupby("bin", observed=True).agg(p=("p", "mean"), y=("y", "mean"), n=("y", "size")).reset_index()
-    g.to_csv(R / "table_calibration.csv", index=False)
-    fig, ax = plt.subplots(figsize=(3.6, 3.2))
+    fig, ax = plt.subplots(figsize=(3.8, 3.3))
     ax.plot([0, 1], [0, 1], "--", color="#999")
-    ax.plot(g["p"], g["y"], marker="o", color=PAL[0])
-    for _, r in g.iterrows():
-        ax.annotate(str(int(r["n"])), (r["p"], r["y"]), fontsize=6, xytext=(3, -8), textcoords="offset points")
+    for i, (label, suffix, make) in enumerate([("VERA v1", "", VeraConfig.v1), ("VERA v2", "_v2", VeraConfig)]):
+        rows = []
+        for eco, d in samples(("npm", "pypi"), "test")[:30]:
+            t = sbom_io.load(d / "truth.json"); b = sbom_io.load(d / "bad_manifest.json")
+            T = {(f.component, f.vuln) for f in vuln.scan(t, False)}
+            pred = repair(b, make(use_llm=False, fill_licenses=False)).sbom
+            for f in vuln.scan(pred):
+                rows.append({"p": f.prob, "y": (f.component, f.vuln) in T})
+        df = pd.DataFrame(rows)
+        if df.empty:
+            continue
+        df["bin"] = pd.cut(df["p"], [0, .2, .4, .6, .8, .95, 1.0001], include_lowest=True)
+        g = df.groupby("bin", observed=True).agg(p=("p", "mean"), y=("y", "mean"), n=("y", "size")).reset_index()
+        g.to_csv(R / f"table_calibration{suffix}.csv", index=False)
+        ax.plot(g["p"], g["y"], marker="o", color=PAL[0 if i == 0 else 2], label=label)
+        if i == 1:
+            for _, r in g.iterrows():
+                ax.annotate(str(int(r["n"])), (r["p"], r["y"]), fontsize=6, xytext=(3, -8), textcoords="offset points")
     ax.set_xlabel("xác suất dự đoán"); ax.set_ylabel("tỉ lệ đúng thực tế"); ax.set_title("Độ hiệu chỉnh báo cáo lỗ hổng xác suất")
+    ax.legend(fontsize=7)
     fig.tight_layout(); fig.savefig(F / "calibration.png"); plt.close(fig)
 
 

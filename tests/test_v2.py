@@ -232,6 +232,7 @@ def test_missing_timestamp_falls_back_to_the_root_release_date(offline):
 def test_lock_time_inference_is_opt_in(offline):
     _fake_registry(offline)
     assert VeraConfig().use_locktime is False        # no vuln-F1 gain on the dev split -> not part of the v2 default
+    assert VeraConfig().use_dedupe is False
     rep = pipeline.repair(_sbom(), VeraConfig(use_llm=False, fill_licenses=False))
     assert rep.locktime is None and {c.name for c in rep.sbom.components} >= {"gone"}     # closure still runs
 

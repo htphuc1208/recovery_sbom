@@ -28,11 +28,13 @@ for d in (DATA / "cache", OSV_DIR, RESULTS, FIGURES):
 def reference_now() -> float:
     """'Today' for an SBOM that carries no timestamp. v1 used the wall clock, so results on such SBOMs drifted with
     the day of the run (26 of the 32 Maven samples have no timestamp). The analysis is relative to the vulnerability
-    snapshot anyway, so the snapshot date (12:00 UTC) is used; VERA_NOW=<ISO date> overrides it."""
+    snapshot anyway, so the snapshot date is used; VERA_NOW=<ISO date> overrides it.
+    15:00 UTC is when the v1 experiments ran on the snapshot day (2026-11-12): candidate probabilities are shown to
+    the LLM rounded to 3 decimals, and with this hour every cached v1 agent conversation replays exactly."""
     from datetime import datetime, timezone
     iso = os.environ.get("VERA_NOW")
     if not iso and (OSV_DIR / "SNAPSHOT_DATE").exists():
-        iso = (OSV_DIR / "SNAPSHOT_DATE").read_text().strip() + "T12:00:00+00:00"
+        iso = (OSV_DIR / "SNAPSHOT_DATE").read_text().strip() + "T15:00:00+00:00"
     if iso:
         try:
             return datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()

@@ -41,7 +41,8 @@ class VeraConfig:
     # the 0.5 threshold). Kept as an opt-in component and reported as a negative result (bench.tune v2 locktime).
     use_locktime: bool = False       # SBOM-level lock-time inference (replaces hard temporal anchoring)
     use_siblings: bool = True        # soft release-train evidence from same-namespace components
-    use_dedupe: bool = True          # npm: one copy when a chosen version satisfies another requirement
+    use_dedupe: bool = False         # npm: one copy when a chosen version satisfies another requirement
+                                     # (opt-in: no gain on the dev split - macro vuln F1 0.700 -> 0.686, micro 0.602 -> 0.603)
     use_closure: bool = True         # recover dropped components through dependency closure
     use_llm_proposals: bool = True   # batched LLM version proposals, accepted only if verified
     agent_version_tasks: bool = False  # v1's per-component ReAct version tasks (costly, no measured gain)
@@ -87,8 +88,8 @@ def _eco_params(cfg, majority):
 
 
 # v2 parameters: global defaults + per-ecosystem overrides, tuned on the dev split only (bench/tune.py v2)
-V2_DEFAULTS = {"lock_model": "shared", "eps": 0.6, "lock_weight": 0.5, "kappa": 30.0, "alpha": 0.7,
-               "closure_markers": "universal", "closure_optional": True, "closure_ecos": ("npm", "pypi", "maven")}
+V2_DEFAULTS = {"lock_model": "shared", "eps": 0.6, "lock_weight": 0.5, "kappa": 3000.0, "alpha": 0.7,
+               "closure_markers": "linux", "closure_optional": False, "closure_ecos": ("npm", "pypi", "maven")}
 ECO_DEFAULTS_V2: dict = {"npm": {}, "pypi": {}, "maven": {}}
 
 

@@ -1,0 +1,79 @@
+[
+ {
+  "component": "jackson-databind",
+  "kind": "identity",
+  "value": 658.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.fasterxml.jackson.core:jackson-databind",
+   "version": "2.21.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'jackson-databind' with no group was found to be 'com.fasterxml.jackson.core:jackson-databind' in the Maven registry (E1). The root component commons-configuration2:2.15.1 declares a dependency on com.fasterxml.jackson.core:jackson-databind version 2.21.3 (E2). Version 2.21.3 was published before the SBOM timestamp and matches the declared range (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "jackson-core",
+  "kind": "identity",
+  "value": 55.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.fasterxml.jackson.core:jackson-core",
+   "version": "2.21.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'jackson-core' with group null was not matching any registry. In the Maven ecosystem, jackson-core is published under the group 'com.fasterxml.jackson.core'. Verified that com.fasterxml.jackson.core:jackson-core exists (E1) and version 2.21.3 is available and was published before the SBOM timestamp of 2026-05-21 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "commons-beanutils",
+  "kind": "identity",
+  "value": 22.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "commons-beanutils:commons-beanutils",
+   "version": "1.11.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'commons-beanutils' alone does not exist in Maven registry. The correct Maven coordinate is 'commons-beanutils:commons-beanutils' (E2). Version 1.11.0 exists and was published before the SBOM timestamp of 2026-05-21 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "jakarta.servlet-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "jakarta.servlet:jakarta.servlet-api",
+   "version": "5.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component had group=null which caused 'no registry match'. The correct Maven coordinates are jakarta.servlet:jakarta.servlet-api (E2 confirms this package exists). Version 5.0.0 was listed as an available version in E2. The SBOM declares version 5.0.0 which is a valid version for this artifact."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ }
+]

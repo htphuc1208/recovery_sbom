@@ -1,0 +1,146 @@
+[
+ {
+  "component": "spring-context",
+  "kind": "identity",
+  "value": 25.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework:spring-context",
+   "version": "7.0.9",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'spring-context' with version 7.0.9 exists in Maven registry as 'org.springframework:spring-context'. Version 7.0.9 was published before the SBOM timestamp (2026-10-01) and matches the declared version. Other Spring components in the SBOM (spring-beans, spring-core, spring-expression) are also at version 7.0.9, confirming this is the correct package identity."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "spring-expression",
+  "kind": "version",
+  "value": 2.875236237007152,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework:spring-expression",
+   "version": "7.0.9",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "Version 7.0.9 is the most likely exact version based on: (1) highest candidate probability (0.649) among all candidates, (2) consistency with other Spring components in the SBOM (spring-beans@7.0.9, spring-core@7.0.9), (3) version exists and was published before the SBOM timestamp, (4) no known vulnerabilities, and (5) its dependency on spring-core 7.0.9 matches the ecosystem version alignment."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "jakarta.validation-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "jakarta.validation:jakarta.validation-api",
+   "version": "3.1.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'jakarta.validation-api' with version 3.1.1 exists in Maven registry under the correct coordinate 'jakarta.validation:jakarta.validation-api' (E1). Version 3.1.1 is available and was published before the SBOM timestamp (E2). No known vulnerabilities exist for this version (E3). The original SBOM entry was missing the Maven groupId prefix."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "micrometer-observation",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "io.micrometer:micrometer-observation",
+   "version": "1.17.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E6"
+   ],
+   "rationale": "The component name 'micrometer-observation' with no group in a Maven-dominant SBOM corresponds to the Maven artifact io.micrometer:micrometer-observation (E1). The latest version published before the SBOM timestamp 2026-10-01 is 1.17.0 (E2). Version 1.17.0 has no known vulnerabilities (E6) and its dependencies are consistent with the surrounding ecosystem (E3)."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "spring-aop",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework:spring-aop",
+   "version": "7.0.9",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'spring-aop' with version 7.0.9 is a Maven package from the Spring Framework. Registry lookup confirmed org.springframework:spring-aop exists with version 7.0.9 available. The SBOM context shows other Spring components (spring-beans, spring-core, spring-expression) all at version 7.0.9, confirming this is part of Spring Framework 7.0.9. Version 7.0.9 was published before the SBOM timestamp of 2026-10-01."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "FastInfoset",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.sun.xml.fastinfoset:FastInfoset",
+   "version": "2.1.1",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component 'FastInfoset' with version 2.1.1 was not found in the Maven registry using the bare name. The correct Maven coordinate is 'com.sun.xml.fastinfoset:FastInfoset' which exists in the Maven registry (E2). Version 2.1.1 is available and was published before the SBOM timestamp of 2026-10-01 (E3). No known vulnerabilities were found for this version (E4)."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "relaxngDatatype",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component name 'relaxngDatatype' does not match any known Maven artifact. Multiple lookups with various groupIds (com.thaiopensource, relaxng, org.relaxng, net.sf.saxon) all returned no results. The maven_resolve tool also failed to resolve it from the root POM. The name appears to be a library name rather than a proper Maven groupId:artifactId coordinate. Without a valid registry match, the true package identity cannot be determined."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ }
+]

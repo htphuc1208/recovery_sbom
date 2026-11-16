@@ -1,0 +1,394 @@
+[
+ {
+  "component": "Minimatch",
+  "kind": "identity",
+  "value": 42.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "3.1.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Minimatch' with declared range '^3.0.0' matches the npm package 'minimatch'. The latest version satisfying ^3.0.0 and published before the SBOM timestamp (2026-10-04) is 3.1.5."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Chalk",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "chalk",
+   "version": "4.1.2",
+   "evidence": [
+    "E1",
+    "E3"
+   ],
+   "rationale": "The component 'Chalk' with version 4.1.2 was not matching any registry. Registry lookup confirmed 'chalk' exists in npm (E1). Version 4.1.2 was found and published before the SBOM timestamp (E3). The SBOM context shows this is an npm-based project with chalk@2.4.2 in the sample components, confirming chalk is an npm package. The fix corrects the name from 'Chalk' to 'chalk' (lowercase, npm convention) and confirms the ecosystem as npm."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Atob",
+  "kind": "identity",
+  "value": 9.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "atob",
+   "version": "2.1.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Atob' was incorrectly cased. The correct npm package is 'atob' (lowercase). Version 2.1.2 exists in the npm registry and was published before the SBOM timestamp of 2026-10-04. The SBOM's majority ecosystem is npm, and all other components are npm packages."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "strip_json_comments",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "strip-json-comments",
+   "version": "3.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM component 'strip_json_comments' with version '3.1.1' corresponds to the npm package 'strip-json-comments'. Registry lookup confirmed the package exists (E1), and version 3.1.1 was published before the SBOM timestamp and matches the declared version (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@jest/test_result",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "jest",
+   "version": "26.6.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component @jest/test_result is not a standalone npm package (E1 confirms it doesn't exist). The @jest/ namespace is used by Jest's internal modules which are part of the main jest package. The version_field 26.6.2 matches jest version 26.6.2 (E3), which was published before the SBOM timestamp. The jest package (E2) is the correct registry name for this component."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@rushstack/node_core_library",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@rushstack/node-core-library",
+   "version": "3.52.0",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM declared name '@rushstack/node_core_library' used underscores which doesn't exist in npm registry. The correct package name is '@rushstack/node-core-library' (with hyphens), confirmed by E3. Version 3.52.0 exists and was published before the SBOM timestamp (2026-10-04), confirmed by E4."
+  },
+  "steps": 4,
+  "tool_calls": 4
+ },
+ {
+  "component": "@types/yargs_parser",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/yargs-parser",
+   "version": "15.0.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name '@types/yargs_parser' (with underscore) does not exist in npm (E1). The correct package name is '@types/yargs-parser' (with hyphen), which exists (E2). The declared range '^15.0.0' resolves to exactly one version published before the SBOM timestamp: 15.0.0 (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@TYPESCRIPT-ESLINT/TYPESCRIPT-ESTREE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@typescript-eslint/typescript-estree",
+   "version": "8.70.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The original name '@TYPESCRIPT-ESLINT/TYPESCRIPT-ESTREE' was malformed (wrong scope/package casing). The correct npm package is '@typescript-eslint/typescript-estree' (E1). Version 8.70.0 is the newest version published before the SBOM timestamp 2026-10-04 (E2). No declared range was provided, so the latest pre-timestamp version was selected."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@TYPESCRIPT-ESLINT/VISITOR-KEYS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@typescript-eslint/visitor-keys",
+   "version": "8.70.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The declared name '@TYPESCRIPT-ESLINT/VISITOR-KEYS' is a case-normalized form of the npm package '@typescript-eslint/visitor-keys'. E1 and E4 confirm its existence in npm. E2 shows 8.70.0 is the latest version published before the SBOM timestamp. E3 confirms its dependency structure is consistent with the @typescript-eslint ecosystem. E5 and E6 confirm this version satisfies typical declared ranges (^8.0.0)."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "AGENT-BASE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "agent-base",
+   "version": "6.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'AGENT-BASE' maps to the npm package 'agent-base' (E1). The declared range ^6.0.0 with a pre-timestamp filter yields only version 6.0.2 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "is_descriptor",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'is_descriptor' was not found in npm, PyPI, or Maven registries (E1, E2, E3). The SBOM is npm-majority, so npm is the most likely ecosystem, but the package name itself does not exist in any registry. Unable to determine the true package identity or version."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "core_util_is",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "core-util-is",
+   "version": "1.0.2",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The package name in the SBOM was incorrectly formatted with underscores (core_util_is) instead of hyphens (core-util-is). The correct npm package name is 'core-util-is' as confirmed by registry lookup (E4). Version 1.0.2 exists and was available before the SBOM timestamp (E5). No known vulnerabilities for this version (E6)."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "Cssom",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "cssom",
+   "version": "0.5.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM listed 'Cssom' with no registry match. The npm package 'cssom' exists and its latest version published before the SBOM timestamp is 0.5.0. No declared range was specified, so the latest available version is used."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "extend_shallow",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "extend-shallow",
+   "version": "3.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'extend_shallow' with underscore was resolved to the npm package 'extend-shallow' which exists in the registry (E1). The latest version published before the SBOM timestamp of 2026-10-04 is 3.0.2 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "FAST-GLOB",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fast-glob",
+   "version": "3.3.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'FAST-GLOB' with declared range '^3.2.0' corresponds to the npm package 'fast-glob'. The latest version satisfying the range and published before the SBOM timestamp (2026-10-04) is 3.3.3 (E1, E2, E3)."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "HAS-VALUE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'HAS-VALUE' was searched in all three major package registries (npm, maven, pypi) and does not exist in any of them. This appears to be a placeholder or property reference rather than a real package name. No valid package identity could be determined."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-ACCESSOR-DESCRIPTOR",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-accessor-descriptor",
+   "version": "1.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'IS-ACCESSOR-DESCRIPTOR' matches the npm package 'is-accessor-descriptor' (case-insensitive). The declared range '^1.0.0' is satisfied by versions 1.0.0, 1.0.1, and 1.0.2. The most recent version published before the SBOM timestamp (2026-10-04) is 1.0.2."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "IS-BUFFER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-buffer",
+   "version": "1.1.6",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component name 'IS-BUFFER' corresponds to the npm package 'is-buffer' (case-insensitive match). Version 1.1.6 was confirmed to exist in the npm registry (E1, E2). The package has no known vulnerabilities (E4). This is the exact version specified in the SBOM."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "istanbul_lib_instrument",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "istanbul-lib-instrument",
+   "version": "4.0.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'istanbul_lib_instrument' uses underscores but corresponds to the npm package 'istanbul-lib-instrument' (hyphenated). Version 4.0.3 exists in the npm registry and was published before the SBOM timestamp. The declared version field matches exactly."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "JEST-DIFF",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "jest-diff",
+   "version": "26.6.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name 'JEST-DIFF' with range '^26.6.0' matches the npm package 'jest-diff' (E1). The latest version satisfying ^26.6.0 and published before the SBOM timestamp 2026-10-04 is 26.6.2 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

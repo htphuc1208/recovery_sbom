@@ -1,0 +1,384 @@
+[
+ {
+  "component": "Minimatch",
+  "kind": "identity",
+  "value": 42.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "3.1.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM is npm-based. Registry lookup confirms 'minimatch' exists on npm. Listing versions satisfying ^3.1.0 before the SBOM timestamp shows 3.1.5 as the newest and most probable version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "CSS-WHAT",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "css-what",
+   "version": "6.2.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'CSS-WHAT' maps to the npm package 'css-what' (E1). The declared range ^6.2.0 is satisfied by version 6.2.2, which is the newest version matching the range and published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Lodash.merge",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "lodash.merge",
+   "version": "4.6.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'Lodash.merge' with version '4.6.2' was not matched in the registry. Registry lookup confirms that 'lodash.merge' exists in npm ecosystem and version 4.6.2 is a valid published version. No vulnerabilities found for this version. The SBOM context shows this is an npm-based project (hexojs/hexo), confirming the npm ecosystem."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "NTH-CHECK",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "nth-check",
+   "version": "2.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'NTH-CHECK' was a case-sensitivity issue. The correct npm package is 'nth-check' (E2). The declared range '^2.1.0' is satisfied by version 2.1.1, which is the newest version published before the SBOM timestamp of 2026-10-27 (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Bn.js",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "bn.js",
+   "version": "5.2.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Bn.js' was incorrectly capitalized. The correct npm package name is 'bn.js' (all lowercase). Version 5.2.3 exists and was published before the SBOM timestamp."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Asn1.js",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "asn1.js",
+   "version": "4.10.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Asn1.js' corresponds to the npm package 'asn1.js'. Registry lookup (E1) confirms the package exists and includes version 4.10.1. Version listing (E2) confirms 4.10.1 was published before the SBOM timestamp and matches the declared version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "CONVERT-SOURCE-MAP",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "convert-source-map",
+   "version": "2.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'CONVERT-SOURCE-MAP' matches the npm package 'convert-source-map' (E1). The latest version published before the SBOM timestamp is 2.0.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "CORE-UTIL-IS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "core-util-is",
+   "version": "1.0.3",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'CORE-UTIL-IS' was a case-sensitive mismatch. The correct npm package name is 'core-util-is' (lowercase), which exists in the npm registry (E2). The only version published before the SBOM timestamp 2026-10-27 is 1.0.3 (E3). This is a well-known Node.js utility package commonly used in npm ecosystems like hexo."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "DASH-AST",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "name": "dash-ast",
+   "rationale": "The component name 'DASH-AST' with version '1.0.0' matches the npm package 'dash-ast' version 1.0.0. The package exists in the npm registry (E4, E6) and version 1.0.0 was published before the SBOM timestamp of 2026-10-27 (E5). The SBOM context is npm-based (hexojs/hexo root), confirming the ecosystem.",
+   "version": "1.0.0"
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "Hasown",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "name": "hasown",
+   "rationale": "The component name 'Hasown' was a case-sensitivity error. The correct npm package name is 'hasown' (all lowercase). Version 2.0.2 exists in the npm registry and was published before the SBOM timestamp (2026-10-27). No known vulnerabilities found for this version.",
+   "version": "2.0.2"
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "HEXO-UTIL",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hexo-util",
+   "version": "3.3.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'HEXO-UTIL' maps to the npm package 'hexo-util'. Version 3.3.0 exists and was published before the SBOM timestamp of 2026-10-27."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "JSON-SCHEMA-TRAVERSE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "json-schema-traverse",
+   "version": "1.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM had an incorrectly capitalized name 'JSON-SCHEMA-TRAVERSE'. The correct npm package name is 'json-schema-traverse' (E1). Version 1.0.0 is the only version satisfying the declared range ^1.0.0 and was published before the SBOM timestamp (E2). This is also confirmed by the SBOM's other_components_sample which lists pkg:npm/json-schema-traverse@1.0.0."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Lodash.memoize",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "lodash.memoize",
+   "version": "4.1.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Lodash.memoize' was flagged as 'no registry match' but the npm package 'lodash.memoize' exists (E1). The only version published before the SBOM timestamp of 2026-10-27 is 4.1.2 (E2). This is the correct package identity for the npm ecosystem."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "no_case",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "no-case",
+   "version": "2.3.2",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'no_case' with underscore did not match any npm package (E1). The correct npm package name is 'no-case' with a hyphen (E2), which has version 2.3.2 available (E3). This version was published before the SBOM timestamp of 2026-10-27."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "READABLE-STREAM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'READABLE-STREAM' in an npm-based SBOM corresponds to the npm package 'readable-stream'. Version 2.3.8 exists and was published before the SBOM timestamp."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "REQUIRE-DIRECTORY",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "require-directory",
+   "version": "2.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'REQUIRE-DIRECTORY' corresponds to the npm package 'require-directory'. Confirmed existence in npm registry (E1) and latest version is 2.1.1 (E2), which was available before the SBOM timestamp of 2026-10-27."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Rfdc",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "rfdc",
+   "version": "1.4.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Rfdc' with declared range '^1.4.0' in an npm-based SBOM matches the npm package 'rfdc'. Version 1.4.1 is the latest version satisfying ^1.4.0 and published before the SBOM timestamp 2026-10-27."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "shebang_regex",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "shebang-regex",
+   "version": "3.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'shebang_regex' with underscores is the npm package 'shebang-regex' (hyphenated). The declared range ^3.0.0 matches version 3.0.0 which was published before the SBOM timestamp of 2026-10-27. This is the only version satisfying the range constraint."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "stream_browserify",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "stream-browserify",
+   "version": "3.0.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'stream_browserify' (with underscores) does not exist in the npm registry (E1). The correct package name is 'stream-browserify' (with hyphens), which exists in npm (E2). The only version published before the SBOM timestamp of 2026-10-27 is 3.0.0 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "stream_splicer",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "name": "stream-splicer",
+   "rationale": "The declared name 'stream_splicer' (with underscore) does not exist in npm registry (E1). The correct package name is 'stream-splicer' (with hyphen) which exists in npm (E3). The only version published before the SBOM timestamp of 2026-10-27 is 2.0.1 (E4).",
+   "version": "2.0.1"
+  },
+  "steps": 4,
+  "tool_calls": 4
+ }
+]

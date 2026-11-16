@@ -1,0 +1,117 @@
+[
+ {
+  "component": "gitpython",
+  "kind": "version",
+  "value": 15.263677769167318,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "gitpython",
+   "version": "3.1.50",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 3.1.50 is confirmed to exist in PyPI registry and was published before the SBOM timestamp (2026-07-03). It satisfies the declared range >=3.1 and has the highest probability (0.625) among all candidates. The SBOM explicitly declares this version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "tornado",
+  "kind": "version",
+  "value": 13.416009091654745,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "tornado",
+   "version": "6.5.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 6.5.5 is the declared version in the SBOM, exists in PyPI, was published before the SBOM timestamp, and has the highest prior probability (0.35) among all candidate versions."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "urllib3",
+  "kind": "version",
+  "value": 5.519920411312198,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "urllib3",
+   "version": "2.7.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 2.7.0 has the highest probability (0.616) among candidates, was published before the SBOM timestamp of 2026-07-03, and satisfies the declared range >=2.5. Confirmed by registry lookup showing it exists in PyPI."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "FILELOCK",
+  "kind": "version",
+  "value": 3.622796485379092,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "filelock",
+   "version": "3.29.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM explicitly references filelock@3.29.0. Among versions published before the SBOM timestamp, 3.29.0 has the highest prior probability (0.243) per E2. All candidate versions share the same vulnerability profile, so no version can be ruled out on security grounds. The declared version 3.29.0 is confirmed as a valid, pre-timestamp release."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "idna",
+  "kind": "version",
+  "value": 2.227569451819914,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "idna",
+   "version": "3.18.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component idna exists in PyPI. The SBOM context explicitly lists idna@3.18.0 in the other_components_sample. The candidate list provided for this component also shows 3.18.0 as the highest probability (0.407). Version 3.18.0 was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "requests",
+  "kind": "version",
+  "value": 1.0412877226047283,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "requests",
+   "version": "2.34.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared version 2.34.2 exists in PyPI (E1), was published before the SBOM timestamp (E2), and has the highest probability (0.566) among candidates. No evidence suggests a different version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

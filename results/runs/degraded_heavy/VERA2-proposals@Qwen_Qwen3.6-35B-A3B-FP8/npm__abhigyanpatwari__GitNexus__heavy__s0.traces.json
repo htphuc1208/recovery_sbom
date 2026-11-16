@@ -1,0 +1,288 @@
+[
+ {
+  "component": "baseline_browser_mapping",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+   ],
+   "name": null,
+   "rationale": "The component 'baseline_browser_mapping' was not found in any of the major package registries (npm, pypi, maven) despite multiple lookup attempts with various group ID combinations. The SBOM context indicates this is primarily an npm project, but the package does not exist in npm. The problem field already indicates 'no registry match'. Without being able to confirm the package exists in any registry, I cannot determine its true package identity or version.",
+   "version": null
+  },
+  "steps": 7,
+  "tool_calls": 5
+ },
+ {
+  "component": "CLI-TRUNCATE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "cli-truncate",
+   "version": "5.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'CLI-TRUNCATE' with version 5.2.0 was not found in the registry due to case mismatch. The correct npm package name is 'cli-truncate' (lowercase). Verified that version 5.2.0 exists in the npm registry (E1) and was available before the SBOM timestamp of 2026-11-12 (E2). The version matches the declared version_field exactly."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Levn",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "levn",
+   "version": "0.4.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Levn' is a valid npm package. Registry lookup confirmed it exists (E1), and version 0.4.1 was published before the SBOM timestamp (E2). The npm ecosystem is consistent with the SBOM's majority ecosystem and other components."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "NATURAL-COMPARE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "natural-compare",
+   "version": "1.4.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'NATURAL-COMPARE' maps to the npm package 'natural-compare'. Version 1.4.0 exists in the npm registry and was published before the SBOM timestamp of 2026-11-12."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Rfdc",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "rfdc",
+   "version": "1.4.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Rfdc' matches the npm package 'rfdc' (case-insensitive). E1 confirms the package exists in npm registry. E2 shows the latest version published before the SBOM timestamp is 1.4.1."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "32 components (batch 1)",
+  "kind": "proposal",
+  "value": 6.899550319116761,
+  "accepted": true,
+  "reason": "29 verified, 0 rejected of 29 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "browserslist",
+     "version": "4.29.5",
+     "was": "4.29.5",
+     "applied": true
+    },
+    {
+     "component": "zod",
+     "version": "4.6.7",
+     "was": "4.6.7",
+     "applied": true
+    },
+    {
+     "component": "picomatch",
+     "version": "4.0.7",
+     "was": "4.0.7",
+     "applied": true
+    },
+    {
+     "component": "yaml",
+     "version": "2.9.1",
+     "was": "2.9.1",
+     "applied": true
+    },
+    {
+     "component": "@babel/code-frame",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@babel/compat-data",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@babel/helpers",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@babel/parser",
+     "version": "7.29.7",
+     "was": "7.29.9",
+     "applied": true
+    },
+    {
+     "component": "@babel/types",
+     "version": "7.29.7",
+     "was": "7.29.8",
+     "applied": false
+    },
+    {
+     "component": "@eslint/js",
+     "version": "10.0.1",
+     "was": "10.0.1",
+     "applied": true
+    },
+    {
+     "component": "@humanfs/core",
+     "version": "0.20.0",
+     "was": "0.20.0",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/remapping",
+     "version": "2.3.5",
+     "was": "2.3.5",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/sourcemap-codec",
+     "version": "1.6.0",
+     "was": "1.6.0",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/trace-mapping",
+     "version": "0.3.31",
+     "was": "0.3.31",
+     "applied": true
+    },
+    {
+     "component": "@typescript-eslint/type-utils",
+     "version": "8.57.2",
+     "was": "8.57.2",
+     "applied": true
+    },
+    {
+     "component": "ansi-regex",
+     "version": "6.6.0",
+     "was": "6.4.0",
+     "applied": true
+    },
+    {
+     "component": "commander",
+     "version": "15.1.0",
+     "was": "15.0.0",
+     "applied": false
+    },
+    {
+     "component": "eslint",
+     "version": "10.14.0",
+     "was": "10.14.0",
+     "applied": true
+    },
+    {
+     "component": "eslint-plugin-react-hooks",
+     "version": "7.1.1",
+     "was": "7.1.1",
+     "applied": true
+    },
+    {
+     "component": "husky",
+     "version": "9.1.7",
+     "was": "9.1.7",
+     "applied": true
+    },
+    {
+     "component": "is-fullwidth-code-point",
+     "version": "5.1.0",
+     "was": "5.1.0",
+     "applied": true
+    },
+    {
+     "component": "keyv",
+     "version": "6.1.0",
+     "was": "6.1.0",
+     "applied": true
+    },
+    {
+     "component": "log-update",
+     "version": "8.0.0",
+     "was": "8.0.0",
+     "applied": true
+    },
+    {
+     "component": "lru-cache",
+     "version": "11.5.3",
+     "was": "11.5.3",
+     "applied": true
+    },
+    {
+     "component": "node-releases",
+     "version": "2.0.63",
+     "was": "2.0.63",
+     "applied": true
+    },
+    {
+     "component": "optionator",
+     "version": "0.9.4",
+     "was": "0.9.4",
+     "applied": true
+    },
+    {
+     "component": "restore-cursor",
+     "version": "5.1.0",
+     "was": "5.1.0",
+     "applied": true
+    },
+    {
+     "component": "semver",
+     "version": "3.1.1",
+     "was": "3.1.0",
+     "applied": false
+    },
+    {
+     "component": "ts-api-utils",
+     "version": "2.5.0",
+     "was": "2.5.0",
+     "applied": true
+    }
+   ],
+   "rejected": []
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

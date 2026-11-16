@@ -1,0 +1,122 @@
+[
+ {
+  "component": "spring-context",
+  "kind": "identity",
+  "value": 25.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework:spring-context",
+   "version": "6.2.18",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'spring-context' with version 6.2.18 exists in Maven registry as 'org.springframework:spring-context'. Version 6.2.18 was published before the SBOM timestamp 2026-06-05T03:01:19Z. Other Spring components in the SBOM (spring-beans, spring-core, spring-jcl) follow the same group 'org.springframework' pattern, confirming the correct Maven coordinates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "jakarta.validation-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "jakarta.validation:jakarta.validation-api",
+   "version": "3.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component jakarta.validation-api exists in Maven registry as jakarta.validation:jakarta.validation-api. Version 3.0.2 was available before the SBOM timestamp and matches the declared version_field."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "micrometer-observation",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "io.micrometer:micrometer-observation",
+   "version": "1.16.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'micrometer-observation' without group ID had no registry match. In the Maven ecosystem, the correct package is io.micrometer:micrometer-observation (confirmed by E1). The latest version published before the SBOM timestamp 2026-06-05 is 1.16.5 (confirmed by E2). No declared range was provided, so the newest pre-timestamp version is used."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "spring-aop",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework:spring-aop",
+   "version": "6.2.18",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'spring-aop' with version 6.2.18 is a valid Maven package under groupId org.springframework. E1 confirms the package exists in Maven registry. E2 shows versions available before the SBOM timestamp. E3 confirms version 6.2.18 was published before the SBOM timestamp and matches the declared version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "FastInfoset",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.sun.xml.fastinfoset:FastInfoset",
+   "version": "2.1.1",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component 'FastInfoset' with no group ID had no registry match. In the Maven ecosystem, the correct artifact is 'com.sun.xml.fastinfoset:FastInfoset' (E2). Version 2.1.1 exists and was available before the SBOM timestamp of 2026-06-05 (E3). No known vulnerabilities found for this version (E4). The SBOM context confirms this is a Maven-based project with CXF components that depend on FastInfoset."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "relaxngDatatype",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "Multiple registry lookups for 'relaxngDatatype' under various Maven group/artifact combinations (relaxng:relaxngDatatype, org.relaxng:relaxngDatatype, relaxng:relaxng-datatype) all returned that the package does not exist in the Maven registry. The component has 'no registry match' as its problem, and I could not confirm any valid Maven package identity through the available tools. Submitting null values as required by the rules when values cannot be confirmed."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ }
+]

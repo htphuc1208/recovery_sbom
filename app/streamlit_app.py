@@ -95,13 +95,13 @@ with st.sidebar.expander("Ablation"):
     use_graph = st.checkbox("Khôi phục transitive", True)
     use_vug = st.checkbox("Ưu tiên VUG", True)
     use_ver = st.checkbox("Verifier", True)
-    st.caption("Thành phần của v2")
+    st.caption("Thành phần của v2 — mục 'tuỳ chọn' mặc định tắt vì không tăng vuln F1 trên tập dev")
     D2 = VeraConfig()        # mặc định của v2 (đã chọn trên tập dev)
-    use_lock = st.checkbox("Suy luận thời điểm lock (v2)", D2.use_locktime, disabled=not is_v2)
+    use_lock = st.checkbox("Suy luận thời điểm lock (v2, tuỳ chọn)", D2.use_locktime, disabled=not is_v2)
     use_sib = st.checkbox("Release-train: version anh em cùng namespace (v2)", D2.use_siblings, disabled=not is_v2)
-    use_dedupe = st.checkbox("npm dedupe (v2)", D2.use_dedupe, disabled=not is_v2)
+    use_dedupe = st.checkbox("npm dedupe (v2, tuỳ chọn)", D2.use_dedupe, disabled=not is_v2)
     use_closure = st.checkbox("Closure: tìm lại component bị xoá (v2)", D2.use_closure, disabled=not is_v2)
-    use_prop = st.checkbox("LLM đề xuất version có kiểm chứng (v2)", D2.use_llm_proposals, disabled=not is_v2)
+    use_prop = st.checkbox("LLM đề xuất version có kiểm chứng (v2, tuỳ chọn)", D2.use_llm_proposals, disabled=not is_v2)
 
 st.title("Khôi phục SBOM lỗi & tác động tới đánh giá lỗ hổng")
 if bad is None:

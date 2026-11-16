@@ -1,0 +1,97 @@
+[
+ {
+  "component": "commons-io",
+  "kind": "identity",
+  "value": 12.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "commons-io:commons-io",
+   "version": "2.22.0",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM is a Maven project (majority ecosystem is maven, root is maven, all other components are maven). The name 'commons-io' in Maven context refers to 'commons-io:commons-io'. Version 2.22.0 is confirmed to exist in the Maven registry (E3, E4)."
+  },
+  "steps": 4,
+  "tool_calls": 4
+ },
+ {
+  "component": "titanium-json-ld",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.apicatalog:titanium-json-ld",
+   "version": "1.7.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'titanium-json-ld' with group null was not found in the registry. However, based on the SBOM context showing it's a Maven project and the sample components including 'com.apicatalog/titanium-jcs@2.0.0', the correct Maven coordinates are com.apicatalog:titanium-json-ld. The registry lookup confirmed this package exists and version 1.7.0 is available (E1). The version 1.7.0 was confirmed to exist in the registry (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "titanium-rdf-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.apicatalog:titanium-rdf-api",
+   "version": "2.0.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The name 'titanium-rdf-api' alone had no Maven registry match (E1). However, searching under the com.apicatalog group (consistent with other titanium components like titanium-jcs in the SBOM) found the artifact com.apicatalog:titanium-rdf-api (E2). Available versions are 2.0.0 and 1.0.0 (E3). Version 2.0.0 was selected as it is the latest and matches the version of the sibling com.apicatalog/titanium-jcs@2.0.0 component in the SBOM."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "jakarta.json",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "jakarta.json:jakarta.json-api",
+   "version": "2.0.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'jakarta.json' with version 2.0.1 was not found in the Maven registry under that name. The correct Maven artifact is 'jakarta.json:jakarta.json-api' which exists and has version 2.0.1 available (confirmed by E2 and E3). The group ID 'jakarta.json' and artifact ID 'jakarta.json-api' form the correct Maven coordinates for the Jakarta JSON API."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "jspecify",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.jspecify:jspecify",
+   "version": "1.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'jspecify' with group null and version 1.0.0 was not found in the registry with the given name. However, the Maven registry contains 'org.jspecify:jspecify' which is the correct package identity. Version 1.0.0 is confirmed to exist and matches the declared version. The SBOM context shows this is a Maven project (root: pkg:maven/org.apache.jena/jena-arq@6.2.0), confirming the ecosystem."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

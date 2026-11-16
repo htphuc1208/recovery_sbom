@@ -1,0 +1,393 @@
+[
+ {
+  "component": "spring-web",
+  "kind": "identity",
+  "value": 79.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework:spring-web",
+   "version": "5.3.23",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E5"
+   ],
+   "rationale": "The component 'spring-web' with no group in a Maven-dominant SBOM most likely refers to 'org.springframework:spring-web'. The latest version published before the SBOM timestamp (2023-08-23) is 6.0.11, but 5.3.23 is the latest 5.3.x LTS release and was also published before the timestamp. Given the SBOM contains many Jenkins-related Maven artifacts and older versions (e.g., ant 1.10.13, args4j 2.33), the 5.3.23 version is a strong candidate. Both 5.3.23 and 6.0.11 are valid pre-timestamp versions. 5.3.23 is the most recent stable 5.3.x release and widely used."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "bcprov-jdk18on",
+  "kind": "identity",
+  "value": 74.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.bouncycastle:bcprov-jdk18on",
+   "version": "1.73",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'bcprov-jdk18on' was not found in Maven registry (E1). The correct Maven coordinates are 'org.bouncycastle:bcprov-jdk18on' (E2). Version 1.73 was published before the SBOM timestamp of 2023-08-23 and matches the declared version (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "spring-security-web",
+  "kind": "identity",
+  "value": 51.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework.security:spring-security-web",
+   "version": "5.8.4",
+   "evidence": [
+    "E1",
+    "E4",
+    "E5"
+   ],
+   "rationale": "The component 'spring-security-web' with version 5.8.4 is a Maven package. The registry lookup confirmed it exists under the Maven coordinate 'org.springframework.security:spring-security-web' (E1). Version 5.8.4 was confirmed to exist and was published before the SBOM timestamp of 2023-08-23 (E4, E5). The original SBOM had the name without the Maven groupId, causing the 'no registry match' problem."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "snakeyaml",
+  "kind": "identity",
+  "value": 47.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.yaml:snakeyaml",
+   "version": "1.33",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'snakeyaml' with no group ID had no registry match in Maven. The correct Maven coordinate is 'org.yaml:snakeyaml' (E2). Version 1.33 was published before the SBOM timestamp of 2023-08-23 (E3), matching the declared version_field."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "jetty-http",
+  "kind": "identity",
+  "value": 22.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.eclipse.jetty:jetty-http",
+   "version": "10.0.15",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'jetty-http' with version 10.0.15 exists in Maven registry under the correct Maven coordinates 'org.eclipse.jetty:jetty-http'. The original SBOM had an incomplete name without the groupId. Version 10.0.15 was confirmed to exist and was published before the SBOM timestamp of 2023-08-23."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "sshd-common",
+  "kind": "identity",
+  "value": 22.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.sshd:sshd-common",
+   "version": "2.10.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'sshd-common' with no group was not found in Maven registry. The correct Maven package identity is 'org.apache.sshd:sshd-common' (E2). The version 2.10.0 is the latest version published before the SBOM timestamp of 2023-08-23 (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "guava",
+  "kind": "identity",
+  "value": 20.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.google.guava:guava",
+   "version": "32.1.1-jre",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM context shows majority ecosystem is maven with all other components being Maven packages. The version 32.1.1-jre was confirmed to exist in Maven registry and was published before the SBOM timestamp. The original ambiguity between npm and pypi was resolved by the Maven context."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "http2-common",
+  "kind": "identity",
+  "value": 20.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.eclipse.jetty.http2:http2-common",
+   "version": "11.0.15",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The name 'http2-common' with no group did not match any registry directly. Given the SBOM is predominantly Maven ecosystem, the artifact was identified as org.eclipse.jetty.http2:http2-common which is a Jetty HTTP/2 common library. Version 11.0.15 is the latest version published before the SBOM timestamp of 2023-08-23."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "jetty-webapp",
+  "kind": "identity",
+  "value": 17.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.eclipse.jetty:jetty-webapp",
+   "version": "10.0.15",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'jetty-webapp' in a Maven SBOM context corresponds to the Maven artifact org.eclipse.jetty:jetty-webapp. Version 10.0.15 exists in the Maven registry and was published before the SBOM timestamp of 2023-08-23."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "commons-collections",
+  "kind": "identity",
+  "value": 17.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "commons-collections:commons-collections",
+   "version": "3.2.2",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'commons-collections' with version 3.2.2 was not found in Maven registry using just the artifact name. The correct Maven coordinate is 'commons-collections:commons-collections' (groupId:commons-collections, artifactId:commons-collections). Version 3.2.2 exists and was published before the SBOM timestamp of 2023-08-23."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "bcpkix-jdk18on",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.bouncycastle:bcpkix-jdk18on",
+   "version": "1.73",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component bcpkix-jdk18on:1.73 was not found in the registry with the bare name. The correct Maven coordinates are org.bouncycastle:bcpkix-jdk18on. Version 1.73 exists in the Maven registry and was published before the SBOM timestamp of 2023-08-23."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "commons-io",
+  "kind": "identity",
+  "value": 12.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "commons-io:commons-io",
+   "version": null,
+   "evidence": [
+    "E1",
+    "E4",
+    "E5"
+   ],
+   "rationale": "The SBOM is Maven-based (Jenkins plugins and Maven artifacts). commons-io:commons-io exists in Maven registry (E1). The list_versions tool returned only one candidate version (20030203.000550) which appears to be an artifact, and the tool indicates 24 versions are available but doesn't list them properly. Since I cannot reliably determine the exact version published before the SBOM timestamp, submitting null for version as per rules."
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "gson",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.google.code.gson:gson",
+   "version": "2.8.9",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM context shows majority ecosystem is maven with other Maven components. The name 'gson' with version '2.8.9' corresponds to the well-known Java library com.google.code.gson:gson in Maven. Verified existence of version 2.8.9 in Maven registry (E3) and confirmed it was published before the SBOM timestamp (E4)."
+  },
+  "steps": 4,
+  "tool_calls": 4
+ },
+ {
+  "component": "spring-security-crypto",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.springframework.security:spring-security-crypto",
+   "version": "6.1.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'spring-security-crypto' was missing the Maven group prefix. Confirmed existence in Maven registry (E1) and identified 6.1.2 as the latest version published before the SBOM timestamp of 2023-08-23 (E2)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "jbcrypt",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.mindrot:jbcrypt",
+   "version": "0.4",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The name 'jbcrypt' does not exist as a direct registry name in pypi or maven. The well-known Java bcrypt library is published in Maven as 'org.mindrot:jbcrypt' (E3). The only version available before the SBOM timestamp of 2023-08-23 is 0.4 (E4). The declared version 1.0.0 does not exist in the registry, confirming the 'no registry match' problem."
+  },
+  "steps": 5,
+  "tool_calls": 5
+ },
+ {
+  "component": "annotation-indexer",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "version 1.17 was published after the SBOM timestamp 2023-08-23T11:25:53.425349383Z",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.jenkins-ci:annotation-indexer",
+   "version": "1.17",
+   "evidence": [
+    "E1",
+    "E5"
+   ],
+   "rationale": "The component 'annotation-indexer' with problem 'no registry match' was resolved by identifying it as the Maven package 'org.jenkins-ci:annotation-indexer'. Version 1.17 was confirmed to exist and was published before the SBOM timestamp of 2023-08-23. This matches the component already present in the SBOM context as 'pkg:maven/org.jenkins-ci/annotation-indexer@1.17'."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "asm",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.ow2.asm:asm",
+   "version": "9.5",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM majority ecosystem is Maven, and the version 9.5 matches the Java ASM library (org.ow2.asm:asm) which has version 9.5 available. The npm/asm (latest 0.0.1) and pypi/asm (latest 0.0.5) packages have incompatible version schemes. Version 9.5 was confirmed to exist and be published before the SBOM timestamp."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "bridge-method-annotation",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+   ],
+   "rationale": "The name 'bridge-method-annotation' does not exist in Maven registry (E1). Related names including 'bridge-method' (E2), 'org.jenkins-ci.plugins/bridge-method-annotation' (E3), 'org.kohsuke.stapler/bridge-method-annotation' (E4), and 'org.kohsuke/bridge-method-annotation' (E5) also do not exist. Unable to determine the correct Maven package identity for this component."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "caffeine",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.github.ben-manes.caffeine:caffeine",
+   "version": "3.1.6",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM's majority ecosystem is Maven and other components are Maven packages. The package 'caffeine' exists in Maven as 'com.github.ben-manes.caffeine:caffeine'. Version 3.1.6 was confirmed to exist and was published before the SBOM timestamp of 2023-08-23. The dependencies of this version match the expected caffeine caching library."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "checks-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "io.jenkins.plugins:checks-api",
+   "version": null,
+   "evidence": [
+    "E4"
+   ],
+   "rationale": "The component 'checks-api' with no group was reported as 'no registry match'. After searching, the correct Maven coordinates are io.jenkins.plugins:checks-api (E4 confirms this package exists with 42 versions). However, list_versions returned no candidates before the SBOM timestamp 2023-08-23, so the exact version could not be confirmed. Submitting with null version as required by the rules when version cannot be confirmed."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ }
+]

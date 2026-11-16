@@ -1,0 +1,388 @@
+[
+ {
+  "component": "undici",
+  "kind": "version",
+  "value": 44.61147430663037,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "undici",
+   "version": "8.11.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "rationale": "The declared_range '8.11.2' is a pinned version constraint. list_versions with spec='8.11.2' and before=SBOM timestamp returns exactly one candidate: 8.11.2 (E5). This version exists in the npm registry (E1) and was published before the SBOM timestamp (E2). Despite the version_field showing 7.29.0, the declared range strongly indicates the intended version was 8.11.2."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "Minimatch",
+  "kind": "identity",
+  "value": 42.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "3.1.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM is npm-based. Registry lookup confirms 'minimatch' exists on npm. Listing versions satisfying ^3.1.0 before the SBOM timestamp shows 3.1.5 as the newest and most probable version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "brace-expansion",
+  "kind": "version",
+  "value": 22.48147737379071,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "brace-expansion",
+   "version": "5.0.12",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares brace-expansion@5.0.12. Registry lookup confirms this version exists in npm (E1). Version listing before the SBOM timestamp confirms 5.0.12 was available and is the most likely candidate given its highest prior probability (0.33) among the current candidates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "brace-expansion",
+  "kind": "version",
+  "value": 22.48147737379071,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "brace-expansion",
+   "version": "5.0.12",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares brace-expansion@5.0.12. Registry lookup confirms this version exists in npm (E1). Version listing before the SBOM timestamp confirms 5.0.12 was available and is the most likely candidate given its highest prior probability (0.33) among the current candidates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "CSS-WHAT",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "css-what",
+   "version": "6.2.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'CSS-WHAT' maps to the npm package 'css-what' (E1). The declared range ^6.2.0 is satisfied by version 6.2.2, which is the newest version matching the range and published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Lodash.merge",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "lodash.merge",
+   "version": "4.6.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'Lodash.merge' with version '4.6.2' was not matched in the registry. Registry lookup confirms that 'lodash.merge' exists in npm ecosystem and version 4.6.2 is a valid published version. No vulnerabilities found for this version. The SBOM context shows this is an npm-based project (hexojs/hexo), confirming the npm ecosystem."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Dompurify",
+  "kind": "version",
+  "value": 12.453495788794159,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "dompurify",
+   "version": "3.4.16",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM declares dompurify@3.4.16 with range ^3.4.0. E1 confirms the package exists in npm. E2 shows 3.4.16 is the highest-probability candidate (0.161) among versions satisfying ^3.4.0 and published before the SBOM timestamp. E3 confirms 3.4.16 is a valid published version. The declared version matches the most likely candidate."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "NTH-CHECK",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "nth-check",
+   "version": "2.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'NTH-CHECK' was a case-sensitivity issue. The correct npm package is 'nth-check' (E2). The declared range '^2.1.0' is satisfied by version 2.1.1, which is the newest version published before the SBOM timestamp of 2026-10-27 (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Bn.js",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "bn.js",
+   "version": "5.2.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Bn.js' was incorrectly capitalized. The correct npm package name is 'bn.js' (all lowercase). Version 5.2.3 exists and was published before the SBOM timestamp."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "form-data",
+  "kind": "version",
+  "value": 1.8927364167437928,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "form-data",
+   "version": "4.0.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package form-data exists in npm registry (E1). Version 4.0.6 is the highest probability candidate (0.761) from the SBOM's current_candidates, and it exists in the npm registry as confirmed by list_versions (E2). It was published before the SBOM timestamp of 2026-10-27T00:27:57+09:00."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "moment",
+  "kind": "version",
+  "value": 1.6437068409339464,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "moment",
+   "version": "2.30.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package 'moment' exists in npm. Version 2.30.1 is the most likely version based on both the SBOM's internal probability (0.671) and the registry lookup showing it as the top candidate (0.707 prior) among versions published before the SBOM timestamp."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "minimatch",
+  "kind": "version",
+  "value": 1.4652411776971117,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "5.1.9",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "Version 5.1.9 is the most likely exact version: it matches the SBOM's version_field (0.934 confidence), has the highest prior probability (0.868) among versions satisfying ^5.1.0 published before the SBOM timestamp, and is confirmed to exist in the npm registry (E2, E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "minimatch",
+  "kind": "version",
+  "value": 1.4445200586688303,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "10.2.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares minimatch@10.2.6. Registry lookup (E1) confirms the package exists in npm. Version listing (E2) shows 10.2.6 was published before the SBOM timestamp and has the highest prior probability (0.531) among all candidates, confirming it as the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "pbkdf2",
+  "kind": "version",
+  "value": 1.3052658134149544,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "pbkdf2",
+   "version": "3.1.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares version 3.1.6 for pbkdf2. Registry lookup confirms this version exists in npm (E1). Version listing confirms 3.1.6 was published before the SBOM timestamp and has the highest prior probability (0.515) among all candidates (E2). The declared version is both valid and most likely."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "picomatch",
+  "kind": "version",
+  "value": 1.026388930245006,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "picomatch",
+   "version": "4.0.7",
+   "evidence": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "rationale": "The declared range '4.0.7' is a pinned version. E5 confirms that picomatch@4.0.7 is the only version satisfying this range and was published before the SBOM timestamp. E2 shows 2.3.2 is not among the available versions, making it an invalid candidate. Therefore, 4.0.7 is the most likely correct version."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "Asn1.js",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "asn1.js",
+   "version": "4.10.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Asn1.js' corresponds to the npm package 'asn1.js'. Registry lookup (E1) confirms the package exists and includes version 4.10.1. Version listing (E2) confirms 4.10.1 was published before the SBOM timestamp and matches the declared version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "CONVERT-SOURCE-MAP",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "convert-source-map",
+   "version": "2.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'CONVERT-SOURCE-MAP' matches the npm package 'convert-source-map' (E1). The latest version published before the SBOM timestamp is 2.0.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "CORE-UTIL-IS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "core-util-is",
+   "version": "1.0.3",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'CORE-UTIL-IS' was a case-sensitive mismatch. The correct npm package name is 'core-util-is' (lowercase), which exists in the npm registry (E2). The only version published before the SBOM timestamp 2026-10-27 is 1.0.3 (E3). This is a well-known Node.js utility package commonly used in npm ecosystems like hexo."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "DASH-AST",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "dash-ast",
+   "version": "1.0.0",
+   "evidence": [
+    "E4",
+    "E6"
+   ],
+   "rationale": "The declared name 'DASH-AST' maps to the npm package 'dash-ast' (E4). Version 1.0.0 exists and was published before the SBOM timestamp of 2026-10-27 (E6)."
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "Hasown",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hasown",
+   "version": "2.0.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Hasown' was incorrectly cased. The correct npm package name is 'hasown' (all lowercase). Version 2.0.2 exists in the npm registry, was published before the SBOM timestamp (2026-10-27), and has no known vulnerabilities. Evidence: E1 confirms package exists with version 2.0.2 available, E2 confirms 2.0.2 was published before SBOM timestamp, E3 confirms no vulnerabilities."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

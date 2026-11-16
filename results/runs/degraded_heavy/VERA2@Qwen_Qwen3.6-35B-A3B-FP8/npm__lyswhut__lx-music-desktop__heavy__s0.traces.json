@@ -1,0 +1,386 @@
+[
+ {
+  "component": "SHELL-QUOTE",
+  "kind": "identity",
+  "value": 45.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "shell-quote",
+   "version": "1.12.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The npm package 'shell-quote' exists and satisfies the declared range ^1.10.0. Version 1.12.0 is the newest version published before the SBOM timestamp 2026-11-07."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@VUE/RUNTIME-DOM",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/runtime-dom",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name '@VUE/RUNTIME-DOM' is a malformed version of the npm package '@vue/runtime-dom'. Registry lookup confirmed the package exists (E1). The latest version published before the SBOM timestamp 2026-11-07 is 3.5.44 (E2). The package has valid dependencies confirming it is a real package (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "POSTCSS-SELECTOR-PARSER",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "postcss-selector-parser",
+   "version": "7.1.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name POSTCSS-SELECTOR-PARSER maps to the npm package postcss-selector-parser (E1). The declared range ^7.1.0 is satisfied by versions 7.1.0 through 7.1.7, all published before the SBOM timestamp. The most recent and highest-probability version is 7.1.6 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "HOSTED-GIT-INFO",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hosted-git-info",
+   "version": "10.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'HOSTED-GIT-INFO' matches the npm package 'hosted-git-info' (E1). The SBOM timestamp is 2026-11-07, and the latest version published before that date is 10.1.1 (E2). No declared range was provided, so the latest pre-timestamp version is selected."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@PECULIAR/ASN1-CMS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@peculiar/asn1-cms",
+   "version": "2.8.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @PECULIAR/ASN1-CMS is a case-mangled version of the npm package @peculiar/asn1-cms (confirmed by E1). Version 2.8.0 matches the declared version_field and was published before the SBOM timestamp of 2026-11-07 (confirmed by E2). The SBOM context is npm-based (root: lyswhut/lx-music-desktop), consistent with this package identity."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@TYPES/RANGE-PARSER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/range-parser",
+   "version": "1.2.7",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @TYPES/RANGE-PARSER was incorrectly formatted. The correct npm package is @types/range-parser (TypeScript types for range-parser). Version 1.2.7 was the latest version available before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@VUE/RUNTIME-CORE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/runtime-core",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @VUE/RUNTIME-CORE is a malformed version of @vue/runtime-core. Registry lookup confirmed @vue/runtime-core exists in npm (E1). The most recent version published before the SBOM timestamp 2026-11-07 is 3.5.44 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@WEBASSEMBLYJS/HELPER-WASM-BYTECODE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@webassemblyjs/helper-wasm-bytecode",
+   "version": "1.14.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM used an incorrectly uppercased name '@WEBASSEMBLYJS/HELPER-WASM-BYTECODE' which had no registry match. The correct npm package name is '@webassemblyjs/helper-wasm-bytecode' (E1). Among versions satisfying the declared range '^1.13.0' and published before the SBOM timestamp, 1.14.1 is the newest (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "AJV-KEYWORDS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ajv-keywords",
+   "version": "5.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'AJV-KEYWORDS' matches the npm package 'ajv-keywords' (case-insensitive). E1 confirms the package exists in npm registry. E2 confirms version 5.1.0 was published before the SBOM timestamp and is the exact version specified in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Del",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "del",
+   "version": "6.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Del' with declared range '^6.1.0' in an npm-based SBOM matches the npm package 'del'. Version 6.1.1 is the only version satisfying the ^6.1.0 range and published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "ELECTRON-DEBUG",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "electron-debug",
+   "version": "3.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'ELECTRON-DEBUG' maps to the npm package 'electron-debug' (E1). The declared range ^3.2.0 with a pre-2026-11-07 timestamp yields exactly one candidate: version 3.2.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ESLINT-MODULE-UTILS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eslint-module-utils",
+   "version": "2.14.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name 'ESLINT-MODULE-UTILS' maps to the npm package 'eslint-module-utils' (E1). The declared range '^2.14.0' with a pre-2026-11-07 constraint yields exactly one candidate: version 2.14.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ESLINT-PLUGIN-HTML",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eslint-plugin-html",
+   "version": "8.2.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name ESLINT-PLUGIN-HTML corresponds to the npm package eslint-plugin-html. Version 8.2.0 exists in the npm registry, was published before the SBOM timestamp (2026-11-07), and has no known vulnerabilities. The SBOM context confirms this is an npm-based project."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Eventemitter3",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eventemitter3",
+   "version": "4.0.7",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Eventemitter3' corresponds to the npm package 'eventemitter3'. Registry lookup confirmed its existence (E1). Version 4.0.7 was published before the SBOM timestamp and matches the declared version (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "EXPONENTIAL-BACKOFF",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "exponential-backoff",
+   "version": "3.1.3",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'EXPONENTIAL-BACKOFF' was not found in npm registry (E1). However, the lowercase variant 'exponential-backoff' exists in npm and has version 3.1.3 available (E2, E3). This matches the version_field '3.1.3' in the SBOM. The package was published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "HTTP-DECEIVER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "http-deceiver",
+   "version": "1.2.7",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'HTTP-DECEIVER' was a case/format mismatch. The correct npm package is 'http-deceiver' (lowercase with hyphen). The declared range ^1.2.0 is satisfied by version 1.2.7, which is the latest available version and was published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "is_negative_zero",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-negative-zero",
+   "version": "2.0.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'is_negative_zero' with underscores had no registry match. The correct npm package name is 'is-negative-zero' with hyphens (E1). Version 2.0.3 satisfies the declared range '^2.0.0' and was published before the SBOM timestamp (E2). This is the newest version matching the constraints (E2, E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "JSON-STABLE-STRINGIFY-WITHOUT-JSONIFY",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "json-stable-stringify-without-jsonify",
+   "version": "1.0.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'JSON-STABLE-STRINGIFY-WITHOUT-JSONIFY' is the uppercase normalized form of the npm package 'json-stable-stringify-without-jsonify'. The package exists in npm registry and version 1.0.1 is the only published version before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "launch_editor",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "launch-editor",
+   "version": "2.14.2",
+   "evidence": [
+    "E1",
+    "E6"
+   ],
+   "rationale": "The component 'launch_editor' (with underscore) does not exist in npm (E1). The correct package name is 'launch-editor' (with hyphen), which exists in npm with 24 versions (E6). The declared range ^2.14.0 is satisfied by versions 2.14.0, 2.14.1, and 2.14.2. The latest version 2.14.2 is the most likely version at SBOM generation time (2026-11-07)."
+  },
+  "steps": 6,
+  "tool_calls": 6
+ },
+ {
+  "component": "music_metadata",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "music-metadata",
+   "version": "11.15.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original SBOM listed 'music_metadata' (with underscore) which does not exist in npm registry (E1). The correct package name is 'music-metadata' (with hyphen), which exists in npm (E2). Version 11.15.0 was found and was published before the SBOM timestamp of 2026-11-07 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

@@ -1,0 +1,270 @@
+[
+ {
+  "component": "Minimatch",
+  "kind": "identity",
+  "value": 42.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "10.2.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM listed 'Minimatch' with version '10.2.6' and no registry match. The npm registry contains the package 'minimatch' (E1). Version 10.2.6 was published before the SBOM timestamp and matches the declared version exactly (E2). The SBOM context (npm ecosystem, other npm packages) confirms this is an npm component."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "vitest",
+  "kind": "version",
+  "value": 1.8566681707862478,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "vitest",
+   "version": "5.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares vitest@5.1.0. Registry lookup confirms this version exists in npm (E1). List of versions published before the SBOM timestamp confirms 5.1.0 is available and is the highest-probability candidate (E2). No conflicting evidence found."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@eslint/plugin_kit",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@eslint/plugin-kit",
+   "version": "0.7.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name uses an underscore instead of a hyphen. The correct npm package name is @eslint/plugin-kit. Version 0.7.3 exists in the npm registry and was published before the SBOM timestamp of 2026-11-12."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@humanwhocodes/module_importer",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@humanwhocodes/module-importer",
+   "version": "1.0.1",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM declared name '@humanwhocodes/module_importer' (with underscore) did not match any npm package. The correct package name is '@humanwhocodes/module-importer' (with hyphen), which exists in the npm registry (E3). Version 1.0.1 is available and matches the declared version_field, and was published before the SBOM timestamp (E4)."
+  },
+  "steps": 4,
+  "tool_calls": 4
+ },
+ {
+  "component": "@TYPESCRIPT/NATIVE-PREVIEW-WIN32-X64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@typescript/native-preview-win32-x64",
+   "version": "7.0.0-dev.20260307.1",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "rationale": "The component name was incorrectly cased in the SBOM. The correct npm package name is @typescript/native-preview-win32-x64 (E1). The declared version 7.0.0-dev.20260307.1 exists in the registry and was published before the SBOM timestamp (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Chokidar",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "chokidar",
+   "version": "5.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Package 'chokidar' exists in npm registry (E1). Available versions before SBOM timestamp 2026-11-12 include 5.0.0 which has the highest prior probability (0.77) among candidates (E2). No declared range constraint was provided, so the most probable version was selected."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "Escalade",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "escalade",
+   "version": "3.2.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Escalade' matches the npm package 'escalade' (case-insensitive). Version 3.2.0 is the latest version published before the SBOM timestamp of 2026-11-12. The package exists in the npm registry and is a valid package with no dependencies."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "eslint_plugin_jsdoc",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eslint-plugin-jsdoc",
+   "version": "63.3.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'eslint_plugin_jsdoc' was a malformed registry name (underscores instead of hyphens). The correct package is 'eslint-plugin-jsdoc' in npm. Version 63.3.3 is the newest version satisfying the declared range '^63.3.0' and was published before the SBOM timestamp 2026-11-12T03:15:57+00:00."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Imurmurhash",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "imurmurhash",
+   "version": "0.1.4",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Imurmurhash' was not found in npm registry due to case sensitivity. The correct registry name is 'imurmurhash' (lowercase), which exists in npm (E2). The latest version published before the SBOM timestamp 2026-11-12 is 0.1.4 (E3). This is the most likely version used in the cheeriojs/cheerio project."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "P-LIMIT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "p-limit",
+   "version": "7.3.3",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM listed 'P-LIMIT' which had no registry match. The actual package is 'p-limit' (lowercase), a well-known npm package for limiting concurrency. Confirmed existence via E2. The latest version published before the SBOM timestamp (2026-11-12) is 7.3.3 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "SHEBANG-REGEX",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "shebang-regex",
+   "version": "3.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name SHEBANG-REGEX maps to the npm package 'shebang-regex'. Version 3.0.0 exists in the npm registry (E1) and was published before the SBOM timestamp (E2). The declared version 3.0.0 is a valid published version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "sort_object_keys",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "sort-object-keys",
+   "version": "2.1.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'sort_object_keys' (with underscore) did not match any npm package. The correct package name is 'sort-object-keys' (with hyphen), which exists in the npm registry (E2). The declared range '^2.1.0' resolves to exactly one version: 2.1.0 (E3), which was published before the SBOM timestamp of 2026-11-12."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Tinyglobby",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "tinyglobby",
+   "version": "0.2.17",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Tinyglobgy' corresponds to the npm package 'tinyglobby' (confirmed by registry lookup E1). The SBOM is from an npm-based project (cheerio). The latest version published before the SBOM timestamp 2026-11-12 is 0.2.17 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "VALIDATE-NPM-PACKAGE-NAME",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "validate-npm-package-name",
+   "version": "7.0.2",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The name 'VALIDATE-NPM-PACKAGE-NAME' is a case-variant of 'validate-npm-package-name' which exists in npm registry (E3). The declared range ^7.0.0 is satisfied by versions 7.0.0, 7.0.1, and 7.0.2, with 7.0.2 being the newest version published before the SBOM timestamp (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ }
+]

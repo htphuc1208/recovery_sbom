@@ -1,0 +1,136 @@
+[
+ {
+  "component": "filelock",
+  "kind": "version",
+  "value": 41.614894635067294,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "filelock",
+   "version": "4.2.4",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "Version 4.2.4 is confirmed to exist in pypi registry (E1), was published before the SBOM timestamp of 2026-11-06 (E2), and has no known vulnerabilities (E3). It matches the SBOM's version_field and is the highest-priority candidate among versions available before the SBOM generation time."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "aiohttp",
+  "kind": "version",
+  "value": 25.527229302840876,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "aiohttp",
+   "version": "3.14.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares aiohttp with a pinned version 3.14.3. The list_versions query with spec '3.14.3' and before the SBOM timestamp returns only version 3.14.3, confirming it was available and is the only version satisfying the declared range."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "pymongo",
+  "kind": "version",
+  "value": 16.280165823273823,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "pymongo",
+   "version": "4.19.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 4.19.0 is confirmed to exist in PyPI (E1) and was published before the SBOM timestamp (E2). It has the highest probability (0.317) among all candidates and matches the declared version in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "nltk",
+  "kind": "version",
+  "value": 15.95798430321592,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "nltk",
+   "version": "3.10.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 3.10.3 is confirmed as published before the SBOM timestamp, satisfies the declared range >=3.10, and is the highest-probability candidate among the current options."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "pillow",
+  "kind": "version",
+  "value": 8.432496193044178,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "pillow",
+   "version": "12.3.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 12.3.0 exists in PyPI registry (E1) and is the only version matching the declared range '12.3.0' published before the SBOM timestamp (E2). The tool confirms it with prior probability 1.0."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "joserfc",
+  "kind": "version",
+  "value": 3.4440699175993377,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "joserfc",
+   "version": "1.7.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares version 1.7.5 with a declared range of 1.7.5. Registry lookup confirms joserfc 1.7.5 exists in pypi (E1). Version list confirms 1.7.5 was published before the SBOM timestamp (E2). Given the exact declared range match and highest prior probability among candidates, 1.7.5 is the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "certifi",
+  "kind": "version",
+  "value": 1.3586384855092308,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "certifi",
+   "version": "2026.7.22",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The version 2026.7.22 is confirmed to exist in the pypi registry (E1) and was published before the SBOM timestamp of 2026-11-06 (E2). It has the highest prior probability (0.445) among all available versions and matches the declared version in the SBOM with the highest confidence score (0.562)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

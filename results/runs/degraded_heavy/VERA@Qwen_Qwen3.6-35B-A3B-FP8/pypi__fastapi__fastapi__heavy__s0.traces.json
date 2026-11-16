@@ -1,0 +1,99 @@
+[
+ {
+  "component": "PYJWT",
+  "kind": "version",
+  "value": 36.82030126132931,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "pyjwt",
+   "version": "2.15.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "Version 2.15.1 is the latest PyPI release, was available before the SBOM timestamp, has no known vulnerabilities (E3), and matches the declared version with the highest prior probability among clean candidates."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "pydantic-ai-slim",
+  "kind": "version",
+  "value": 19.07794793910861,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "pydantic-ai-slim",
+   "version": "2.66.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package pydantic-ai-slim exists in pypi registry (E1). Version 2.66.0 was available before the SBOM timestamp and has the highest prior probability (0.053) among pre-timestamp versions (E2). This matches the SBOM's declared version and the highest-confidence candidate."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "black",
+  "kind": "version",
+  "value": 3.4332941026090493,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "black",
+   "version": "26.5.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The version 26.5.1 is confirmed to exist in PyPI (E1) and was published before the SBOM timestamp (E2). It has the highest prior probability (0.499) among all candidates and matches the declared version in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "cryptography",
+  "kind": "version",
+  "value": 2.681739489895064,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "cryptography",
+   "version": "50.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares cryptography@50.0.2. Registry lookup (E1) confirms this version exists in PyPI. Version listing (E2) confirms 50.0.2 was published before the SBOM timestamp and is the most probable version (highest prior 0.297). The purl also confirms pkg:pypi/cryptography@50.0.2."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "werkzeug",
+  "kind": "version",
+  "value": 2.465864695967186,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "werkzeug",
+   "version": "3.1.9",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM declares werkzeug version 3.1.9. Registry lookup (E1) confirms this version exists in PyPI. Version list (E2) confirms 3.1.9 was available before the SBOM timestamp and satisfies the declared range >=3.1. OSV lookup (E3) shows no known vulnerabilities for 3.1.9. The current_candidates also show 3.1.9 as the highest probability (0.529)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ }
+]

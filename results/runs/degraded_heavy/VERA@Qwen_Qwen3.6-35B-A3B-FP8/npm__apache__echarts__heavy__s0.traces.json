@@ -1,0 +1,390 @@
+[
+ {
+  "component": "Minimatch",
+  "kind": "identity",
+  "value": 42.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "3.1.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Minimatch' with declared range '^3.0.0' in an npm-based SBOM corresponds to the npm package 'minimatch'. Registry lookup confirmed its existence (E1). The latest version satisfying ^3.0.0 before the SBOM timestamp 2026-10-04 is 3.1.5 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "js-yaml",
+  "kind": "version",
+  "value": 13.489956796895923,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "js-yaml",
+   "version": "4.1.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E6"
+   ],
+   "rationale": "The declared_range '4.1.1' is a pinned version. E6 confirms that 4.1.1 is the only npm version matching this spec and was published before the SBOM timestamp. This is the most likely exact version."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "Chalk",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "chalk",
+   "version": "4.1.2",
+   "evidence": [
+    "E1",
+    "E3"
+   ],
+   "rationale": "The component 'Chalk' with null group corresponds to the npm package 'chalk' (lowercase). Version 4.1.2 exists in the npm registry and was published before the SBOM timestamp. The original issue 'no registry match' was due to case sensitivity - npm package names are case-sensitive and the correct name is 'chalk' not 'Chalk'."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Atob",
+  "kind": "identity",
+  "value": 9.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "atob",
+   "version": "2.1.2",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'Atob' was a case-sensitive mismatch. The npm registry lookup for 'Atob' returned no results (E1), but 'atob' (lowercase) exists and has version 2.1.2 published before the SBOM timestamp (E2, E3). The version 2.1.2 matches the declared version_field exactly."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "brace-expansion",
+  "kind": "version",
+  "value": 7.132165792156034,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "brace-expansion",
+   "version": "5.0.9",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares brace-expansion@5.0.9 with a pinned range. Registry lookup confirms the package exists in npm (E1). Version listing with spec 5.0.9 before the SBOM timestamp returns exactly 5.0.9 as the only candidate (E2), confirming it was published and available before the SBOM was generated."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "form-data",
+  "kind": "version",
+  "value": 2.615988378259692,
+  "accepted": false,
+  "reason": "version 3.0.5 violates declared range 4.0.6",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "form-data",
+   "version": "3.0.5",
+   "evidence": [
+    "E2",
+    "E3",
+    "E5"
+   ],
+   "rationale": "The purl explicitly states pkg:npm/form-data@3.0.5, the version_field is 3.0.5, and the current_candidates analysis shows 3.0.5 as the most likely version (0.667 probability). E2 confirms version 3.0.5 exists and was available before the SBOM timestamp. E3 confirms the package exists in npm registry. E5 shows 3.0.5 is the most probable version in the 3.0.x range."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "jest-canvas-mock",
+  "kind": "version",
+  "value": 1.8419700201092573,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "jest-canvas-mock",
+   "version": "2.5.8",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares version 2.5.8. Registry lookup confirms jest-canvas-mock@2.5.8 exists on npm and was published before the SBOM timestamp. It is the highest-probability candidate among the current options."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Minimatch",
+  "kind": "version",
+  "value": 1.8374045250093558,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "9.0.9",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "9.0.9 is the most likely version: it satisfies the declared range ^9.0.0, was published before the SBOM timestamp, and has the highest prior probability (0.84) among candidates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "serialize-javascript",
+  "kind": "version",
+  "value": 1.767766999857816,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "serialize-javascript",
+   "version": "7.0.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 7.0.5 has the highest prior probability (0.205) among all candidates published before the SBOM timestamp. It matches the declared version in the SBOM and was available before 2026-10-04. All top candidates have similar low-severity vulnerability profiles, so no version can be ruled out based on security concerns."
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "picomatch",
+  "kind": "version",
+  "value": 1.5774366975966556,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "picomatch",
+   "version": "2.3.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package picomatch exists in npm. The declared range ^2.3.0 is satisfied by versions 2.3.2 and 2.3.1 (and 2.3.0). Both were published before the SBOM timestamp. Version 2.3.2 has the highest prior probability (0.874 in SBOM, 0.802 from version list) and is the latest in the 2.3.x series, making it the most likely exact version."
+  },
+  "steps": 2,
+  "tool_calls": 2
+ },
+ {
+  "component": "strip_json_comments",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "strip-json-comments",
+   "version": "3.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'strip_json_comments' (with underscores) does not exist in npm registry (E1). The correct package name is 'strip-json-comments' (with hyphens), which exists and has version 3.1.1 available (E2, E3). Version 3.1.1 satisfies the declared version and was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@jest/test_result",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@jest/test-result",
+   "version": "26.6.2",
+   "evidence": [
+    "E6"
+   ],
+   "rationale": "The original name @jest/test_result (with underscore) does not exist in npm registry (E1). The correct package name is @jest/test-result (with hyphen), which exists (E6). The version 26.6.2 matches the SBOM's version_field and is consistent with the jest 26.6.2 ecosystem context. The SBOM timestamp is 2026-10-04, and jest 26.6.2 was published well before that date."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@rushstack/node_core_library",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@rushstack/node-core-library",
+   "version": "3.52.0",
+   "evidence": [
+    "E2",
+    "E4",
+    "E5"
+   ],
+   "rationale": "The SBOM had an incorrect package name with underscores (@rushstack/node_core_library) which doesn't exist in npm. The correct name uses hyphens (@rushstack/node-core-library) as confirmed by E2. Version 3.52.0 exists and was published before the SBOM timestamp (E4, E5)."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "@types/yargs_parser",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/yargs",
+   "version": "15.0.20",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name @types/yargs_parser does not exist in npm (E1). The correct package providing yargs_parser types is @types/yargs (E2). Version 15.0.20 is the latest version satisfying the declared range ^15.0.0 and published before the SBOM timestamp (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@TYPESCRIPT-ESLINT/TYPESCRIPT-ESTREE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@typescript-eslint/typescript-estree",
+   "version": "8.71.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The original name '@TYPESCRIPT-ESLINT/TYPESCRIPT-ESTREE' was incorrectly cased. The correct npm package name is '@typescript-eslint/typescript-estree' (lowercase). Verified existence in npm registry (E1). The latest version published before the SBOM timestamp of 2026-10-04T18:59:16+08:00 is 8.71.0 (E2, E3). No stable versions >=8.72.0 were published before the SBOM timestamp (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@TYPESCRIPT-ESLINT/VISITOR-KEYS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@typescript-eslint/visitor-keys",
+   "version": "8.63.0",
+   "evidence": [
+    "E1",
+    "E3"
+   ],
+   "rationale": "The original name @TYPESCRIPT-ESLINT/VISITOR-KEYS was malformed (uppercase, hyphens). The correct npm package name is @typescript-eslint/visitor-keys (E1). The newest version published before the SBOM timestamp 2026-10-04T18:59:16+08:00 is 8.63.0, which has the lowest 'prior' value (0.028) among candidates, indicating it was published closest to the SBOM timestamp (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "AGENT-BASE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "agent-base",
+   "version": "6.0.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'AGENT-BASE' with declared range '^6.0.0' corresponds to the npm package 'agent-base'. Version 6.0.2 is the only version satisfying the ^6.0.0 range and published before the SBOM timestamp of 2026-10-04."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "is_descriptor",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-descriptor",
+   "version": "0.1.7",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The original name 'is_descriptor' (with underscore) does not exist in any registry. The npm package 'is-descriptor' (with hyphen) exists and has version 0.1.7, which matches the declared version_field. Version 0.1.7 was published before the SBOM timestamp and has no known vulnerabilities."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "core_util_is",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "core-util-is",
+   "version": "1.0.2",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The declared name 'core_util_is' with underscores had no registry match (E1). The correct npm package name uses hyphens: 'core-util-is' (E2, E4). Version 1.0.2 exists and was published before the SBOM timestamp of 2026-10-04 (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Cssom",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "cssom",
+   "version": "0.5.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Cssom' is a case-insensitive match for the npm package 'cssom'. E1 confirms the package exists in npm registry. E2 shows version 0.5.0 is the only version published before the SBOM timestamp 2026-10-04."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

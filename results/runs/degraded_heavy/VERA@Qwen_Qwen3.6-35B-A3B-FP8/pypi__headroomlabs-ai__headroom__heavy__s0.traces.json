@@ -1,0 +1,138 @@
+[
+ {
+  "component": "gitpython",
+  "kind": "version",
+  "value": 55.84479951351355,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "gitpython",
+   "version": "3.2.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared version 3.2.1 exists in the pypi registry and was published before the SBOM timestamp. It has the highest prior probability among all candidates, confirming it as the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "pyjwt",
+  "kind": "version",
+  "value": 36.65128316869784,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "pyjwt",
+   "version": "2.15.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 2.15.1 has the highest probability (0.523) among candidates and was confirmed to exist in pypi registry (E1) and was available before the SBOM timestamp of 2026-11-11 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "accelerate",
+  "kind": "version",
+  "value": 2.4561205888386413,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "accelerate",
+   "version": "1.15.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 1.15.0 exists in PyPI registry (E1), was published before the SBOM timestamp of 2026-11-11 (E2), and has the highest prior probability (0.412) among all candidates. It matches the declared version in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "multidict",
+  "kind": "version",
+  "value": 2.241794779568205,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "multidict",
+   "version": "7.2.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared_range is '7.2.1', indicating the version constraint. Version 7.2.1 is the latest version available before the SBOM timestamp (2026-11-11) and satisfies the declared range. It was confirmed to exist in the pypi registry (E2) and was published before the SBOM timestamp (E1)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "python-multipart",
+  "kind": "version",
+  "value": 1.7007608200700275,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "python-multipart",
+   "version": "0.0.32",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "Version 0.0.32 is the most likely version with 75.5% probability from the SBOM analysis. It was confirmed to exist in PyPI (E1), was available before the SBOM timestamp of 2026-11-11 (E2), and matches the declared range >=0.0 (E3). This also matches the version explicitly stated in the SBOM purl and version_field."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "anyio",
+  "kind": "version",
+  "value": 1.5328356206969123,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "anyio",
+   "version": "4.15.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "Version 4.15.1 is confirmed to exist in pypi registry, was available before the SBOM timestamp (2026-11-11), matches the declared range '4.15.1' exactly, and has the highest prior probability (0.346) among all candidates. The purl and version_field both indicate 4.15.1."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "setuptools",
+  "kind": "version",
+  "value": 1.4981650472465697,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "setuptools",
+   "version": "84.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 84.0.0 has the highest probability (0.474) among all candidates and was confirmed to exist in pypi registry and be available before the SBOM timestamp of 2026-11-11. It also matches the declared version_field value."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

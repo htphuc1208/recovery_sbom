@@ -1,0 +1,744 @@
+[
+ {
+  "component": "FAST-URI",
+  "kind": "identity",
+  "value": 107.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "name": "fast-uri",
+   "rationale": "The original name 'FAST-URI' did not match any npm registry entry. The correct package name is 'fast-uri' (lowercase with hyphen), which exists in npm with 47 versions. The most recent version published before the SBOM timestamp (2026-11-11) is 4.2.3.",
+   "version": "4.2.3"
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "DEEP-EXTEND",
+  "kind": "identity",
+  "value": 9.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "deep-extend",
+   "version": "0.6.0",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The component name 'DEEP-EXTEND' was a case-sensitive mismatch. The npm package 'deep-extend' exists (E4) and its latest version published before the SBOM timestamp 2026-11-11 is 0.6.0 (E5). This is the most likely version used when the SBOM was generated."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "Fflate",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fflate",
+   "version": "0.8.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Fflate' corresponds to the npm package 'fflate'. Registry lookup confirmed its existence (E1), and version 0.8.3 was published before the SBOM timestamp and matches the declared version (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@img/sharp_libvips_darwin_x64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-libvips-darwin-x64",
+   "version": "1.0.4",
+   "evidence": [
+    "E2",
+    "E4"
+   ],
+   "rationale": "The original name used underscores (@img/sharp_libvips_darwin_x64) which doesn't exist in npm registry (E1). The correct npm package name uses hyphens (@img/sharp-libvips-darwin-x64) which exists (E2). Version 1.0.4 was published and available before the SBOM timestamp (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@IMG/SHARP-LINUX-ARM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-linux-arm",
+   "version": "0.33.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @IMG/SHARP-LINUX-ARM is a case-insensitive match for the npm package @img/sharp-linux-arm (E1). Version 0.33.5 exists in the registry and was published before the SBOM timestamp of 2026-11-11 (E2). This matches the declared version_field exactly."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@types/better_sqlite3",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/better-sqlite3",
+   "version": "7.6.13",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM listed '@types/better_sqlite3' (with underscore) which does not exist in npm registry (E1). The correct package name is '@types/better-sqlite3' (with hyphen) which exists and has version 7.6.13 (E3, E4). This version was available before the SBOM timestamp of 2026-11-11."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "DECOMPRESS-RESPONSE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "decompress-response",
+   "version": "10.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'DECOMPRESS-RESPONSE' (uppercase) did not match any registry entry. The correct npm package name is 'decompress-response' (lowercase), which exists in the npm registry (E1). The most recent version published before the SBOM timestamp of 2026-11-11 is 10.0.0 (E2). No declared range was provided, so the latest available version was selected."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "END-OF-STREAM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "end-of-stream",
+   "version": "1.4.5",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The component name 'END-OF-STREAM' was case-sensitive mismatch. The correct npm package is 'end-of-stream' (E4). Version 1.4.5 is the latest version satisfying the declared range '^1.4.0' and published before the SBOM timestamp 2026-11-11 (E5)."
+  },
+  "steps": 6,
+  "tool_calls": 6
+ },
+ {
+  "component": "fast_levenshtein",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fast-levenshtein",
+   "version": "2.0.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'fast_levenshtein' uses underscores but the correct npm registry name is 'fast-levenshtein' (with hyphens). E1 confirms the package exists in npm and includes version 2.0.6. E2 confirms version 2.0.6 was published before the SBOM timestamp of 2026-11-11. The version matches the declared version_field."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "FS-CONSTANTS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fs-constants",
+   "version": "1.0.0",
+   "evidence": [
+    "E6"
+   ],
+   "rationale": "The package name 'FS-CONSTANTS' with no registry match was found in npm registry as 'fs-constants' (lowercase with hyphen). Version 1.0.0 is the latest version and matches the declared version in the SBOM."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "pure_rand",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "pure-rand",
+   "version": "8.4.2",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The original name 'pure_rand' (with underscore) had no registry match in npm, PyPI, or Maven. The correct npm package name is 'pure-rand' (with hyphen), which exists and has version 8.4.2 as its latest release. Version 8.4.2 was confirmed to be published before the SBOM timestamp of 2026-11-11T17:22:38+00:00."
+  },
+  "steps": 5,
+  "tool_calls": 5
+ },
+ {
+  "component": "STRIP-JSON-COMMENTS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "strip-json-comments",
+   "version": "2.0.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'STRIP-JSON-COMMENTS' is the uppercase form of the npm package 'strip-json-comments'. The package exists in npm (E1). Version 2.0.1 was published before the SBOM timestamp and exactly matches the declared version field (E2, E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Unpipe",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "unpipe",
+   "version": "1.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Found npm package 'unpipe' with version 1.0.0 matching the declared version_field. The package exists in npm registry (E1) and version 1.0.0 is available and was published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "60 components (batch 1)",
+  "kind": "proposal",
+  "value": 40.879457369772176,
+  "accepted": true,
+  "reason": "52 verified, 8 rejected of 60 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "zod",
+     "version": "3.24.4",
+     "was": "4.6.7",
+     "applied": true
+    },
+    {
+     "component": "ip-address",
+     "version": "10.7.6",
+     "was": "10.7.4",
+     "applied": true
+    },
+    {
+     "component": "vitest",
+     "version": "2.1.8",
+     "was": "5.0.5",
+     "applied": true
+    },
+    {
+     "component": "flatted",
+     "version": "3.3.1",
+     "was": "3.4.4",
+     "applied": false
+    },
+    {
+     "component": "@anthropic-ai/claude-agent-sdk",
+     "version": "0.3.319",
+     "was": "0.3.319",
+     "applied": true
+    },
+    {
+     "component": "@ast-grep/napi-win32-ia32-msvc",
+     "version": "0.31.1",
+     "was": "0.31.1",
+     "applied": true
+    },
+    {
+     "component": "@babel/runtime",
+     "version": "7.29.13",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/aix-ppc64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/android-x64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/freebsd-x64",
+     "version": "0.27.2",
+     "was": "0.27.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/linux-riscv64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/netbsd-arm64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/openbsd-arm64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/sunos-x64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/win32-ia32",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@eslint-community/eslint-utils",
+     "version": "4.10.1",
+     "was": "4.10.1",
+     "applied": true
+    },
+    {
+     "component": "@eslint-community/regexpp",
+     "version": "4.12.2",
+     "was": "4.12.2",
+     "applied": true
+    },
+    {
+     "component": "ignore",
+     "version": "5.3.2",
+     "was": "5.3.2",
+     "applied": true
+    },
+    {
+     "component": "@humanfs/core",
+     "version": "0.19.2",
+     "was": "0.20.0",
+     "applied": false
+    },
+    {
+     "component": "@humanwhocodes/retry",
+     "version": "0.4.3",
+     "was": "0.4.3",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-darwin-arm64",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-linux-arm",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-linux-arm64",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-linuxmusl-arm64",
+     "version": "0.33.5",
+     "was": "0.33.5",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-linuxmusl-x64",
+     "version": "0.33.5",
+     "was": "0.33.5",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/sourcemap-codec",
+     "version": "1.4.15",
+     "was": "1.6.0",
+     "applied": false
+    },
+    {
+     "component": "@rolldown/binding-darwin-x64",
+     "version": "1.2.8",
+     "was": "1.2.8",
+     "applied": true
+    },
+    {
+     "component": "@rolldown/binding-freebsd-x64",
+     "version": "1.2.8",
+     "was": "1.2.8",
+     "applied": true
+    },
+    {
+     "component": "@rolldown/binding-linux-s390x-gnu",
+     "version": "1.2.8",
+     "was": "1.2.8",
+     "applied": true
+    },
+    {
+     "component": "@rolldown/binding-linux-x64-gnu",
+     "version": "1.2.8",
+     "was": "1.2.8",
+     "applied": true
+    },
+    {
+     "component": "@rolldown/binding-win32-arm64-msvc",
+     "version": "1.2.8",
+     "was": "1.2.8",
+     "applied": true
+    },
+    {
+     "component": "@vitest/expect",
+     "version": "2.1.8",
+     "was": "5.0.5",
+     "applied": true
+    },
+    {
+     "component": "@vitest/snapshot",
+     "version": "4.1.10",
+     "was": "4.1.11",
+     "applied": true
+    },
+    {
+     "component": "acorn",
+     "version": "8.19.0",
+     "was": "8.19.0",
+     "applied": true
+    },
+    {
+     "component": "content-type",
+     "version": "1.0.5",
+     "was": "3.1.1",
+     "applied": false
+    },
+    {
+     "component": "call-bound",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "cliui",
+     "version": "8.0.1",
+     "was": "9.0.1",
+     "applied": false
+    },
+    {
+     "component": "color-convert",
+     "version": "2.0.1",
+     "was": "3.1.3",
+     "applied": false
+    },
+    {
+     "component": "commander",
+     "version": "12.1.0",
+     "was": "15.0.0",
+     "applied": false
+    },
+    {
+     "component": "concurrently",
+     "version": "9.2.1",
+     "was": "10.0.6",
+     "applied": true
+    },
+    {
+     "component": "cookie-signature",
+     "version": "1.2.1",
+     "was": "1.2.2",
+     "applied": false
+    },
+    {
+     "component": "es-object-atoms",
+     "version": "1.0.0",
+     "was": "1.1.2",
+     "applied": false
+    },
+    {
+     "component": "eventsource-parser",
+     "version": "4.1.1",
+     "was": "4.1.1",
+     "applied": true
+    },
+    {
+     "component": "fast-check",
+     "version": "4.10.2",
+     "was": "4.10.2",
+     "applied": true
+    },
+    {
+     "component": "flat-cache",
+     "version": "4.0.0",
+     "was": "4.0.1",
+     "applied": false
+    },
+    {
+     "component": "iconv-lite",
+     "version": "0.6.3",
+     "was": "0.7.3",
+     "applied": false
+    },
+    {
+     "component": "jose",
+     "version": "6.2.17",
+     "was": "6.2.12",
+     "applied": true
+    },
+    {
+     "component": "json-schema-typed",
+     "version": "8.0.2",
+     "was": "8.0.2",
+     "applied": true
+    },
+    {
+     "component": "lightningcss-android-arm64",
+     "version": "1.33.0",
+     "was": "1.33.0",
+     "applied": true
+    },
+    {
+     "component": "lightningcss-linux-arm-gnueabihf",
+     "version": "1.33.0",
+     "was": "1.33.0",
+     "applied": true
+    },
+    {
+     "component": "lightningcss-linux-x64-musl",
+     "version": "1.33.0",
+     "was": "1.33.0",
+     "applied": true
+    },
+    {
+     "component": "math-intrinsics",
+     "version": "1.0.0",
+     "was": "1.1.0",
+     "applied": false
+    }
+   ],
+   "rejected": [
+    {
+     "component": "vite",
+     "version": "6.2.17",
+     "reason": "version 6.2.17 of vite does not exist"
+    },
+    {
+     "component": "brace-expansion",
+     "version": "2.0.6",
+     "reason": "version 2.0.6 of brace-expansion does not exist"
+    },
+    {
+     "component": "ajv",
+     "version": "8.20.0",
+     "reason": "version 8.20.0 is outside the temporal candidate set"
+    },
+    {
+     "component": "supports-color",
+     "version": "8.1.1",
+     "reason": "version 8.1.1 is outside the temporal candidate set"
+    },
+    {
+     "component": "eventsource",
+     "version": "2.3.0",
+     "reason": "version 2.3.0 of eventsource does not exist"
+    },
+    {
+     "component": "ieee754",
+     "version": "1.0.0",
+     "reason": "version 1.0.0 of ieee754 does not exist"
+    },
+    {
+     "component": "media-typer",
+     "version": "1.1.0",
+     "reason": "version 1.1.0 violates declared range 2.0.0"
+    },
+    {
+     "component": "nanoid",
+     "version": "3.3.20",
+     "reason": "version 3.3.20 violates declared range 6.0.2"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ },
+ {
+  "component": "20 components (batch 2)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "18 verified, 1 rejected of 19 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "on-finished",
+     "version": "2.4.2",
+     "was": "2.4.1",
+     "applied": false
+    },
+    {
+     "component": "optionator",
+     "version": "0.9.4",
+     "was": "0.9.4",
+     "applied": true
+    },
+    {
+     "component": "path-to-regexp",
+     "version": "8.4.2",
+     "was": "8.4.2",
+     "applied": true
+    },
+    {
+     "component": "range-parser",
+     "version": "1.3.0",
+     "was": "1.3.0",
+     "applied": true
+    },
+    {
+     "component": "raw-body",
+     "version": "2.5.2",
+     "was": "4.0.0",
+     "applied": false
+    },
+    {
+     "component": "rolldown",
+     "version": "1.2.15",
+     "was": "1.2.16",
+     "applied": true
+    },
+    {
+     "component": "serve-static",
+     "version": "2.2.1",
+     "was": "2.2.1",
+     "applied": true
+    },
+    {
+     "component": "sirv",
+     "version": "2.0.4",
+     "was": "3.0.2",
+     "applied": false
+    },
+    {
+     "component": "strip-ansi",
+     "version": "7.1.0",
+     "was": "7.2.0",
+     "applied": false
+    },
+    {
+     "component": "ts-api-utils",
+     "version": "2.5.0",
+     "was": "2.5.0",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/android-x64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/darwin-x64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/linux-arm",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/linux-ppc64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/openharmony-arm64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "@esbuild/win32-arm64",
+     "version": "0.28.2",
+     "was": "0.28.2",
+     "applied": true
+    },
+    {
+     "component": "typescript-eslint",
+     "version": "8.53.1",
+     "was": "8.72.1",
+     "applied": true
+    },
+    {
+     "component": "yargs-parser",
+     "version": "21.1.1",
+     "was": "22.0.0",
+     "applied": false
+    }
+   ],
+   "rejected": [
+    {
+     "component": "postcss",
+     "version": "8.5.28",
+     "reason": "version 8.5.28 is outside the temporal candidate set"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

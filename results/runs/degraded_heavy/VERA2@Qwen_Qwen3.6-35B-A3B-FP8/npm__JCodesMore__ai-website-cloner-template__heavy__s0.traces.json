@@ -1,0 +1,391 @@
+[
+ {
+  "component": "GLOB-PARENT",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "glob-parent",
+   "version": "5.1.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'GLOB-PARENT' is the uppercase form of the npm package 'glob-parent'. The declared range '^5.1.0' resolves to version 5.1.2, which is the only version satisfying this range and was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-NUMBER-OBJECT",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-number-object",
+   "version": "1.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'IS-NUMBER-OBJECT' is the uppercase form of the npm package 'is-number-object'. Registry lookup confirmed the package exists in npm (E1). Version listing showed that both 1.1.1 and 1.1.0 satisfy the declared range ^1.1.0 and were published before the SBOM timestamp (E2). Selected 1.1.1 as it is the newest version satisfying the constraints."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@floating_ui/react_dom",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@floating-ui/react-dom",
+   "version": "2.1.8",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name had an incorrect underscore separator (react_dom) instead of the correct hyphen (react-dom). Verified that @floating-ui/react-dom exists in npm registry (E1) and version 2.1.8 was published before the SBOM timestamp of 2026-11-10 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@humanwhocodes/module_importer",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@humanwhocodes/module-importer",
+   "version": "1.0.1",
+   "evidence": [
+    "E3",
+    "E4",
+    "E5"
+   ],
+   "rationale": "The SBOM had a typo in the package name: 'module_importer' (underscore) instead of 'module-importer' (hyphen). Registry lookup confirmed @humanwhocodes/module-importer exists with version 1.0.1, published before the SBOM timestamp, with no known vulnerabilities."
+  },
+  "steps": 5,
+  "tool_calls": 5
+ },
+ {
+  "component": "@NEXT/SWC-DARWIN-ARM64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@next/swc-darwin-arm64",
+   "version": "16.4.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "rationale": "The component name @NEXT/SWC-DARWIN-ARM64 maps to the npm package @next/swc-darwin-arm64 (E1). The declared range is ^16.3.0. The newest version satisfying this range and published before the SBOM timestamp 2026-11-10 is 16.4.3 (E2, E5)."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "@next/swc_darwin_x64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@next/swc-darwin-x64",
+   "version": "16.3.5",
+   "evidence": [
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component name had an underscore instead of a hyphen. The correct npm package is @next/swc-darwin-x64 (hyphen-separated). Version 16.3.5 exists and was published before the SBOM timestamp of 2026-11-10."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "@TAILWINDCSS/OXIDE-WIN32-ARM64-MSVC",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@tailwindcss/oxide-win32-arm64-msvc",
+   "version": "4.3.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @TAILWINDCSS/OXIDE-WIN32-ARM64-MSVC is a case-normalized npm scoped package. E1 confirms it exists in the npm registry. E2 shows the latest version published before the SBOM timestamp (2026-11-10) is 4.3.3, which is the most recent stable release. This is the correct package identity and version."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "@tailwindcss/oxide_win32_x64_msvc",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E5",
+    "E6"
+   ],
+   "name": "@tailwindcss/oxide-win32-x64-msvc",
+   "rationale": "The original name used underscores (@tailwindcss/oxide_win32_x64_msvc) which doesn't exist in npm registry. The correct package name uses hyphens (@tailwindcss/oxide-win32-x64-msvc) which exists in npm (E5). The most recent version published before the SBOM timestamp 2026-11-10 is 4.3.5 (E6).",
+   "version": "4.3.5"
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@UNRS/RESOLVER-BINDING-ANDROID-ARM-EABI",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@unrs/resolver-binding-android-arm-eabi",
+   "version": "1.11.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The original name '@UNRS/RESOLVER-BINDING-ANDROID-ARM-EABI' was not found in npm registry. After correcting the casing to lowercase (npm package names are case-insensitive but conventionally lowercase), the package '@unrs/resolver-binding-android-arm-eabi' was found (E1). Version 1.11.1 was published before the SBOM timestamp and matches the declared version_field (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ARRAY-INCLUDES",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "array-includes",
+   "version": "3.1.9",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'ARRAY-INCLUDES' was a case-sensitive mismatch. The actual npm package is 'array-includes' (E1). Among versions available before the SBOM timestamp 2026-11-10, version 3.1.9 has the highest prior probability (0.588) making it the most likely version used (E2)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "error_ex",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The package name 'error_ex' was not found in npm (E1), PyPI (E2), or Maven (E3) registries. The SBOM is npm-based but this specific package name has no registry match. Cannot confirm the true package identity."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "ES-OBJECT-ATOMS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "es-object-atoms",
+   "version": "1.1.1",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The original name 'ES-OBJECT-ATOMS' did not match any registry. The correct npm package is 'es-object-atoms' (E4). Version 1.1.1 exists and satisfies the declared version, published before the SBOM timestamp (E5). No known vulnerabilities for this version (E6)."
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "express_rate_limit",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "express-rate-limit",
+   "version": "8.7.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'express_rate_limit' (with underscore) does not exist in npm (E1). The correct package name is 'express-rate-limit' (with hyphen), which exists and has 134 versions (E2). The most recent version published before the SBOM timestamp of 2026-11-10 is 8.7.0 (E3). No declared range was provided, so the latest pre-timestamp version is used."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-DOCKER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'IS-DOCKER' was not found in any of the three major package registries (npm, pypi, maven). E1 confirms it doesn't exist in npm, E2 confirms it doesn't exist in pypi, and E3 confirms it doesn't exist in maven. Given the SBOM context shows all other components are npm packages, this may be a misnamed component, a custom/internal package, or an SBOM generation error. Unable to determine the true package identity."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-PLAIN-OBJ",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-plain-obj",
+   "version": "4.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'IS-PLAIN-OBJ' matches the npm package 'is-plain-obj' (case-insensitive). Version 4.1.0 exists in the npm registry and was published before the SBOM timestamp of 2026-11-10. The SBOM context confirms this is an npm-based project."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "json_schema_traverse",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "json-schema-traverse",
+   "version": "0.4.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'json_schema_traverse' with underscores was not found in any registry. After checking npm (the SBOM's majority ecosystem), the correct package name is 'json-schema-traverse' with hyphens. Version 0.4.1 exists and was published before the SBOM timestamp of 2026-11-10. No known vulnerabilities were found for this version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Object.values",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1"
+   ],
+   "rationale": "Object.values is a JavaScript built-in function, not an npm package. Registry lookup confirmed no such package exists in npm (E1). This component cannot be resolved to a real package dependency and should be removed from the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 1
+ },
+ {
+  "component": "react_is",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "react-is",
+   "version": "19.3.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package 'react-is' exists in the npm registry (E1). The most recent version published before the SBOM timestamp of 2026-11-10 is 19.3.1 (E2). The SBOM is from an npm project with React-related dependencies, confirming the npm ecosystem."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "require_directory",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "require-directory",
+   "version": "2.1.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'require_directory' does not exist in npm registry (E1). The correct package name is 'require-directory' which exists in npm (E2). The latest version published before the SBOM timestamp of 2026-11-10 is 2.1.1 (E3). The underscore vs hyphen difference is a common naming convention issue in SBOMs."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Rettime",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "rettime",
+   "version": "0.11.12",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The name 'Rettime' did not match in npm registry (E1), but 'rettime' (lowercase) exists with 35 versions (E2). The latest version published before the SBOM timestamp of 2026-11-10 is 0.11.12 (E3). Given the SBOM's majority ecosystem is npm and all other components are npm packages, this is the correct package identity."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

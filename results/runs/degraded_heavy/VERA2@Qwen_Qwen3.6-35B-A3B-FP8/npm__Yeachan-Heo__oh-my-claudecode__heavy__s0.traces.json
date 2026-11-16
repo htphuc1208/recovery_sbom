@@ -1,0 +1,249 @@
+[
+ {
+  "component": "FAST-URI",
+  "kind": "identity",
+  "value": 107.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "name": "fast-uri",
+   "rationale": "The original name 'FAST-URI' did not match any npm registry entry. The correct package name is 'fast-uri' (lowercase with hyphen), which exists in npm with 47 versions. The most recent version published before the SBOM timestamp (2026-11-11) is 4.2.3.",
+   "version": "4.2.3"
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "DEEP-EXTEND",
+  "kind": "identity",
+  "value": 9.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "deep-extend",
+   "version": "0.6.0",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The component name 'DEEP-EXTEND' was a case-sensitive mismatch. The npm package 'deep-extend' exists (E4) and its latest version published before the SBOM timestamp 2026-11-11 is 0.6.0 (E5). This is the most likely version used when the SBOM was generated."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "Fflate",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fflate",
+   "version": "0.8.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Fflate' corresponds to the npm package 'fflate'. Registry lookup confirmed its existence (E1), and version 0.8.3 was published before the SBOM timestamp and matches the declared version (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@img/sharp_libvips_darwin_x64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-libvips-darwin-x64",
+   "version": "1.0.4",
+   "evidence": [
+    "E2",
+    "E4"
+   ],
+   "rationale": "The original name used underscores (@img/sharp_libvips_darwin_x64) which doesn't exist in npm registry (E1). The correct npm package name uses hyphens (@img/sharp-libvips-darwin-x64) which exists (E2). Version 1.0.4 was published and available before the SBOM timestamp (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@IMG/SHARP-LINUX-ARM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-linux-arm",
+   "version": "0.33.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @IMG/SHARP-LINUX-ARM is a case-insensitive match for the npm package @img/sharp-linux-arm (E1). Version 0.33.5 exists in the registry and was published before the SBOM timestamp of 2026-11-11 (E2). This matches the declared version_field exactly."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@types/better_sqlite3",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/better-sqlite3",
+   "version": "7.6.13",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM listed '@types/better_sqlite3' (with underscore) which does not exist in npm registry (E1). The correct package name is '@types/better-sqlite3' (with hyphen) which exists and has version 7.6.13 (E3, E4). This version was available before the SBOM timestamp of 2026-11-11."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "DECOMPRESS-RESPONSE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "decompress-response",
+   "version": "10.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'DECOMPRESS-RESPONSE' (uppercase) did not match any registry entry. The correct npm package name is 'decompress-response' (lowercase), which exists in the npm registry (E1). The most recent version published before the SBOM timestamp of 2026-11-11 is 10.0.0 (E2). No declared range was provided, so the latest available version was selected."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "END-OF-STREAM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "end-of-stream",
+   "version": "1.4.5",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The component name 'END-OF-STREAM' was case-sensitive mismatch. The correct npm package is 'end-of-stream' (E4). Version 1.4.5 is the latest version satisfying the declared range '^1.4.0' and published before the SBOM timestamp 2026-11-11 (E5)."
+  },
+  "steps": 6,
+  "tool_calls": 6
+ },
+ {
+  "component": "fast_levenshtein",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fast-levenshtein",
+   "version": "2.0.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'fast_levenshtein' uses underscores but the correct npm registry name is 'fast-levenshtein' (with hyphens). E1 confirms the package exists in npm and includes version 2.0.6. E2 confirms version 2.0.6 was published before the SBOM timestamp of 2026-11-11. The version matches the declared version_field."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "FS-CONSTANTS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "fs-constants",
+   "version": "1.0.0",
+   "evidence": [
+    "E6"
+   ],
+   "rationale": "The package name 'FS-CONSTANTS' with no registry match was found in npm registry as 'fs-constants' (lowercase with hyphen). Version 1.0.0 is the latest version and matches the declared version in the SBOM."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "pure_rand",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "pure-rand",
+   "version": "8.4.2",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The original name 'pure_rand' (with underscore) had no registry match in npm, PyPI, or Maven. The correct npm package name is 'pure-rand' (with hyphen), which exists and has version 8.4.2 as its latest release. Version 8.4.2 was confirmed to be published before the SBOM timestamp of 2026-11-11T17:22:38+00:00."
+  },
+  "steps": 5,
+  "tool_calls": 5
+ },
+ {
+  "component": "STRIP-JSON-COMMENTS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "strip-json-comments",
+   "version": "2.0.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'STRIP-JSON-COMMENTS' is the uppercase form of the npm package 'strip-json-comments'. The package exists in npm (E1). Version 2.0.1 was published before the SBOM timestamp and exactly matches the declared version field (E2, E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Unpipe",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "unpipe",
+   "version": "1.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Found npm package 'unpipe' with version 1.0.0 matching the declared version_field. The package exists in npm registry (E1) and version 1.0.0 is available and was published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

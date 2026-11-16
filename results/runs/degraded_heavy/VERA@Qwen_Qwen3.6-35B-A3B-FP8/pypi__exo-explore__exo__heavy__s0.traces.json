@@ -1,0 +1,60 @@
+[
+ {
+  "component": "cryptography",
+  "kind": "version",
+  "value": 2.9157852044363657,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "cryptography",
+   "version": "50.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 50.0.2 exists in pypi registry (E1) and was published before the SBOM timestamp of 2026-11-06 (E2). It is the latest version and has the highest prior probability (0.267) among candidates, matching the SBOM's declared version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "python-multipart",
+  "kind": "version",
+  "value": 1.8576854539137995,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "python-multipart",
+   "version": "0.0.32",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "Version 0.0.32 was confirmed as a valid published version in PyPI (E1, E3), was available before the SBOM timestamp of 2026-11-06 (E2), and has the highest prior probability (0.675) among versions available at that time. The SBOM declared this version with 0.825 confidence, which aligns with the evidence."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "setuptools",
+  "kind": "version",
+  "value": 1.4057183337937944,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "setuptools",
+   "version": "84.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 84.0.0 is confirmed to exist in pypi registry (E1) and was published before the SBOM timestamp. It has the highest prior probability (0.389) among pre-timestamp versions (E2) and matches the declared version in the SBOM with the highest candidate probability (0.517)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

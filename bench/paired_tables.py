@@ -128,9 +128,9 @@ def v2_tables():
             one(ct[ct.degrade == lv], ["B0", "B1-ts", V1, V2], f"paired_v2_containers_{lv}", f"Container – suy giảm {vn}")
     ho = maybe("holdout")
     if ho is not None:
-        one(ho[ho.degrade == "natural"], ["B0", "B1-ts", "B2", V1, V2], "paired_v2_holdout_natural", "Hold-out – tự nhiên")
+        one(ho[ho.degrade == "natural"], ["B0", "B1-ts", "B2", V1, V2, V2 + "-locktime"], "paired_v2_holdout_natural", "Hold-out – tự nhiên")
         for lv, vn in (("medium", "trung bình"), ("heavy", "nặng")):
-            one(ho[ho.degrade == lv], ["B0", "B1-ts", V1, V2], f"paired_v2_holdout_{lv}", f"Hold-out – suy giảm {vn}")
+            one(ho[ho.degrade == lv], ["B0", "B1-ts", V1, V2, V2 + "-noClosure", V2 + "-locktime"], f"paired_v2_holdout_{lv}", f"Hold-out – suy giảm {vn}")
     ab = maybe("ablation_v2")
     if ab is not None:
         for lv in ("natural", "medium", "heavy"):

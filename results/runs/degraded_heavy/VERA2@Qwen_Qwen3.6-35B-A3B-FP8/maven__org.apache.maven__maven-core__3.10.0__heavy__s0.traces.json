@@ -1,0 +1,141 @@
+[
+ {
+  "component": "plexus-utils",
+  "kind": "identity",
+  "value": 29.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.codehaus.plexus:plexus-utils",
+   "version": "3.6.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "rationale": "The SBOM listed 'plexus-utils' with no group, causing a registry match failure. The correct Maven coordinates are org.codehaus.plexus:plexus-utils (E1). Version 3.6.2 was published before the SBOM timestamp and is a valid release (E2, E5). It is declared as a dependency of maven-core@3.10.0 (E3) and has no known vulnerabilities (E6)."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "plexus-sec-dispatcher",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.codehaus.plexus:plexus-sec-dispatcher",
+   "version": "2.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component plexus-sec-dispatcher exists in Maven registry under groupId org.codehaus.plexus. Version 2.0 was confirmed by maven_resolve from the root maven-core:3.10.0 dependency management, and was published before the SBOM timestamp. It also has a dependency on plexus-cipher@2.0 which matches another component in the SBOM."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "maven-resolver-impl",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.maven.resolver:maven-resolver-impl",
+   "version": "2.0.24",
+   "evidence": [
+    "E1",
+    "E2",
+    "E6"
+   ],
+   "rationale": "The component name 'maven-resolver-impl' maps to Maven artifact 'org.apache.maven.resolver:maven-resolver-impl' (E1). Multiple resolver components in the SBOM are at version 2.0.24, indicating this is the likely version for impl as well. Version 2.0.24 was published before the SBOM timestamp (E2) and its dependencies are consistent with other resolver components (E6)."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "maven-resolver-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.maven.resolver:maven-resolver-api",
+   "version": "2.0.24",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'maven-resolver-api' with no group had no registry match (E4). Based on the SBOM context showing other maven-resolver components from org.apache.maven.resolver group at version 2.0.24, the correct Maven coordinate is org.apache.maven.resolver:maven-resolver-api. Version 2.0.24 exists (E1), was published before the SBOM timestamp (E2), and matches the declared version_field (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "maven-resolver-util",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.maven.resolver:maven-resolver-util",
+   "version": "2.0.24",
+   "evidence": [
+    "E1",
+    "E3"
+   ],
+   "rationale": "The original name 'maven-resolver-util' with null group had no registry match (E4). Based on the SBOM context showing other maven-resolver components under org.apache.maven.resolver group at version 2.0.24, the correct Maven coordinate is org.apache.maven.resolver:maven-resolver-util. Version 2.0.24 exists in the registry (E1) and was published before the SBOM timestamp (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "aopalliance",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "aopalliance:aopalliance",
+   "version": "1.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM listed 'aopalliance' with no group, causing 'no registry match'. In Maven, the correct coordinate is aopalliance:aopalliance. Version 1.0 is the only available version and was published before the SBOM timestamp 2026-09-27."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "failureaccess",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.google.guava:failureaccess",
+   "version": "1.0.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'failureaccess' with version 1.0.3 is a Maven dependency of maven-core 3.10.0. Registry lookup confirms the full Maven coordinates are com.google.guava:failureaccess, and version 1.0.3 was available before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

@@ -1,0 +1,118 @@
+[
+ {
+  "component": "OAUTHLIB",
+  "kind": "version",
+  "value": 11.162016905346833,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "oauthlib",
+   "version": "4.0.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The purl explicitly specifies version 4.0.1. This version exists in PyPI, is the latest published version, and was available before the SBOM timestamp of 2026-11-12. It also has the highest prior probability (0.4) among all candidates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "DJANGO",
+  "kind": "version",
+  "value": 8.787347272040257,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "django",
+   "version": "6.1.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM purl (pkg:pypi/django@6.1.2) and version_field both specify 6.1.2. Registry lookup confirms django 6.1.2 exists in pypi (E1), and list_versions confirms it was published before the SBOM timestamp (E2). This is the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "mistune",
+  "kind": "version",
+  "value": 8.13080773363705,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "mistune",
+   "version": "3.3.4",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The version 3.3.4 is the most likely candidate based on prior probability (0.429) from the list of versions published before the SBOM timestamp. It exists in the PyPI registry and has no known vulnerabilities."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "sqlparse",
+  "kind": "version",
+  "value": 6.081313239740752,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "sqlparse",
+   "version": "0.6.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The purl indicates pypi/sqlparse@0.6.0. Registry lookup (E1) confirms sqlparse exists on PyPI. Version listing (E2) shows 0.6.0 was published before the SBOM timestamp and is the most probable version (highest prior 0.445, and highest score 0.616 in current_candidates). No declared range constraints to consider."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "anyio",
+  "kind": "version",
+  "value": 1.5291728481150253,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "anyio",
+   "version": "4.15.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "Version 4.15.1 is confirmed to exist in pypi registry (E1), was published before the SBOM timestamp of 2026-11-12 (E2), has the highest prior probability (0.345) among pre-timestamp versions, matches the highest confidence score (0.511) in current_candidates, and has no known vulnerabilities (E3). This is the most likely exact version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "brotli",
+  "kind": "version",
+  "value": 1.4708547757502557,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "brotli",
+   "version": "1.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares brotli@1.2.0. Querying PyPI confirms this version exists and was published before the SBOM timestamp. Among all pre-timestamp versions, 1.2.0 has the highest prior probability (0.795), making it the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

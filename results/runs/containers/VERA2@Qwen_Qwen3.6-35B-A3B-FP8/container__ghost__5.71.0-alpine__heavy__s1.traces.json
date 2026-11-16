@@ -1,0 +1,385 @@
+[
+ {
+  "component": "Yarn",
+  "kind": "identity",
+  "value": 35.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "yarn",
+   "version": "1.22.19",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Yarn' maps to the npm package 'yarn'. The declared range ^1.22.0 and SBOM timestamp 2023-10-28 constrain the version. The latest version satisfying these constraints and published before the timestamp is 1.22.19."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "HTTP-PROXY-AGENT",
+  "kind": "identity",
+  "value": 12.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "http-proxy-agent",
+   "version": "5.0.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'HTTP-PROXY-AGENT' corresponds to the npm package 'http-proxy-agent' (npm packages are case-insensitive). Version 5.0.0 exists in the npm registry and was published before the SBOM timestamp of 2023-10-28. The package has valid dependencies confirming it's a legitimate npm package."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@simple_dom/document",
+  "kind": "identity",
+  "value": 9.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@simple-dom/document",
+   "version": "1.4.0",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The original name '@simple_dom/document' with underscore had no registry match (E1, E2). The correct package name is '@simple-dom/document' with a hyphen (E3). The only version published before the SBOM timestamp of 2023-10-28 is 1.4.0 (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@AWS-CRYPTO/SHA256-JS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "name": "@aws-crypto/sha256-js",
+   "rationale": "The component name @AWS-CRYPTO/SHA256-JS was incorrectly cased. Registry lookup confirms @aws-crypto/sha256-js exists in npm (E1). Based on the SBOM context showing multiple instances of @aws-crypto/sha256-js with 2.0.2 appearing most frequently (4 times), and all versions being available before the SBOM timestamp (E2), 2.0.2 is the most likely version.",
+   "version": "2.0.2"
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@AWS-SDK/IS-ARRAY-BUFFER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "name": "@aws-sdk/is-array-buffer",
+   "rationale": "The original name '@AWS-SDK/IS-ARRAY-BUFFER' was incorrectly formatted (wrong case and hyphenation). The correct package name is '@aws-sdk/is-array-buffer' which exists in the npm registry. Version 3.188.0 was confirmed to exist and was published before the SBOM timestamp of 2023-10-28. The SBOM context shows this is an npm ecosystem with AWS SDK packages.",
+   "version": "3.188.0"
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@aws_sdk/middleware_content_length",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/middleware-content-length",
+   "version": "3.374.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package exists in npm under the corrected name @aws-sdk/middleware-content-length. Version 3.374.0 is the newest version satisfying the declared range ^3.193.0 and was published before the SBOM timestamp 2023-10-28."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "@AWS-SDK/MIDDLEWARE-SERDE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/middleware-serde",
+   "version": "3.374.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name was incorrectly formatted as '@AWS-SDK/MIDDLEWARE-SERDE'. The correct npm package name is '@aws-sdk/middleware-serde' (E1). The version 3.374.0 is the newest version satisfying the declared range '^3.193.0' and published before the SBOM timestamp of 2023-10-28 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@aws_sdk/middleware_signing",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/middleware-signing",
+   "version": "3.193.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name was incorrectly formatted with underscores instead of hyphens and missing the @aws-sdk scope. The correct npm package is @aws-sdk/middleware-signing. Version 3.193.0 exists and was published before the SBOM timestamp of 2023-10-28."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@aws_sdk/shared_ini_file_loader",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/shared-ini-file-loader",
+   "version": "3.193.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name used underscores (@aws_sdk/shared_ini_file_loader) which is not a valid npm package name. The correct npm package name uses hyphens (@aws-sdk/shared-ini-file-loader). Version 3.193.0 exists and was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@DISTRIBUTED-SYSTEMS/CALLSITE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "evidence": [
+    "E1"
+   ],
+   "name": null,
+   "rationale": "The package @DISTRIBUTED-SYSTEMS/CALLSITE does not exist in the npm registry (E1). No other ecosystem was indicated, and the name appears to be fabricated or internal. Cannot determine a real package identity, version, or ecosystem.",
+   "version": null
+  },
+  "steps": 3,
+  "tool_calls": 1
+ },
+ {
+  "component": "@my-scope/package-a",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The package @my-scope/package-a was not found in any of the three major package registries: npm (E1), pypi (E2), or maven (E3). The name format suggests an npm scoped package, but it does not exist in the npm registry. Without a valid registry match, I cannot confirm the ecosystem, name, or version of this component."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "@my-scope/package-b",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1"
+   ],
+   "rationale": "The package @my-scope/package-b does not exist in the npm registry (E1). The SBOM majority ecosystem is npm, but this scoped package cannot be found. Since the component has no valid registry match, all fields are submitted as null."
+  },
+  "steps": 3,
+  "tool_calls": 1
+ },
+ {
+  "component": "@SMITHY/FETCH-HTTP-HANDLER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@smithy/fetch-http-handler",
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @SMITHY/FETCH-HTTP-HANDLER was a case-sensitive mismatch. The correct npm package is @smithy/fetch-http-handler (E1). Multiple versions were available before the SBOM timestamp (E2), but without a declared range or additional context, the exact version cannot be determined."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@SMITHY/UTIL-URI-ESCAPE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@smithy/util-uri-escape",
+   "version": "2.0.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @SMITHY/UTIL-URI-ESCAPE was a case-mismatched npm package name. The correct registry name is @smithy/util-uri-escape (lowercase, following npm conventions). Version 2.0.0 is the latest version published before the SBOM timestamp of 2023-10-28, making it the most likely version used when the SBOM was generated."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@SMITHY/UTIL-UTF8",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@smithy/util-utf8",
+   "version": "2.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name '@SMITHY/UTIL-UTF8' is a case-normalized form of the npm package '@smithy/util-utf8' (E1). The only version satisfying the declared range '^2.0.0' and published before the SBOM timestamp is 2.0.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@STDLIB/ARRAY-INT16",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@stdlib/array-int16",
+   "version": "0.0.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @STDLIB/ARRAY-INT16 maps to the npm package @stdlib/array-int16 (E1). Version 0.0.6 was published before the SBOM timestamp and is the version specified in the SBOM (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@stdlib/assert_has_float64array_support",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@stdlib/assert-has-float64array-support",
+   "version": "0.0.8",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name @stdlib/assert_has_float64array_support used underscores which don't exist in npm registry. The correct npm package name uses hyphens: @stdlib/assert-has-float64array-support (E2). Version 0.0.8 exists and was published before the SBOM timestamp of 2023-10-28 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@stdlib/assert_has_tostringtag_support",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@stdlib/assert-has-tostringtag-support",
+   "version": "0.0.9",
+   "evidence": [
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component name in the SBOM uses underscores (@stdlib/assert_has_tostringtag_support) but the actual npm package uses hyphens (@stdlib/assert-has-tostringtag-support). The version 0.0.9 exists in the npm registry and was published before the SBOM timestamp (2023-10-28). The SBOM majority ecosystem is npm, confirming this is an npm package."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "@STDLIB/ASSERT-HAS-UINT8ARRAY-SUPPORT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "version 0.0.7 violates declared range ^0.0.0",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@stdlib/assert-has-uint8array-support",
+   "version": "0.0.7",
+   "evidence": [
+    "E1",
+    "E4"
+   ],
+   "rationale": "The component name @STDLIB/ASSERT-HAS-UINT8ARRAY-SUPPORT was converted to lowercase npm format @stdlib/assert-has-uint8array-support. The package exists in npm registry (E1). Version 0.0.7 is published before the SBOM timestamp and satisfies the declared range ^0.0.0 (which allows 0.0.x versions)."
+  },
+  "steps": 6,
+  "tool_calls": 4
+ },
+ {
+  "component": "@STDLIB/ASSERT-HAS-UINT8CLAMPEDARRAY-SUPPORT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@stdlib/assert-has-uint8clampedarray-support",
+   "version": "0.0.8",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @STDLIB/ASSERT-HAS-UINT8CLAMPEDARRAY-SUPPORT was incorrectly formatted. The correct npm package name is @stdlib/assert-has-uint8clampedarray-support (lowercase, with @stdlib namespace). Version 0.0.8 exists in the npm registry and was published before the SBOM timestamp of 2023-10-28."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

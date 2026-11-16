@@ -1,0 +1,60 @@
+[
+ {
+  "component": "glob_parent",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "glob-parent",
+   "version": "6.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'glob_parent' with underscore has no registry match. The correct npm package name is 'glob-parent' with a hyphen. Version 6.0.2 exists in npm registry and matches the declared version_field. It was published before the SBOM timestamp of 2026-11-06."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "IS-DECIMAL",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-decimal",
+   "version": "2.0.1",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The declared name 'IS-DECIMAL' was a case-sensitivity error. The correct npm package is 'is-decimal' (lowercase). Version 2.0.1 exists in the npm registry (E2), is the exact version specified in the SBOM (E3), and has no known vulnerabilities (E4). The SBOM context confirms this is an npm-based project."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "TS-INTERFACE-CHECKER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ts-interface-checker",
+   "version": "1.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'TS-INTERFACE-CHECKER' maps to the npm package 'ts-interface-checker'. The latest version published before the SBOM timestamp is 1.0.2 (E1, E2). No declared range was provided, so the most recent pre-timestamp version is used."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

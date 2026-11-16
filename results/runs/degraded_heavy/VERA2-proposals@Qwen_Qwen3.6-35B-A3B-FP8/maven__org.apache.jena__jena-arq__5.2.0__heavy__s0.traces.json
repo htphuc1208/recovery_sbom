@@ -1,0 +1,68 @@
+[
+ {
+  "component": "libthrift",
+  "kind": "identity",
+  "value": 50.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.thrift:libthrift",
+   "version": "0.21.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component 'libthrift' in a Maven-based SBOM with root org.apache.jena:jena-arq:5.2.0 corresponds to org.apache.thrift:libthrift. Maven dependency resolution through the jena-arq parent chain resolves libthrift to version 0.21.0, which was published before the SBOM timestamp."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "jakarta.json",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "jakarta.json:jakarta.json-api",
+   "version": "2.0.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'jakarta.json' was incomplete. In Maven, Jakarta JSON API is under groupId 'jakarta.json' and artifactId 'jakarta.json-api'. Version 2.0.1 exists in the registry and was published before the SBOM timestamp of 2024-10-11."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "2 components (batch 1)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "2 verified, 0 rejected of 2 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "org.apache.jena:jena-core",
+     "version": "5.2.0",
+     "was": "5.2.0",
+     "applied": true
+    },
+    {
+     "component": "com.google.errorprone:error_prone_annotations",
+     "version": "2.33.0",
+     "was": "2.33.0",
+     "applied": true
+    }
+   ],
+   "rejected": []
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

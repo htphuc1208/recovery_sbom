@@ -50,6 +50,7 @@ if __name__ == "__main__":
     # usage: python -m bench.reevaluate [--check] [--every N] [path filters...]
     #   --check  : replay and compare only; run files and CSVs are left untouched (regression test for the pipeline)
     #   --every N: take every N-th run (quick spot check)
+    #   --rebuild: no replay, just rebuild the per-experiment CSVs from the run files
     args = sys.argv[1:]
     check = "--check" in args
     every = int(args[args.index("--every") + 1]) if "--every" in args else 1
@@ -58,6 +59,8 @@ if __name__ == "__main__":
     if filters:
         files = [f for f in files if any(s in f for s in filters)]
     files = files[::every]
+    if "--rebuild" in args:      # only rebuild results/<exp>.csv from the run files (after parallel experiment streams)
+        files = []
     n_changed = n_failed = 0
     with ProcessPoolExecutor(4) as ex:
         for path, ch in ex.map(functools.partial(one, check=check), files, chunksize=4):

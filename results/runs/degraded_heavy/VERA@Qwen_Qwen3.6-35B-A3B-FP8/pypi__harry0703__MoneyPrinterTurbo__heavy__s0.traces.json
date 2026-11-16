@@ -1,0 +1,82 @@
+[
+ {
+  "component": "pyjwt",
+  "kind": "version",
+  "value": 36.48955839919296,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "pyjwt",
+   "version": "2.15.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM declares pyjwt@2.15.1. E1 confirms the package exists in PyPI. E2 confirms 2.15.1 was published before the SBOM timestamp and is among the top candidates by prior probability. E3 confirms 2.15.1 has no known vulnerabilities, making it the most likely intended version compared to 2.13.0 (15 vulns, E4) or 2.14.0 (2 vulns, E5). The declared version is confirmed."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "aiohttp",
+  "kind": "version",
+  "value": 20.37498265693548,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "name": "aiohttp",
+   "rationale": "Version 3.14.5 is the most likely exact version based on: (1) it has the highest probability (0.49) among current candidates, (2) it matches the declared_range '3.14.5', (3) it was published before the SBOM timestamp of 2026-11-12, and (4) it exists in the pypi registry.",
+   "version": "3.14.5"
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "python-multipart",
+  "kind": "version",
+  "value": 1.6932559486868337,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "python-multipart",
+   "version": "0.0.32",
+   "evidence": [
+    "E1",
+    "E2",
+    "E4",
+    "E6"
+   ],
+   "rationale": "Version 0.0.32 is the most likely exact version: it matches the SBOM's version_field and purl, has the highest prior probability (0.644 from E1, 0.752 from candidates), was available before the SBOM timestamp (E2), has no known vulnerabilities (E6), and satisfies the declared range >=0.0."
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "setuptools",
+  "kind": "version",
+  "value": 1.457194000237628,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "pypi",
+   "name": "setuptools",
+   "version": "84.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 84.0.0 is the most likely exact version because: (1) It was available before the SBOM timestamp of 2026-11-12 (E2), (2) It satisfies the declared range >=82.0 (E2), (3) It has the highest probability (0.412) among all versions satisfying the constraint in the list_versions result (E2), and (4) It matches the version_field in the SBOM. The package exists in pypi registry (E1)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

@@ -23,13 +23,15 @@ def holm(p) -> np.ndarray:
 
 def micro():
     rows = []
-    for exp, meths in [("main_natural", ["B0", "B1-latest", "B1-ts", "B2", "VERA-noLLM"]),
-                       ("degraded_heavy", ["B0", "B1-ts", "VERA-noLLM"])]:
+    for exp, meths in [("main_natural", ["B0", "B1-latest", "B1-ts", "B2", "VERA-noLLM", "VERA2-noLLM"]),
+                       ("degraded_heavy", ["B0", "B1-ts", "VERA-noLLM", "VERA2-noLLM"])]:
         df = load(exp)
         df["tp"] = df.n_vuln_truth - df.vuln_fn
         for eco in ["all", "maven", "npm", "pypi"]:
             for m in meths:
                 g = df[(df.method == m) & ((df.eco == eco) | (eco == "all"))]
+                if g.empty:
+                    continue
                 tp, npred, ntrue = g.tp.sum(), g.n_vuln_pred.sum(), g.n_vuln_truth.sum()
                 p, r = tp / npred, tp / ntrue
                 rows.append(dict(exp=exp, eco=eco, method=m, n=len(g), macro_f1=g.vuln_f1.mean(), micro_p=p,
@@ -49,6 +51,10 @@ def paired_p(df, a, b, anchor, methods):
 def corrected():
     D = {e: load(e) for e in ["main_natural", "degraded_heavy", "degraded_medium", "degraded_light", "containers"]}
     D["containers"] = D["containers"][D["containers"].degrade == "heavy"]
+    ho = load("holdout")
+    D["holdout_heavy"], D["holdout_medium"] = ho[ho.degrade == "heavy"], ho[ho.degrade == "medium"]
+    V1, V2 = "VERA-noLLM", "VERA2-noLLM"
+    F6 = "v1 vs v2"
     NQ = ["B0", "B1-ts", "B2", "B3" + Q, "VERA-noLLM", "VERA" + Q]
     NO = ["B2", "B3" + O, "VERA-noLLM", "VERA" + O]
     HQ = ["B0", "B1-ts", "B3" + Q, "VERA-noLLM", "VERA@Qwen3.5-35B", "VERA@Qwen3.5-122B", "VERA" + Q]
@@ -73,7 +79,16 @@ def corrected():
          (F4, "degraded_heavy", "VERA" + O, "VERA-noLLM", "VERA" + O, HO),
          (F4, "degraded_heavy", "VERA" + O, "B3" + O, "VERA" + O, HO),
          (F5, "containers", "VERA" + Q, "VERA-noLLM", "VERA" + Q, CQ),
-         (F5, "containers", "VERA" + Q, "B1-ts", "VERA" + Q, CQ)]
+         (F5, "containers", "VERA" + Q, "B1-ts", "VERA" + Q, CQ),
+         (F6, "degraded_light", V2, V1, V2, [V1, V2]),
+         (F6, "degraded_medium", V2, V1, V2, [V1, V2]),
+         (F6, "degraded_heavy", V2, V1, V2, [V1, V2]),
+         (F6, "holdout_medium", V2, V1, V2, [V1, V2]),
+         (F6, "holdout_heavy", V2, V1, V2, [V1, V2]),
+         (F6, "containers", V2, V1, V2, [V1, V2]),
+         (F6, "degraded_heavy", "VERA2" + Q, "VERA" + Q, "VERA2" + Q, ["VERA" + Q, "VERA2" + Q]),
+         (F6, "degraded_heavy", "VERA2" + Q, "B3" + Q, "VERA2" + Q, ["B3" + Q, "VERA2" + Q]),
+         (F6, "containers", "VERA2" + Q, "VERA" + Q, "VERA2" + Q, ["VERA" + Q, "VERA2" + Q])]
     rows = []
     for fam, exp, a, b, anchor, ms in C:
         n, fa, fb, p = paired_p(D[exp], a, b, anchor, ms)

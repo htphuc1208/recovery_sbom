@@ -1,0 +1,1295 @@
+[
+ {
+  "component": "GLOB-PARENT",
+  "kind": "identity",
+  "value": 15.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "glob-parent",
+   "version": "5.1.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'GLOB-PARENT' is the uppercase form of the npm package 'glob-parent'. The declared range '^5.1.0' resolves to version 5.1.2, which is the only version satisfying this range and was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-NUMBER-OBJECT",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-number-object",
+   "version": "1.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'IS-NUMBER-OBJECT' is the uppercase form of the npm package 'is-number-object'. Registry lookup confirmed the package exists in npm (E1). Version listing showed that both 1.1.1 and 1.1.0 satisfy the declared range ^1.1.0 and were published before the SBOM timestamp (E2). Selected 1.1.1 as it is the newest version satisfying the constraints."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@floating_ui/react_dom",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@floating-ui/react-dom",
+   "version": "2.1.8",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name had an incorrect underscore separator (react_dom) instead of the correct hyphen (react-dom). Verified that @floating-ui/react-dom exists in npm registry (E1) and version 2.1.8 was published before the SBOM timestamp of 2026-11-10 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@humanwhocodes/module_importer",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@humanwhocodes/module-importer",
+   "version": "1.0.1",
+   "evidence": [
+    "E3",
+    "E4",
+    "E5"
+   ],
+   "rationale": "The SBOM had a typo in the package name: 'module_importer' (underscore) instead of 'module-importer' (hyphen). Registry lookup confirmed @humanwhocodes/module-importer exists with version 1.0.1, published before the SBOM timestamp, with no known vulnerabilities."
+  },
+  "steps": 5,
+  "tool_calls": 5
+ },
+ {
+  "component": "@NEXT/SWC-DARWIN-ARM64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@next/swc-darwin-arm64",
+   "version": "16.4.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "rationale": "The component name @NEXT/SWC-DARWIN-ARM64 maps to the npm package @next/swc-darwin-arm64 (E1). The declared range is ^16.3.0. The newest version satisfying this range and published before the SBOM timestamp 2026-11-10 is 16.4.3 (E2, E5)."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "@next/swc_darwin_x64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@next/swc-darwin-x64",
+   "version": "16.3.5",
+   "evidence": [
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component name had an underscore instead of a hyphen. The correct npm package is @next/swc-darwin-x64 (hyphen-separated). Version 16.3.5 exists and was published before the SBOM timestamp of 2026-11-10."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "@TAILWINDCSS/OXIDE-WIN32-ARM64-MSVC",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@tailwindcss/oxide-win32-arm64-msvc",
+   "version": "4.3.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @TAILWINDCSS/OXIDE-WIN32-ARM64-MSVC is a case-normalized npm scoped package. E1 confirms it exists in the npm registry. E2 shows the latest version published before the SBOM timestamp (2026-11-10) is 4.3.3, which is the most recent stable release. This is the correct package identity and version."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "@tailwindcss/oxide_win32_x64_msvc",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "evidence": [
+    "E5",
+    "E6"
+   ],
+   "name": "@tailwindcss/oxide-win32-x64-msvc",
+   "rationale": "The original name used underscores (@tailwindcss/oxide_win32_x64_msvc) which doesn't exist in npm registry. The correct package name uses hyphens (@tailwindcss/oxide-win32-x64-msvc) which exists in npm (E5). The most recent version published before the SBOM timestamp 2026-11-10 is 4.3.5 (E6).",
+   "version": "4.3.5"
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@UNRS/RESOLVER-BINDING-ANDROID-ARM-EABI",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@unrs/resolver-binding-android-arm-eabi",
+   "version": "1.11.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The original name '@UNRS/RESOLVER-BINDING-ANDROID-ARM-EABI' was not found in npm registry. After correcting the casing to lowercase (npm package names are case-insensitive but conventionally lowercase), the package '@unrs/resolver-binding-android-arm-eabi' was found (E1). Version 1.11.1 was published before the SBOM timestamp and matches the declared version_field (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ARRAY-INCLUDES",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "array-includes",
+   "version": "3.1.9",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'ARRAY-INCLUDES' was a case-sensitive mismatch. The actual npm package is 'array-includes' (E1). Among versions available before the SBOM timestamp 2026-11-10, version 3.1.9 has the highest prior probability (0.588) making it the most likely version used (E2)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "error_ex",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The package name 'error_ex' was not found in npm (E1), PyPI (E2), or Maven (E3) registries. The SBOM is npm-based but this specific package name has no registry match. Cannot confirm the true package identity."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "ES-OBJECT-ATOMS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "es-object-atoms",
+   "version": "1.1.1",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The original name 'ES-OBJECT-ATOMS' did not match any registry. The correct npm package is 'es-object-atoms' (E4). Version 1.1.1 exists and satisfies the declared version, published before the SBOM timestamp (E5). No known vulnerabilities for this version (E6)."
+  },
+  "steps": 5,
+  "tool_calls": 6
+ },
+ {
+  "component": "express_rate_limit",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "express-rate-limit",
+   "version": "8.7.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name 'express_rate_limit' (with underscore) does not exist in npm (E1). The correct package name is 'express-rate-limit' (with hyphen), which exists and has 134 versions (E2). The most recent version published before the SBOM timestamp of 2026-11-10 is 8.7.0 (E3). No declared range was provided, so the latest pre-timestamp version is used."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-DOCKER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'IS-DOCKER' was not found in any of the three major package registries (npm, pypi, maven). E1 confirms it doesn't exist in npm, E2 confirms it doesn't exist in pypi, and E3 confirms it doesn't exist in maven. Given the SBOM context shows all other components are npm packages, this may be a misnamed component, a custom/internal package, or an SBOM generation error. Unable to determine the true package identity."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "IS-PLAIN-OBJ",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-plain-obj",
+   "version": "4.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'IS-PLAIN-OBJ' matches the npm package 'is-plain-obj' (case-insensitive). Version 4.1.0 exists in the npm registry and was published before the SBOM timestamp of 2026-11-10. The SBOM context confirms this is an npm-based project."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "json_schema_traverse",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "json-schema-traverse",
+   "version": "0.4.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'json_schema_traverse' with underscores was not found in any registry. After checking npm (the SBOM's majority ecosystem), the correct package name is 'json-schema-traverse' with hyphens. Version 0.4.1 exists and was published before the SBOM timestamp of 2026-11-10. No known vulnerabilities were found for this version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Object.values",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1"
+   ],
+   "rationale": "Object.values is a JavaScript built-in function, not an npm package. Registry lookup confirmed no such package exists in npm (E1). This component cannot be resolved to a real package dependency and should be removed from the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 1
+ },
+ {
+  "component": "react_is",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "react-is",
+   "version": "19.3.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package 'react-is' exists in the npm registry (E1). The most recent version published before the SBOM timestamp of 2026-11-10 is 19.3.1 (E2). The SBOM is from an npm project with React-related dependencies, confirming the npm ecosystem."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "require_directory",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "require-directory",
+   "version": "2.1.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'require_directory' does not exist in npm registry (E1). The correct package name is 'require-directory' which exists in npm (E2). The latest version published before the SBOM timestamp of 2026-11-10 is 2.1.1 (E3). The underscore vs hyphen difference is a common naming convention issue in SBOMs."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Rettime",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "rettime",
+   "version": "0.11.12",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The name 'Rettime' did not match in npm registry (E1), but 'rettime' (lowercase) exists with 35 versions (E2). The latest version published before the SBOM timestamp of 2026-11-10 is 0.11.12 (E3). Given the SBOM's majority ecosystem is npm and all other components are npm packages, this is the correct package identity."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "60 components (batch 1)",
+  "kind": "proposal",
+  "value": 93.04252737843312,
+  "accepted": true,
+  "reason": "55 verified, 2 rejected of 57 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "fast-uri",
+     "version": "4.1.4",
+     "was": "4.2.3",
+     "applied": true
+    },
+    {
+     "component": "hono",
+     "version": "4.13.13",
+     "was": "4.13.13",
+     "applied": true
+    },
+    {
+     "component": "@modelcontextprotocol/sdk",
+     "version": "1.30.0",
+     "was": "1.30.0",
+     "applied": true
+    },
+    {
+     "component": "qs",
+     "version": "6.16.0",
+     "was": "6.16.0",
+     "applied": true
+    },
+    {
+     "component": "@hono/node-server",
+     "version": "2.1.1",
+     "was": "2.1.1",
+     "applied": true
+    },
+    {
+     "component": "zod",
+     "version": "4.3.5",
+     "was": "4.4.3",
+     "applied": true
+    },
+    {
+     "component": "body-parser",
+     "version": "2.3.0",
+     "was": "2.3.0",
+     "applied": true
+    },
+    {
+     "component": "minimatch",
+     "version": "3.1.5",
+     "was": "3.1.5",
+     "applied": true
+    },
+    {
+     "component": "path-to-regexp",
+     "version": "8.4.2",
+     "was": "8.4.2",
+     "applied": true
+    },
+    {
+     "component": "minimatch",
+     "version": "10.2.6",
+     "was": "10.2.6",
+     "applied": true
+    },
+    {
+     "component": "micromatch",
+     "version": "4.0.8",
+     "was": "4.0.8",
+     "applied": true
+    },
+    {
+     "component": "@alloc/quick-lru",
+     "version": "5.3.0",
+     "was": "5.3.0",
+     "applied": true
+    },
+    {
+     "component": "@babel/helper-module-imports",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@babel/helper-optimise-call-expression",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@babel/helper-plugin-utils",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@babel/helper-string-parser",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "@base-ui/react",
+     "version": "1.9.0",
+     "was": "1.9.0",
+     "applied": true
+    },
+    {
+     "component": "fdir",
+     "version": "6.5.0",
+     "was": "6.5.0",
+     "applied": true
+    },
+    {
+     "component": "isexe",
+     "version": "3.1.5",
+     "was": "3.1.5",
+     "applied": true
+    },
+    {
+     "component": "npm-run-path",
+     "version": "6.0.0",
+     "was": "6.0.0",
+     "applied": true
+    },
+    {
+     "component": "@emnapi/core",
+     "version": "1.11.3",
+     "was": "1.11.3",
+     "applied": true
+    },
+    {
+     "component": "@emnapi/runtime",
+     "version": "1.11.3",
+     "was": "1.11.3",
+     "applied": true
+    },
+    {
+     "component": "@eslint-community/eslint-utils",
+     "version": "4.10.1",
+     "was": "4.10.1",
+     "applied": true
+    },
+    {
+     "component": "@eslint-community/regexpp",
+     "version": "4.12.2",
+     "was": "4.12.2",
+     "applied": true
+    },
+    {
+     "component": "@eslint/eslintrc",
+     "version": "3.3.7",
+     "was": "0.4.1",
+     "applied": true
+    },
+    {
+     "component": "@eslint/js",
+     "version": "10.0.1",
+     "was": "10.0.1",
+     "applied": true
+    },
+    {
+     "component": "@eslint/object-schema",
+     "version": "3.0.5",
+     "was": "3.0.5",
+     "applied": true
+    },
+    {
+     "component": "@floating-ui/dom",
+     "version": "1.8.0",
+     "was": "1.7.5",
+     "applied": false
+    },
+    {
+     "component": "@img/colour",
+     "version": "1.1.0",
+     "was": "1.1.0",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-darwin-arm64",
+     "version": "0.35.4",
+     "was": "0.35.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-darwin-x64",
+     "version": "1.3.3",
+     "was": "1.3.3",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-linux-ppc64",
+     "version": "1.3.3",
+     "was": "1.3.3",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-linux-riscv64",
+     "version": "1.3.3",
+     "was": "1.3.3",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-linuxmusl-arm64",
+     "version": "1.3.3",
+     "was": "1.3.3",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-libvips-linuxmusl-x64",
+     "version": "1.3.3",
+     "was": "1.3.3",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-linux-arm",
+     "version": "0.35.4",
+     "was": "0.35.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-linux-ppc64",
+     "version": "0.35.4",
+     "was": "0.35.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-linux-riscv64",
+     "version": "0.35.4",
+     "was": "0.35.4",
+     "applied": true
+    },
+    {
+     "component": "@img/sharp-win32-arm64",
+     "version": "0.35.4",
+     "was": "0.35.4",
+     "applied": true
+    },
+    {
+     "component": "ajv",
+     "version": "8.20.0",
+     "was": "8.20.0",
+     "applied": true
+    },
+    {
+     "component": "@napi-rs/wasm-runtime",
+     "version": "0.2.12",
+     "was": "0.2.12",
+     "applied": true
+    },
+    {
+     "component": "@next/swc-win32-x64-msvc",
+     "version": "16.3.5",
+     "was": "16.3.5",
+     "applied": true
+    },
+    {
+     "component": "@nodelib/fs.stat",
+     "version": "4.0.0",
+     "was": "4.0.0",
+     "applied": true
+    },
+    {
+     "component": "@nodelib/fs.walk",
+     "version": "3.0.1",
+     "was": "3.0.1",
+     "applied": true
+    },
+    {
+     "component": "@open-draft/deferred-promise",
+     "version": "3.0.0",
+     "was": "3.0.0",
+     "applied": true
+    },
+    {
+     "component": "@open-draft/until",
+     "version": "3.0.1",
+     "was": "3.0.1",
+     "applied": true
+    },
+    {
+     "component": "@tailwindcss/oxide-darwin-arm64",
+     "version": "4.3.5",
+     "was": "4.2.2",
+     "applied": false
+    },
+    {
+     "component": "@tailwindcss/oxide-darwin-x64",
+     "version": "4.3.5",
+     "was": "4.2.2",
+     "applied": false
+    },
+    {
+     "component": "@tailwindcss/oxide-freebsd-x64",
+     "version": "4.3.5",
+     "was": "4.2.2",
+     "applied": false
+    },
+    {
+     "component": "@tailwindcss/oxide-linux-arm64-gnu",
+     "version": "4.3.5",
+     "was": "4.2.2",
+     "applied": false
+    },
+    {
+     "component": "@tailwindcss/oxide-wasm32-wasi",
+     "version": "4.3.5",
+     "was": "4.2.2",
+     "applied": false
+    },
+    {
+     "component": "@emnapi/core",
+     "version": "1.11.3",
+     "was": "1.11.3",
+     "applied": true
+    },
+    {
+     "component": "@napi-rs/wasm-runtime",
+     "version": "1.2.4",
+     "was": "1.2.4",
+     "applied": true
+    },
+    {
+     "component": "@tybys/wasm-util",
+     "version": "0.10.4",
+     "was": "0.10.4",
+     "applied": true
+    },
+    {
+     "component": "@tailwindcss/postcss",
+     "version": "4.3.5",
+     "was": "4.2.2",
+     "applied": false
+    }
+   ],
+   "rejected": [
+    {
+     "component": "@babel/parser",
+     "version": "7.29.7",
+     "reason": "version 7.29.7 is outside the temporal candidate set"
+    },
+    {
+     "component": "@dotenvx/dotenvx",
+     "version": "2.38.2",
+     "reason": "version 2.38.2 is outside the temporal candidate set"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ },
+ {
+  "component": "60 components (batch 2)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "51 verified, 7 rejected of 58 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "@types/react",
+     "version": "19.2.2",
+     "was": "19.3.0",
+     "applied": false
+    },
+    {
+     "component": "@types/react-dom",
+     "version": "19.1.6",
+     "was": "19.3.0",
+     "applied": false
+    },
+    {
+     "component": "@typescript-eslint/eslint-plugin",
+     "version": "8.57.2",
+     "was": "8.57.2",
+     "applied": true
+    },
+    {
+     "component": "@typescript-eslint/parser",
+     "version": "8.57.2",
+     "was": "8.57.2",
+     "applied": true
+    },
+    {
+     "component": "semver",
+     "version": "7.7.2",
+     "was": "7.8.5",
+     "applied": false
+    },
+    {
+     "component": "@unrs/resolver-binding-darwin-arm64",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-darwin-x64",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-linux-arm64-musl",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-linux-ppc64-gnu",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-linux-s390x-gnu",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-linux-x64-gnu",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-win32-ia32-msvc",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "@unrs/resolver-binding-win32-x64-msvc",
+     "version": "1.11.1",
+     "was": "1.11.1",
+     "applied": true
+    },
+    {
+     "component": "ajv",
+     "version": "6.14.0",
+     "was": "6.15.0",
+     "applied": false
+    },
+    {
+     "component": "array.prototype.flat",
+     "version": "1.3.2",
+     "was": "1.3.3",
+     "applied": false
+    },
+    {
+     "component": "callsites",
+     "version": "4.1.0",
+     "was": "4.2.0",
+     "applied": false
+    },
+    {
+     "component": "caniuse-lite",
+     "version": "1.0.30001799",
+     "was": "1.0.30001810",
+     "applied": true
+    },
+    {
+     "component": "class-variance-authority",
+     "version": "0.7.0",
+     "was": "0.7.1",
+     "applied": false
+    },
+    {
+     "component": "string-width",
+     "version": "7.2.0",
+     "was": "8.2.2",
+     "applied": true
+    },
+    {
+     "component": "color-name",
+     "version": "2.0.0",
+     "was": "2.1.1",
+     "applied": false
+    },
+    {
+     "component": "content-disposition",
+     "version": "1.0.0",
+     "was": "1.1.0",
+     "applied": false
+    },
+    {
+     "component": "cookie-signature",
+     "version": "1.2.1",
+     "was": "1.2.2",
+     "applied": false
+    },
+    {
+     "component": "cors",
+     "version": "2.8.5",
+     "was": "2.8.6",
+     "applied": false
+    },
+    {
+     "component": "detect-libc",
+     "version": "2.1.0",
+     "was": "2.1.2",
+     "applied": false
+    },
+    {
+     "component": "dotenv",
+     "version": "17.3.1",
+     "was": "17.4.2",
+     "applied": false
+    },
+    {
+     "component": "eciesjs",
+     "version": "0.4.7",
+     "was": "0.5.0",
+     "applied": false
+    },
+    {
+     "component": "es-shim-unscopables",
+     "version": "1.0.2",
+     "was": "1.1.0",
+     "applied": false
+    },
+    {
+     "component": "eslint",
+     "version": "10.8.0",
+     "was": "10.13.0",
+     "applied": true
+    },
+    {
+     "component": "eslint-import-resolver-typescript",
+     "version": "3.10.0",
+     "was": "3.10.1",
+     "applied": false
+    },
+    {
+     "component": "eslint-module-utils",
+     "version": "2.8.0",
+     "was": "2.14.0",
+     "applied": false
+    },
+    {
+     "component": "resolve",
+     "version": "1.22.8",
+     "was": "1.22.12",
+     "applied": false
+    },
+    {
+     "component": "express",
+     "version": "5.2.1",
+     "was": "5.2.1",
+     "applied": true
+    },
+    {
+     "component": "fill-range",
+     "version": "7.0.1",
+     "was": "7.1.1",
+     "applied": false
+    },
+    {
+     "component": "finalhandler",
+     "version": "2.1.0",
+     "was": "2.1.1",
+     "applied": false
+    },
+    {
+     "component": "get-intrinsic",
+     "version": "1.3.0",
+     "was": "1.3.1",
+     "applied": false
+    },
+    {
+     "component": "has-bigints",
+     "version": "1.0.2",
+     "was": "1.1.0",
+     "applied": false
+    },
+    {
+     "component": "is-arrayish",
+     "version": "0.3.2",
+     "was": "0.3.4",
+     "applied": false
+    },
+    {
+     "component": "is-fullwidth-code-point",
+     "version": "5.0.0",
+     "was": "5.1.0",
+     "applied": false
+    },
+    {
+     "component": "is-generator-function",
+     "version": "1.0.10",
+     "was": "1.1.2",
+     "applied": false
+    },
+    {
+     "component": "jsesc",
+     "version": "3.0.2",
+     "was": "3.1.0",
+     "applied": false
+    },
+    {
+     "component": "keyv",
+     "version": "5.3.3",
+     "was": "5.6.0",
+     "applied": false
+    },
+    {
+     "component": "language-subtag-registry",
+     "version": "0.3.22",
+     "was": "0.4.2",
+     "applied": false
+    },
+    {
+     "component": "lightningcss-linux-arm-gnueabihf",
+     "version": "1.32.0",
+     "was": "1.33.0",
+     "applied": false
+    },
+    {
+     "component": "lightningcss-linux-arm64-musl",
+     "version": "1.32.0",
+     "was": "1.33.0",
+     "applied": false
+    },
+    {
+     "component": "lightningcss-linux-x64-musl",
+     "version": "1.28.2",
+     "was": "1.33.0",
+     "applied": false
+    },
+    {
+     "component": "lightningcss-win32-arm64-msvc",
+     "version": "1.28.2",
+     "was": "1.33.0",
+     "applied": false
+    },
+    {
+     "component": "locate-path",
+     "version": "7.2.0",
+     "was": "8.0.0",
+     "applied": false
+    },
+    {
+     "component": "lucide-react",
+     "version": "1.21.0",
+     "was": "1.61.0",
+     "applied": true
+    },
+    {
+     "component": "media-typer",
+     "version": "1.1.0",
+     "was": "1.1.1",
+     "applied": false
+    },
+    {
+     "component": "mimic-fn",
+     "version": "4.0.0",
+     "was": "5.0.0",
+     "applied": false
+    },
+    {
+     "component": "mimic-function",
+     "version": "5.0.0",
+     "was": "5.0.1",
+     "applied": false
+    }
+   ],
+   "rejected": [
+    {
+     "component": "commander",
+     "version": "14.0.0",
+     "reason": "version 14.0.0 violates declared range 15.0.0"
+    },
+    {
+     "component": "dedent",
+     "version": "1.6.0",
+     "reason": "version 1.6.0 violates declared range 1.7.2"
+    },
+    {
+     "component": "eslint-import-resolver-node",
+     "version": "0.3.9",
+     "reason": "version 0.3.9 violates declared range 0.4.0"
+    },
+    {
+     "component": "eventsource-parser",
+     "version": "3.0.1",
+     "reason": "version 3.0.1 violates declared range 3.1.0"
+    },
+    {
+     "component": "fs-extra",
+     "version": "11.3.1",
+     "reason": "version 11.3.1 violates declared range 11.4.1"
+    },
+    {
+     "component": "iconv-lite",
+     "version": "0.7.2",
+     "reason": "version 0.7.2 violates declared range 0.7.3"
+    },
+    {
+     "component": "language-tags",
+     "version": "1.2.0",
+     "reason": "version 1.2.0 violates declared range ^1.0.0"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ },
+ {
+  "component": "30 components (batch 3)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "28 verified, 2 rejected of 30 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "cookie",
+     "version": "1.1.1",
+     "was": "1.1.1",
+     "applied": true
+    },
+    {
+     "component": "napi-postinstall",
+     "version": "0.3.4",
+     "was": "0.3.4",
+     "applied": true
+    },
+    {
+     "component": "negotiator",
+     "version": "1.1.0",
+     "was": "1.1.0",
+     "applied": true
+    },
+    {
+     "component": "node-exports-info",
+     "version": "1.2.0",
+     "was": "2.0.0",
+     "applied": false
+    },
+    {
+     "component": "object-treeify",
+     "version": "4.0.1",
+     "was": "5.0.1",
+     "applied": false
+    },
+    {
+     "component": "object.groupby",
+     "version": "1.0.1",
+     "was": "1.0.3",
+     "applied": false
+    },
+    {
+     "component": "on-finished",
+     "version": "2.4.1",
+     "was": "2.4.1",
+     "applied": true
+    },
+    {
+     "component": "optionator",
+     "version": "0.9.3",
+     "was": "0.9.4",
+     "applied": false
+    },
+    {
+     "component": "outvariant",
+     "version": "1.4.0",
+     "was": "1.4.3",
+     "applied": false
+    },
+    {
+     "component": "range-parser",
+     "version": "1.3.0",
+     "was": "1.3.0",
+     "applied": true
+    },
+    {
+     "component": "react",
+     "version": "19.2.3",
+     "was": "19.2.8",
+     "applied": true
+    },
+    {
+     "component": "safe-array-concat",
+     "version": "1.1.4",
+     "was": "1.1.4",
+     "applied": true
+    },
+    {
+     "component": "scheduler",
+     "version": "0.23.0",
+     "was": "0.27.0",
+     "applied": false
+    },
+    {
+     "component": "send",
+     "version": "1.2.1",
+     "was": "1.2.1",
+     "applied": true
+    },
+    {
+     "component": "shadcn",
+     "version": "4.11.0",
+     "was": "4.21.0",
+     "applied": true
+    },
+    {
+     "component": "sisteransi",
+     "version": "1.0.5",
+     "was": "2.0.0",
+     "applied": false
+    },
+    {
+     "component": "source-map",
+     "version": "0.7.4",
+     "was": "0.8.0",
+     "applied": false
+    },
+    {
+     "component": "string.prototype.trimend",
+     "version": "1.0.10",
+     "was": "1.0.10",
+     "applied": true
+    },
+    {
+     "component": "tldts-core",
+     "version": "7.4.20",
+     "was": "7.4.20",
+     "applied": true
+    },
+    {
+     "component": "ts-api-utils",
+     "version": "2.5.0",
+     "was": "2.5.0",
+     "applied": true
+    },
+    {
+     "component": "typed-array-length",
+     "version": "1.0.8",
+     "was": "1.0.8",
+     "applied": true
+    },
+    {
+     "component": "typescript",
+     "version": "5.7.3",
+     "was": "7.0.2",
+     "applied": false
+    },
+    {
+     "component": "undici-types",
+     "version": "8.5.0",
+     "was": "8.12.3",
+     "applied": true
+    },
+    {
+     "component": "unrs-resolver",
+     "version": "1.11.1",
+     "was": "1.12.2",
+     "applied": false
+    },
+    {
+     "component": "which",
+     "version": "4.0.0",
+     "was": "7.0.0",
+     "applied": false
+    },
+    {
+     "component": "yargs-parser",
+     "version": "21.1.1",
+     "was": "22.0.0",
+     "applied": false
+    },
+    {
+     "component": "yocto-queue",
+     "version": "1.0.0",
+     "was": "1.2.2",
+     "applied": false
+    },
+    {
+     "component": "yoctocolors",
+     "version": "1.0.0",
+     "was": "2.2.0",
+     "applied": false
+    }
+   ],
+   "rejected": [
+    {
+     "component": "pkce-challenge",
+     "version": "5.0.1",
+     "reason": "version 5.0.1 violates declared range 6.0.0"
+    },
+    {
+     "component": "semver",
+     "version": "6.3.2",
+     "reason": "version 6.3.2 violates declared range 7.8.5"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

@@ -1,0 +1,388 @@
+[
+ {
+  "component": "Systeminformation",
+  "kind": "identity",
+  "value": 114.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "systeminformation",
+   "version": "5.21.11",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Systeminformation' maps to the npm package 'systeminformation'. Version 5.21.11 was confirmed to exist and was published before the SBOM timestamp of 2023-10-28."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Engine.io",
+  "kind": "identity",
+  "value": 47.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "engine.io",
+   "version": "6.5.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Engine.io' with declared range '^6.5.0' corresponds to the npm package 'engine.io'. The latest version satisfying the range and published before the SBOM timestamp is 6.5.3."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Minimatch",
+  "kind": "identity",
+  "value": 42.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "version": "9.0.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Minimatch' with no registry match was identified as the npm package 'minimatch' (E1). The SBOM timestamp is 2023-10-28, and the latest version published before this date is 9.0.3 (E2). This is the most likely version that was in use when the SBOM was generated."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Yarn",
+  "kind": "identity",
+  "value": 35.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "yarn",
+   "version": "1.22.19",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package 'yarn' exists in npm registry (E1). The declared range ^1.22.0 is satisfied by version 1.22.19, which is the newest version published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Glob",
+  "kind": "identity",
+  "value": 12.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "glob",
+   "version": "9.3.4",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component name 'Glob' maps to the npm package 'glob'. Version 9.3.4 was published before the SBOM timestamp and matches the declared version field exactly. Evidence E1 confirms the package exists in npm, E2 and E3 confirm the version was available before the SBOM date, and E4 confirms it's a real version with known vulnerabilities."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Ajv",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ajv",
+   "version": "6.12.6",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM listed 'Ajv' with incorrect casing. The correct npm package name is 'ajv' (lowercase). The declared range '^6.12.0' was satisfied by version 6.12.6, which is the latest 6.x version published before the SBOM timestamp of 2023-10-28."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Dicer",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "dicer",
+   "version": "0.2.5",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The package name 'Dicer' was case-sensitive mismatch. The correct npm package is 'dicer' (lowercase). Version 0.2.5 satisfies the declared range ^0.2.0 and was published before the SBOM timestamp 2023-10-28."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "Keypair",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "keypair",
+   "version": "1.0.4",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Keypair' was case-sensitive mismatch. The correct npm package is 'keypair' (lowercase). Version 1.0.4 satisfies the declared range '^1.0.0' and was published before the SBOM timestamp of 2023-10-28. It is the newest version matching the constraints."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "EXPRESS-BRUTE",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "express-brute",
+   "version": "1.0.1",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The declared name 'EXPRESS-BRUTE' was case-sensitive mismatch. The actual npm package is 'express-brute' (lowercase). Version 1.0.1 is the only version matching the declared range '^1.0.0' and published before the SBOM timestamp 2023-10-28."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "Chownr",
+  "kind": "identity",
+  "value": 2.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "chownr",
+   "version": "2.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Chownr' matches the npm package 'chownr' (case-insensitive). Version 2.0.0 exists in the npm registry and was published before the SBOM timestamp of 2023-10-28."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@aws_sdk/middleware_recursion_detection",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/middleware-recursion-detection",
+   "version": "3.193.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name uses underscores instead of hyphens and incorrect capitalization. The correct npm package name is @aws-sdk/middleware-recursion-detection. Version 3.193.0 exists and was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@AWS-SDK/MIDDLEWARE-SIGNING",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/middleware-signing",
+   "version": "3.193.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @AWS-SDK/MIDDLEWARE-SIGNING is a case-insensitive match for the npm package @aws-sdk/middleware-signing (E1). Version 3.193.0 exists and was published before the SBOM timestamp (E2). The exact version 3.193.0 is confirmed as a candidate when filtering by the declared version (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@aws_sdk/types",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@aws-sdk/types",
+   "version": "3.398.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component @aws_sdk/types exists in npm registry as @aws-sdk/types (E1). Version 3.398.0 was published before the SBOM timestamp of 2023-10-28 and is confirmed available (E2). The SBOM context shows this is an npm-based project with other AWS SDK crypto packages, confirming the npm ecosystem."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@LEXICAL/RICH-TEXT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@lexical/rich-text",
+   "version": "0.12.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name @LEXICAL/RICH-TEXT is a case-normalized form of the scoped npm package @lexical/rich-text. Registry lookup confirmed existence (E1). The latest version published before the SBOM timestamp 2023-10-28 is 0.12.2 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@mapbox/node_pre_gyp",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@mapbox/node-pre-gyp",
+   "version": "1.0.11",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name '@mapbox/node_pre_gyp' with underscores does not exist in npm registry (E1). The correct package name is '@mapbox/node-pre-gyp' with hyphens (E2). The most recent version published before the SBOM timestamp of 2023-10-28 is 1.0.11 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@my-scope/package-a",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "ecosystem '' unsupported/unknown",
+  "proposal": {
+   "ecosystem": null,
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The package @my-scope/package-a was not found in npm (E1, E2), maven with groupId:artifactId format (E3), or with the scoped name (E4). The component cannot be matched to any known registry entry. Submitting null for all fields as no valid package identity could be determined."
+  },
+  "steps": 6,
+  "tool_calls": 4
+ },
+ {
+  "component": "@my-scope/package-b",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "package-b",
+   "version": "2.3.4",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The scoped package @my-scope/package-b does not exist in npm (E1). The unscoped package 'package-b' exists in npm (E2) and version 2.3.4 is the latest version published before the SBOM timestamp (E3). The original name @my-scope/package-b appears to be incorrect as scoped packages with that scope do not exist in the public registry."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@npmcli/node_gyp",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@npmcli/node-gyp",
+   "version": "3.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name '@npmcli/node_gyp' uses underscore instead of hyphen. The correct npm registry name is '@npmcli/node-gyp' (E1). The declared range ^3.0.0 matches only version 3.0.0, which was published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@smithy/invalid_dependency",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1"
+   ],
+   "rationale": "The package @smithy/invalid_dependency does not exist in the npm registry (E1). This is an invalid component with no valid package identity. Submitting null for name and version as the component cannot be resolved."
+  },
+  "steps": 3,
+  "tool_calls": 1
+ },
+ {
+  "component": "@STDLIB/ASSERT-HAS-SYMBOL-SUPPORT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@stdlib/assert-has-symbol-support",
+   "version": "0.0.8",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @STDLIB/ASSERT-HAS-SYMBOL-SUPPORT is a case-normalized form of the npm package @stdlib/assert-has-symbol-support. The declared version 0.0.8 exists in the npm registry and was published before the SBOM timestamp. E1 confirms the package exists with version 0.0.8, and E2 confirms 0.0.8 was available before 2023-10-28."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

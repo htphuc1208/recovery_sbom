@@ -1,0 +1,236 @@
+[
+ {
+  "component": "@img/sharp_linux_arm64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "npm:@img/sharp_linux_arm64 does not exist in the registry",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp_linux_arm64",
+   "version": "0.34.5",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component name @img/sharp_linux_arm64 does not exist as a standalone npm package (E1, E2). However, it is clearly a platform-specific binary package from the @img scope, related to the sharp package. The version 0.34.5 matches the sharp package version (E3, E4). The @img scope is confirmed to exist with @img/colour package (E6). The sharp 0.34.5 package declares @img/colour as a dependency (E5), confirming the @img scope relationship. The component likely represents a platform-specific binary distribution of sharp for linux arm64, which would share the same version as the main sharp package."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@IMG/SHARP-LINUXMUSL-X64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-linuxmusl-x64",
+   "version": "0.34.5",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @IMG/SHARP-LINUXMUSL-X64 is a case-variant of the npm package @img/sharp-linuxmusl-x64 which exists in the npm registry (E1). Version 0.34.5 is confirmed to exist for this package (E2) and was published before the SBOM timestamp of 2026-11-06 (E3 shows it as an older version relative to 0.35.5). The declared version_field 0.34.5 matches this confirmed version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "decode_named_character_reference",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "decode-named-character-reference",
+   "version": "1.3.0",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The package name used underscores (decode_named_character_reference) but npm packages use hyphens. Found the correct package as decode-named-character-reference in npm registry (E3). Version 1.3.0 exists and was available before the SBOM timestamp (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "ENCODING-SNIFFER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "encoding-sniffer",
+   "version": "0.2.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'ENCODING-SNIFFER' with version 0.2.1 was found in the npm registry as 'encoding-sniffer'. Version 0.2.1 exists and was published before the SBOM timestamp of 2026-11-06. The package name in npm uses lowercase with hyphens (encoding-sniffer) which matches the declared name when normalized."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Immediate",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The package name 'Immediate' was not found in any of the three major package registries (npm, PyPI, Maven). E1 confirms it doesn't exist in npm, E2 confirms it doesn't exist in PyPI, and E3 confirms it doesn't exist in Maven. The SBOM's majority ecosystem is npm, so npm is used as the ecosystem. Since the true package identity cannot be determined, name and version are null."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "Inherits",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "inherits",
+   "version": "2.0.4",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component was declared as 'Inherits' which caused a registry lookup failure due to case sensitivity. The package 'inherits' exists in npm (E1). The only version published before the SBOM timestamp of 2026-11-06 is 2.0.4 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "mdast_util_to_markdown",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "mdast-util-to-markdown",
+   "version": "2.2.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'mdast_util_to_markdown' with underscores maps to the npm package 'mdast-util-to-markdown' (E1). The declared range ^2.1.0 is satisfied by versions 2.1.0 through 2.2.3 (E2). The newest version published before the SBOM timestamp 2026-11-06 is 2.2.3."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Picocolors",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "picocolors",
+   "version": "1.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Picocolors' exists in the npm registry as 'picocolors' (E1). The SBOM is from an npm-based project. The latest version published before the SBOM timestamp 2026-11-06 is 1.1.1 (E2). No declared range was provided, so the most recent available version is selected."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "whatwg_encoding",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "whatwg-encoding",
+   "version": "3.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM lists 'whatwg_encoding' with version 3.1.1 in an npm-majority project. The correct npm registry name uses a hyphen: 'whatwg-encoding'. Version 3.1.1 exists in the npm registry and was published before the SBOM timestamp (2026-11-06). The underscore-to-hyphen conversion is a common npm naming convention difference."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Xmlchars",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "xmlchars",
+   "version": "2.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Found npm package 'xmlchars' with version 2.2.0 matching the declared version. E1 confirms the package exists in npm registry with 2.2.0 as the latest version. E2 confirms version 2.2.0 was published before the SBOM timestamp (2026-11-06) with 1 prior version available."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@csstools/css_color_parser",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@csstools/css-color-parser",
+   "version": "4.2.7",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The declared name '@csstools/css_color_parser' uses underscores but the actual npm package uses hyphens: '@csstools/css-color-parser' (E2). The version 4.2.7 is the newest version satisfying the declared range '^4.2.0' and was published before the SBOM timestamp of 2026-11-06 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "w3c_xmlserializer",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "xmlserializer",
+   "version": "0.6.1",
+   "evidence": [
+    "E3",
+    "E4"
+   ],
+   "rationale": "The declared name 'w3c_xmlserializer' does not exist in npm (E1) or pypi (E2). The correct package name is 'xmlserializer' which exists in npm (E3). The latest version published before the SBOM timestamp 2026-11-06 is 0.6.1 (E4). The 'w3c_' prefix was likely an error in the SBOM declaration."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ }
+]

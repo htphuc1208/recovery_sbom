@@ -1,0 +1,384 @@
+[
+ {
+  "component": "undici",
+  "kind": "version",
+  "value": 49.39399119596657,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "undici",
+   "version": "8.12.3",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 8.12.3 matches the declared range exactly and has the highest prior probability (0.129) among versions published before the SBOM timestamp. Confirmed to exist in npm registry."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "SHELL-QUOTE",
+  "kind": "identity",
+  "value": 45.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "shell-quote",
+   "version": "1.12.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The npm package 'shell-quote' exists and satisfies the declared range ^1.10.0. Version 1.12.0 is the newest version published before the SBOM timestamp 2026-11-07."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "xmldom",
+  "kind": "version",
+  "value": 26.682293615035874,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@xmldom/xmldom",
+   "version": "0.9.12",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares version 0.9.12 for @xmldom/xmldom. Registry lookup (E1) confirms this package exists in npm and 0.9.12 is the latest version. Version listing (E2) confirms 0.9.12 was published before the SBOM timestamp and is the most probable version among candidates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@VUE/RUNTIME-DOM",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/runtime-dom",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name '@VUE/RUNTIME-DOM' is a malformed version of the npm package '@vue/runtime-dom'. Registry lookup confirmed the package exists (E1). The latest version published before the SBOM timestamp 2026-11-07 is 3.5.44 (E2). The package has valid dependencies confirming it is a real package (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "electron",
+  "kind": "version",
+  "value": 9.423756210007344,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "electron",
+   "version": "42.11.18",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 42.11.18 is the highest version in the 42.11.x series that satisfies the declared range ^42.11.0, was published before the SBOM timestamp (2026-11-07), and has the highest probability (0.305) among all candidates. The package exists in the npm registry (E1) and this version is confirmed available (E2)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "POSTCSS-SELECTOR-PARSER",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "postcss-selector-parser",
+   "version": "7.1.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name POSTCSS-SELECTOR-PARSER maps to the npm package postcss-selector-parser (E1). The declared range ^7.1.0 is satisfied by versions 7.1.0 through 7.1.7, all published before the SBOM timestamp. The most recent and highest-probability version is 7.1.6 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "BRACE-EXPANSION",
+  "kind": "version",
+  "value": 5.753750099806787,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "brace-expansion",
+   "version": "5.0.12",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared range is pinned to 5.0.12. The list_versions query confirms that 5.0.12 is the only version matching this spec and published before the SBOM timestamp. This is the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "HOSTED-GIT-INFO",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hosted-git-info",
+   "version": "10.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'HOSTED-GIT-INFO' matches the npm package 'hosted-git-info' (E1). The SBOM timestamp is 2026-11-07, and the latest version published before that date is 10.1.1 (E2). No declared range was provided, so the latest pre-timestamp version is selected."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "webpack-dev-server",
+  "kind": "version",
+  "value": 3.060466290229491,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "webpack-dev-server",
+   "version": "6.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM purl explicitly declares webpack-dev-server@6.0.0. Version 6.0.0 exists in the npm registry and was published before the SBOM timestamp (2026-11-07). It is also the highest probability candidate (0.581) in the current_candidates. Both E1 (list_versions) and E2 (registry_lookup) confirm this version is valid and available."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@vue/server-renderer",
+  "kind": "version",
+  "value": 2.0589016222513865,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/server-renderer",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "Version 3.5.44 is confirmed as a published npm version of @vue/server-renderer available before the SBOM timestamp. It matches the declared version_field and has the highest probability (0.287) among candidates."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "websocket-driver",
+  "kind": "version",
+  "value": 1.9859064083958662,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "websocket-driver",
+   "version": "0.7.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The purl declares version 0.7.5. Both 0.7.5 and 0.7.4 exist in npm and were published before the SBOM timestamp. Version 0.7.5 has the highest prior probability (0.726 from E2, 0.863 from current_candidates) and matches the declared purl version. It is the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "lodash",
+  "kind": "version",
+  "value": 1.3988861562029877,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "lodash",
+   "version": "4.18.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM declares lodash@4.18.1. Registry lookup (E1) confirms this version exists in npm. Version listing (E2) shows 4.18.1 was published before the SBOM timestamp and has the highest probability (0.839) among all candidates, making it the most likely exact version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@PECULIAR/ASN1-CMS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@peculiar/asn1-cms",
+   "version": "2.8.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @PECULIAR/ASN1-CMS is a case-mangled version of the npm package @peculiar/asn1-cms (confirmed by E1). Version 2.8.0 matches the declared version_field and was published before the SBOM timestamp of 2026-11-07 (confirmed by E2). The SBOM context is npm-based (root: lyswhut/lx-music-desktop), consistent with this package identity."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@TYPES/RANGE-PARSER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/range-parser",
+   "version": "1.2.7",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @TYPES/RANGE-PARSER was incorrectly formatted. The correct npm package is @types/range-parser (TypeScript types for range-parser). Version 1.2.7 was the latest version available before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@VUE/RUNTIME-CORE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/runtime-core",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @VUE/RUNTIME-CORE is a malformed version of @vue/runtime-core. Registry lookup confirmed @vue/runtime-core exists in npm (E1). The most recent version published before the SBOM timestamp 2026-11-07 is 3.5.44 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@WEBASSEMBLYJS/HELPER-WASM-BYTECODE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@webassemblyjs/helper-wasm-bytecode",
+   "version": "1.14.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM used an incorrectly uppercased name '@WEBASSEMBLYJS/HELPER-WASM-BYTECODE' which had no registry match. The correct npm package name is '@webassemblyjs/helper-wasm-bytecode' (E1). Among versions satisfying the declared range '^1.13.0' and published before the SBOM timestamp, 1.14.1 is the newest (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "AJV-KEYWORDS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ajv-keywords",
+   "version": "5.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'AJV-KEYWORDS' matches the npm package 'ajv-keywords' (case-insensitive). E1 confirms the package exists in npm registry. E2 confirms version 5.1.0 was published before the SBOM timestamp and is the exact version specified in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Del",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "del",
+   "version": "6.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Del' with declared range '^6.1.0' in an npm-based SBOM matches the npm package 'del'. Version 6.1.1 is the only version satisfying the ^6.1.0 range and published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "ELECTRON-DEBUG",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "electron-debug",
+   "version": "3.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'ELECTRON-DEBUG' maps to the npm package 'electron-debug' (E1). The declared range ^3.2.0 with a pre-2026-11-07 timestamp yields exactly one candidate: version 3.2.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ESLINT-MODULE-UTILS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eslint-module-utils",
+   "version": "2.14.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name 'ESLINT-MODULE-UTILS' maps to the npm package 'eslint-module-utils' (E1). The declared range '^2.14.0' with a pre-2026-11-07 constraint yields exactly one candidate: version 2.14.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

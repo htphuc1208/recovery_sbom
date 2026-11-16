@@ -1,0 +1,156 @@
+[
+ {
+  "component": "Hono",
+  "kind": "identity",
+  "value": 267.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hono",
+   "version": "4.12.26",
+   "evidence": [
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component name 'Hono' with no group and version 4.12.26 was not found as a direct match in any registry. However, the npm package 'hono' (E5) exists and has version 4.12.26 available, published before the SBOM timestamp of 2026-11-10 (E6). Given the SBOM's majority ecosystem is npm and all other components are npm packages, 'hono' is the correct registry name. The version 4.12.26 matches the declared version_field exactly."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "Ajv",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ajv",
+   "version": "8.18.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package 'Ajv' corresponds to the npm package 'ajv'. Registry lookup confirmed existence (E1), and version 8.18.0 was published before the SBOM timestamp and matches the declared version (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@typescript/typescript_openbsd_arm64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": false,
+  "reason": "name missing",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": null,
+   "version": null,
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @typescript/typescript_openbsd_arm64 does not exist in the npm registry (E1, E3). While the base 'typescript' package exists (E2), there is no @typescript scoped package with platform-specific variants like openbsd_arm64. The declared name cannot be matched to any real package, so both name and version are submitted as null."
+  },
+  "steps": 5,
+  "tool_calls": 3
+ },
+ {
+  "component": "foreground_child",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "foreground-child",
+   "version": "3.3.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The package 'foreground-child' exists in the npm registry (E1). Version 3.3.1 is a valid published version that satisfies the declared version and was available before the SBOM timestamp (E2). The SBOM context confirms this is an npm project."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ISTANBUL-LIB-REPORT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "istanbul-lib-report",
+   "version": "3.0.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'ISTANBUL-LIB-REPORT' corresponds to the npm package 'istanbul-lib-report'. Version 3.0.1 exists and was published before the SBOM timestamp of 2026-11-10."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "OBJECT-ASSIGN",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "object-assign",
+   "version": "4.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'OBJECT-ASSIGN' matches the npm package 'object-assign'. The latest version published before the SBOM timestamp of 2026-11-10 is 4.1.1."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "OBJECT-INSPECT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "object-inspect",
+   "version": "1.13.4",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM component 'OBJECT-INSPECT' with problem 'no registry match' was resolved by looking up the npm package 'object-inspect'. The latest version published before the SBOM timestamp of 2026-11-10 is 1.13.4 (E1, E2)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "PATH-SCURRY",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "path-scurry",
+   "version": "2.0.2",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'PATH-SCURRY' was normalized to lowercase 'path-scurry' which exists in the npm registry (E1). The declared range '^2.0.0' is satisfied by versions 2.0.0, 2.0.1, and 2.0.2, all published before the SBOM timestamp of 2026-11-10 (E2). The newest matching version is 2.0.2 (E2). Package requirements confirmed as valid npm package (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

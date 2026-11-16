@@ -1,0 +1,176 @@
+[
+ {
+  "component": "Picomatch",
+  "kind": "identity",
+  "value": 12.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "picomatch",
+   "version": "2.3.2",
+   "evidence": [
+    "E1",
+    "E3"
+   ],
+   "rationale": "The component name 'Picomatch' corresponds to the npm package 'picomatch' (E1). Version 2.3.2 was published before the SBOM timestamp and is explicitly listed as a candidate (E3). The SBOM majority ecosystem is npm, and other components in the sample are all npm packages, confirming the ecosystem."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@img/sharp_libvips_linux_ppc64",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-libvips-linux-ppc64",
+   "version": "1.2.4",
+   "evidence": [
+    "E4",
+    "E5"
+   ],
+   "rationale": "The original name '@img/sharp_libvips_linux_ppc64' had incorrect naming (underscore instead of hyphen, 'sharp_libvips' instead of 'sharp-libvips'). The correct registry name is '@img/sharp-libvips-linux-ppc64' (E4). Version 1.2.4 exists and was published before the SBOM timestamp of 2026-11-11 (E5), matching the declared version_field."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "@IMG/SHARP-LINUX-ARM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@img/sharp-linux-arm",
+   "version": "0.34.5",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @IMG/SHARP-LINUX-ARM is a case-insensitive match for the npm package @img/sharp-linux-arm (E1). Version 0.34.5 exists in the registry and was published before the SBOM timestamp of 2026-11-11 (E2). This is the exact version declared in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ELECTRON-TO-CHROMIUM",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "electron-to-chromium",
+   "version": "1.5.478",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'ELECTRON-TO-CHROMIUM' matches the npm package 'electron-to-chromium' (E1). The SBOM timestamp is 2026-11-11, and the newest version published before that date is 1.5.478 (E2). No declared range was provided, so the latest pre-timestamp version is the best estimate."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ES-ERRORS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "es-errors",
+   "version": "1.3.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'ES-ERRORS' was misidentified due to case sensitivity. The actual package in npm is 'es-errors' (lowercase). Version 1.3.0 is the only version published before the SBOM timestamp of 2026-11-11T13:55:28+08:00."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "FUNCTION-BIND",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "function-bind",
+   "version": "1.1.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'FUNCTION-BIND' with range '^1.1.0' in an npm SBOM corresponds to the npm package 'function-bind'. Version 1.1.2 is the only version satisfying ^1.1.0 and published before the SBOM timestamp."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "postcss_js",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "postcss-js",
+   "version": "4.1.0",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The SBOM listed 'postcss_js' which does not exist in npm (E1). The correct package name is 'postcss-js' (with hyphen), which exists in npm and has version 4.1.0 available (E2). Version 4.1.0 was published before the SBOM timestamp and matches the declared version (E3). No known vulnerabilities for this version (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "POSTCSS-NESTED",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "postcss-nested",
+   "version": "9.0.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'POSTCSS-NESTED' maps to the npm package 'postcss-nested' (E1). The latest version published before the SBOM timestamp of 2026-11-11 is 9.0.1 (E2). No known vulnerabilities found for this version (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "POSTCSS-VALUE-PARSER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "postcss-value-parser",
+   "version": "4.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name POSTCSS-VALUE-PARSER maps to the npm package postcss-value-parser (E1). Version 4.2.0 is available and was published before the SBOM timestamp (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ }
+]

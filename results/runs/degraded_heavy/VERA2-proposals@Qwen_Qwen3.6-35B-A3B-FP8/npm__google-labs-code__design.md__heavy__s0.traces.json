@@ -1,0 +1,283 @@
+[
+ {
+  "component": "glob_parent",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "glob-parent",
+   "version": "6.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'glob_parent' with underscores is a common npm naming variant; the correct registry name is 'glob-parent'. Version 6.0.2 exists in npm and was published before the SBOM timestamp of 2026-11-06."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "IS-DECIMAL",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-decimal",
+   "version": "2.0.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name 'IS-DECIMAL' with version '2.0.1' matches the npm package 'is-decimal' version 2.0.1, which exists in the registry and was published before the SBOM timestamp."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "TS-INTERFACE-CHECKER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ts-interface-checker",
+   "version": "1.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM component 'TS-INTERFACE-CHECKER' with no registry match corresponds to the npm package 'ts-interface-checker'. E1 confirms the package exists in npm registry. E2 shows the latest version published before the SBOM timestamp is 1.0.2."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "35 components (batch 1)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "34 verified, 1 rejected of 35 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "@alloc/quick-lru",
+     "version": "5.3.0",
+     "was": "5.2.0",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/gen-mapping",
+     "version": "0.3.13",
+     "was": "0.3.13",
+     "applied": true
+    },
+    {
+     "component": "@turbo/linux-64",
+     "version": "2.9.18",
+     "was": "2.9.18",
+     "applied": true
+    },
+    {
+     "component": "@turbo/windows-64",
+     "version": "2.9.18",
+     "was": "2.9.18",
+     "applied": true
+    },
+    {
+     "component": "@turbo/windows-arm64",
+     "version": "2.9.18",
+     "was": "2.9.18",
+     "applied": true
+    },
+    {
+     "component": "@types/estree",
+     "version": "1.0.5",
+     "was": "1.0.9",
+     "applied": true
+    },
+    {
+     "component": "citty",
+     "version": "0.1.6",
+     "was": "0.2.2",
+     "applied": false
+    },
+    {
+     "component": "debug",
+     "version": "4.3.7",
+     "was": "4.4.3",
+     "applied": false
+    },
+    {
+     "component": "fastq",
+     "version": "1.17.1",
+     "was": "1.20.3",
+     "applied": false
+    },
+    {
+     "component": "hasown",
+     "version": "2.0.4",
+     "was": "2.0.4",
+     "applied": true
+    },
+    {
+     "component": "mdast-util-mdx-expression",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "mdast-util-mdx-jsx",
+     "version": "3.1.3",
+     "was": "3.2.0",
+     "applied": false
+    },
+    {
+     "component": "micromark",
+     "version": "4.0.3",
+     "was": "4.0.2",
+     "applied": true
+    },
+    {
+     "component": "micromark-extension-mdx-expression",
+     "version": "3.0.1",
+     "was": "3.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-factory-destination",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-factory-mdx-expression",
+     "version": "2.0.3",
+     "was": "2.0.3",
+     "applied": true
+    },
+    {
+     "component": "micromark-factory-space",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-factory-title",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-util-character",
+     "version": "2.1.1",
+     "was": "2.1.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-util-combine-extensions",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-util-decode-numeric-character-reference",
+     "version": "2.0.2",
+     "was": "2.0.2",
+     "applied": true
+    },
+    {
+     "component": "micromark-util-encode",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-util-sanitize-uri",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "micromark-util-subtokenize",
+     "version": "2.1.0",
+     "was": "2.1.0",
+     "applied": true
+    },
+    {
+     "component": "pirates",
+     "version": "4.0.7",
+     "was": "4.0.7",
+     "applied": true
+    },
+    {
+     "component": "remark-mdx",
+     "version": "3.1.1",
+     "was": "3.1.1",
+     "applied": true
+    },
+    {
+     "component": "resolve",
+     "version": "1.22.14",
+     "was": "1.22.12",
+     "applied": false
+    },
+    {
+     "component": "stringify-entities",
+     "version": "4.0.4",
+     "was": "4.0.4",
+     "applied": true
+    },
+    {
+     "component": "tinyglobby",
+     "version": "0.2.17",
+     "was": "0.2.17",
+     "applied": true
+    },
+    {
+     "component": "picomatch",
+     "version": "4.0.7",
+     "was": "4.0.7",
+     "applied": true
+    },
+    {
+     "component": "undici-types",
+     "version": "7.30.1",
+     "was": "7.29.0",
+     "applied": true
+    },
+    {
+     "component": "unist-util-is",
+     "version": "6.0.1",
+     "was": "6.0.1",
+     "applied": true
+    },
+    {
+     "component": "unist-util-visit",
+     "version": "5.2.0",
+     "was": "5.1.0",
+     "applied": false
+    },
+    {
+     "component": "typescript",
+     "version": "5.9.3",
+     "was": "5.9.3",
+     "applied": true
+    }
+   ],
+   "rejected": [
+    {
+     "component": "postcss-js",
+     "version": "4.1.0",
+     "reason": "version 4.1.0 violates declared range 5.1.0"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

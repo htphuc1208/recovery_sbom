@@ -1,0 +1,139 @@
+[
+ {
+  "component": "plexus-utils",
+  "kind": "identity",
+  "value": 29.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.codehaus.plexus:plexus-utils",
+   "version": "3.6.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'plexus-utils' is a Maven package from the org.codehaus.plexus group. Registry lookup confirmed the existence of org.codehaus.plexus:plexus-utils with version 3.6.2 available. Version 3.6.2 is the exact version specified and is confirmed to exist in the Maven registry."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "plexus-sec-dispatcher",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.codehaus.plexus:plexus-sec-dispatcher",
+   "version": "2.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component plexus-sec-dispatcher exists in Maven under groupId org.codehaus.plexus. Version 2.0 is a valid published version and is consistent with the SBOM's other components (e.g., plexus-cipher@2.0). No timestamp constraint was provided, so version 2.0 is submitted as it matches the declared version_field."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "maven-resolver-impl",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.maven.resolver:maven-resolver-impl",
+   "version": "2.0.24",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'maven-resolver-impl' corresponds to Maven artifact 'org.apache.maven.resolver:maven-resolver-impl' which exists in the Maven registry (E1). Version 2.0.24 is a valid published version (E2) and matches the version used by other maven-resolver components in the SBOM (maven-resolver-connector-basic@2.0.24, maven-resolver-transport-apache@2.0.24, maven-resolver-spi@2.0.24). The dependencies of this version are consistent with the Maven Resolver project structure (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "maven-resolver-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.maven.resolver:maven-resolver-api",
+   "version": "2.0.24",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'maven-resolver-api' is a Maven package under the group org.apache.maven.resolver. Registry lookup confirmed the package exists as 'org.apache.maven.resolver:maven-resolver-api' (E1). Version 2.0.24 is available and matches the declared version in the SBOM (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "maven-resolver-util",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.maven.resolver:maven-resolver-util",
+   "version": "2.0.24",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'maven-resolver-util' maps to the Maven coordinate 'org.apache.maven.resolver:maven-resolver-util'. Version 2.0.24 is confirmed as a valid published version in the Maven registry (E1, E2). This matches the version_field in the SBOM and is consistent with other maven-resolver components in the SBOM (e.g., maven-resolver-connector-basic@2.0.24)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "aopalliance",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "aopalliance:aopalliance",
+   "version": "1.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original SBOM entry had name 'aopalliance' with no group, causing 'no registry match'. In Maven, the correct coordinates are 'aopalliance:aopalliance'. Registry lookup (E2) confirms this package exists with one version: 1.0. Version listing (E3) confirms 1.0 is the only available version. No vulnerabilities found (E4)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "failureaccess",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.google.guava:failureaccess",
+   "version": "1.0.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'failureaccess' with version 1.0.3 in a Maven SBOM corresponds to the Maven artifact com.google.guava:failureaccess. Registry lookup confirmed this package exists in Maven with version 1.0.3 available. No vulnerabilities found for this version."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

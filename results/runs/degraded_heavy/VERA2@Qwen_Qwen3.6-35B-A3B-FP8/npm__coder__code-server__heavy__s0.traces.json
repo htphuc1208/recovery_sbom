@@ -1,0 +1,233 @@
+[
+ {
+  "component": "CROSS-SPAWN",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "cross-spawn",
+   "version": "7.0.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'CROSS-SPAWN' maps to the npm package 'cross-spawn'. Registry lookup confirmed its existence (E1). The latest version published before the SBOM timestamp of 2026-11-11 is 7.0.6 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@types/express_serve_static_core",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/express-serve-static-core",
+   "version": "5.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name '@types/express_serve_static_core' (with underscore) does not exist in npm registry (E1). The correct package name is '@types/express-serve-static-core' (with hyphen), which exists and has version 5.1.1 available (E2, E3). Version 5.1.1 was published before the SBOM timestamp and matches the declared version_field."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "CROSS-ENV",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "cross-env",
+   "version": "10.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'CROSS-ENV' maps to the npm package 'cross-env'. The latest version published before the SBOM timestamp is 10.1.0."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "DEFINE-DATA-PROPERTY",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "define-data-property",
+   "version": "1.1.4",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The package name in the SBOM was incorrectly uppercased as 'DEFINE-DATA-PROPERTY'. The correct npm package name is 'define-data-property' (E4). Version 1.1.4 satisfies the declared range ^1.1.0 (E5) and is the newest such version published before the SBOM timestamp. No known vulnerabilities exist for this version (E6)."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "ES-SET-TOSTRINGTAG",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "es-set-tostringtag",
+   "version": "2.1.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original name 'ES-SET-TOSTRINGTAG' was not found in npm registry (E1). The correct npm package name is 'es-set-tostringtag' (E2), which has version 2.1.0 available (E3). This version matches the declared version_field and was published before the SBOM timestamp."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Hasown",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hasown",
+   "version": "2.0.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component 'Hasown' is a case-insensitive match for the npm package 'hasown'. Registry lookup (E1) confirms the package exists in npm and version 2.0.2 is available. Version listing (E2) confirms 2.0.2 was published before the SBOM timestamp of 2026-11-11. The declared version 2.0.2 matches an available version."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Inherits",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "inherits",
+   "version": "2.0.4",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The SBOM had 'Inherits' (capitalized) which doesn't exist in npm registry (E1). The correct package name is 'inherits' (lowercase) which exists in npm (E2). The latest version published before the SBOM timestamp is 2.0.4 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "mdast_util_to_string",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "mdast-util-to-string",
+   "version": "4.0.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'mdast_util_to_string' uses underscores instead of hyphens, which is a common npm naming convention issue. The correct package name is 'mdast-util-to-string' which exists in the npm registry. The latest version published before the SBOM timestamp of 2026-11-11 is 4.0.0."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "PAC-PROXY-AGENT",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "pac-proxy-agent",
+   "version": "7.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name PAC-PROXY-AGENT maps to the npm package 'pac-proxy-agent' (E1). The declared range ^7.2.0 with a pre-2026-11-11 timestamp yields exactly one candidate: 7.2.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "SAFE-PUSH-APPLY",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "safe-push-apply",
+   "version": "1.0.0",
+   "evidence": [
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "rationale": "The component 'SAFE-PUSH-APPLY' was incorrectly named. The actual package is 'safe-push-apply' in npm registry (E4). Version 1.0.0 satisfies the declared range ^1.0.0 (E5) and was published before the SBOM timestamp. No known vulnerabilities exist for this version (E6)."
+  },
+  "steps": 7,
+  "tool_calls": 6
+ },
+ {
+  "component": "SAFER-BUFFER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "safer-buffer",
+   "version": "2.1.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'SAFER-BUFFER' maps to the npm package 'safer-buffer'. Version 2.1.2 exists in the npm registry and was published before the SBOM timestamp of 2026-11-11."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "TS-API-UTILS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ts-api-utils",
+   "version": "2.5.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'TS-API-UTILS' maps to the npm package 'ts-api-utils'. The declared range '^2.5.0' allows versions >=2.5.0 and <3.0.0. Only version 2.5.0 satisfies this range and was published before the SBOM timestamp (2026-11-11). This is confirmed by list_versions (E2) and registry_lookup (E1, E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ }
+]

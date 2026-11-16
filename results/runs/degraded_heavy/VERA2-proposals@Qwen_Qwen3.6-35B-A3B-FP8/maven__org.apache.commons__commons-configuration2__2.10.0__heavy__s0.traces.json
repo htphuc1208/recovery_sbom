@@ -1,0 +1,130 @@
+[
+ {
+  "component": "snakeyaml",
+  "kind": "identity",
+  "value": 47.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.yaml:snakeyaml",
+   "version": "2.2",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM is Maven-based. The registry lookup confirmed org.yaml:snakeyaml exists in Maven. Version 2.2 was published before the SBOM timestamp and matches the declared version_field exactly."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "commons-beanutils",
+  "kind": "identity",
+  "value": 22.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "commons-beanutils:commons-beanutils",
+   "version": "1.9.4",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'commons-beanutils' with version 1.9.4 was not found in Maven registry using just the artifact name. The correct Maven coordinates are 'commons-beanutils:commons-beanutils' (E2). Version 1.9.4 exists in the registry and was published before the SBOM timestamp of 2024-03-06 (E3). This matches the declared version in the SBOM."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "jackson-annotations",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "com.fasterxml.jackson.core:jackson-annotations",
+   "version": "2.16.1",
+   "evidence": [
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "rationale": "The component 'jackson-annotations' with no group was misidentified as having no registry match. In the Maven ecosystem, Jackson annotations are published under 'com.fasterxml.jackson.core:jackson-annotations' (E1). The SBOM's root project uses jackson-databind@2.16.1 (E3), and jackson-databind's dependency management resolves jackson-annotations to 2.16.1 (E5). Version 2.16.1 was published before the SBOM timestamp (E2)."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ },
+ {
+  "component": "log4j-1.2-api",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.logging.log4j:log4j-1.2-api",
+   "version": "2.23.0",
+   "evidence": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "rationale": "The component name 'log4j-1.2-api' with version '2.23.0' corresponds to the Maven artifact org.apache.logging.log4j:log4j-1.2-api. Registry lookup confirmed this package exists (E2). Version 2.23.0 was published before the SBOM timestamp of 2024-03-06T14:02:05Z (E3, E4). This is consistent with the SBOM context showing other Log4j 2.x components (log4j-api@2.22.1, log4j-core@2.22.1) from the same group org.apache.logging.log4j."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "6 components (batch 1)",
+  "kind": "proposal",
+  "value": 1.8763090214369247,
+  "accepted": true,
+  "reason": "6 verified, 0 rejected of 6 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "org.apache.logging.log4j:log4j-core",
+     "version": "2.23.0",
+     "was": "2.22.1",
+     "applied": true
+    },
+    {
+     "component": "org.springframework:spring-core",
+     "version": "5.3.32",
+     "was": "5.3.32",
+     "applied": true
+    },
+    {
+     "component": "com.fasterxml.jackson.core:jackson-databind",
+     "version": "2.16.1",
+     "was": "2.16.1",
+     "applied": true
+    },
+    {
+     "component": "org.apache.commons:commons-lang3",
+     "version": "3.14.0",
+     "was": "3.14.0",
+     "applied": true
+    },
+    {
+     "component": "org.apache.hadoop:hadoop-hdfs-client",
+     "version": "3.3.6",
+     "was": "3.3.6",
+     "applied": true
+    },
+    {
+     "component": "org.apache.logging.log4j:log4j-api",
+     "version": "2.23.0",
+     "was": "2.22.1",
+     "applied": true
+    }
+   ],
+   "rejected": []
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

@@ -1,0 +1,1316 @@
+[
+ {
+  "component": "SHELL-QUOTE",
+  "kind": "identity",
+  "value": 45.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "shell-quote",
+   "version": "1.12.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The npm package 'shell-quote' exists and satisfies the declared range ^1.10.0. Version 1.12.0 is the newest version published before the SBOM timestamp 2026-11-07."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@VUE/RUNTIME-DOM",
+  "kind": "identity",
+  "value": 10.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/runtime-dom",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name '@VUE/RUNTIME-DOM' is a malformed version of the npm package '@vue/runtime-dom'. Registry lookup confirmed the package exists (E1). The latest version published before the SBOM timestamp 2026-11-07 is 3.5.44 (E2). The package has valid dependencies confirming it is a real package (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "POSTCSS-SELECTOR-PARSER",
+  "kind": "identity",
+  "value": 7.5,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "postcss-selector-parser",
+   "version": "7.1.6",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name POSTCSS-SELECTOR-PARSER maps to the npm package postcss-selector-parser (E1). The declared range ^7.1.0 is satisfied by versions 7.1.0 through 7.1.7, all published before the SBOM timestamp. The most recent and highest-probability version is 7.1.6 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "HOSTED-GIT-INFO",
+  "kind": "identity",
+  "value": 5.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "hosted-git-info",
+   "version": "10.1.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'HOSTED-GIT-INFO' matches the npm package 'hosted-git-info' (E1). The SBOM timestamp is 2026-11-07, and the latest version published before that date is 10.1.1 (E2). No declared range was provided, so the latest pre-timestamp version is selected."
+  },
+  "steps": 8,
+  "tool_calls": 6
+ },
+ {
+  "component": "@PECULIAR/ASN1-CMS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@peculiar/asn1-cms",
+   "version": "2.8.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @PECULIAR/ASN1-CMS is a case-mangled version of the npm package @peculiar/asn1-cms (confirmed by E1). Version 2.8.0 matches the declared version_field and was published before the SBOM timestamp of 2026-11-07 (confirmed by E2). The SBOM context is npm-based (root: lyswhut/lx-music-desktop), consistent with this package identity."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@TYPES/RANGE-PARSER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@types/range-parser",
+   "version": "1.2.7",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name @TYPES/RANGE-PARSER was incorrectly formatted. The correct npm package is @types/range-parser (TypeScript types for range-parser). Version 1.2.7 was the latest version available before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "@VUE/RUNTIME-CORE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@vue/runtime-core",
+   "version": "3.5.44",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name @VUE/RUNTIME-CORE is a malformed version of @vue/runtime-core. Registry lookup confirmed @vue/runtime-core exists in npm (E1). The most recent version published before the SBOM timestamp 2026-11-07 is 3.5.44 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "@WEBASSEMBLYJS/HELPER-WASM-BYTECODE",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "@webassemblyjs/helper-wasm-bytecode",
+   "version": "1.14.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The SBOM used an incorrectly uppercased name '@WEBASSEMBLYJS/HELPER-WASM-BYTECODE' which had no registry match. The correct npm package name is '@webassemblyjs/helper-wasm-bytecode' (E1). Among versions satisfying the declared range '^1.13.0' and published before the SBOM timestamp, 1.14.1 is the newest (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "AJV-KEYWORDS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "ajv-keywords",
+   "version": "5.1.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'AJV-KEYWORDS' matches the npm package 'ajv-keywords' (case-insensitive). E1 confirms the package exists in npm registry. E2 confirms version 5.1.0 was published before the SBOM timestamp and is the exact version specified in the SBOM."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "Del",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "del",
+   "version": "6.1.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'Del' with declared range '^6.1.0' in an npm-based SBOM matches the npm package 'del'. Version 6.1.1 is the only version satisfying the ^6.1.0 range and published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "ELECTRON-DEBUG",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "electron-debug",
+   "version": "3.2.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The name 'ELECTRON-DEBUG' maps to the npm package 'electron-debug' (E1). The declared range ^3.2.0 with a pre-2026-11-07 timestamp yields exactly one candidate: version 3.2.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ESLINT-MODULE-UTILS",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eslint-module-utils",
+   "version": "2.14.0",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The declared name 'ESLINT-MODULE-UTILS' maps to the npm package 'eslint-module-utils' (E1). The declared range '^2.14.0' with a pre-2026-11-07 constraint yields exactly one candidate: version 2.14.0 (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "ESLINT-PLUGIN-HTML",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eslint-plugin-html",
+   "version": "8.2.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name ESLINT-PLUGIN-HTML corresponds to the npm package eslint-plugin-html. Version 8.2.0 exists in the npm registry, was published before the SBOM timestamp (2026-11-07), and has no known vulnerabilities. The SBOM context confirms this is an npm-based project."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "Eventemitter3",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "eventemitter3",
+   "version": "4.0.7",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'Eventemitter3' corresponds to the npm package 'eventemitter3'. Registry lookup confirmed its existence (E1). Version 4.0.7 was published before the SBOM timestamp and matches the declared version (E2)."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "EXPONENTIAL-BACKOFF",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "exponential-backoff",
+   "version": "3.1.3",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'EXPONENTIAL-BACKOFF' was not found in npm registry (E1). However, the lowercase variant 'exponential-backoff' exists in npm and has version 3.1.3 available (E2, E3). This matches the version_field '3.1.3' in the SBOM. The package was published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "HTTP-DECEIVER",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "http-deceiver",
+   "version": "1.2.7",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'HTTP-DECEIVER' was a case/format mismatch. The correct npm package is 'http-deceiver' (lowercase with hyphen). The declared range ^1.2.0 is satisfied by version 1.2.7, which is the latest available version and was published before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "is_negative_zero",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "is-negative-zero",
+   "version": "2.0.3",
+   "evidence": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component name 'is_negative_zero' with underscores had no registry match. The correct npm package name is 'is-negative-zero' with hyphens (E1). Version 2.0.3 satisfies the declared range '^2.0.0' and was published before the SBOM timestamp (E2). This is the newest version matching the constraints (E2, E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "JSON-STABLE-STRINGIFY-WITHOUT-JSONIFY",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "json-stable-stringify-without-jsonify",
+   "version": "1.0.1",
+   "evidence": [
+    "E1",
+    "E2"
+   ],
+   "rationale": "The component name 'JSON-STABLE-STRINGIFY-WITHOUT-JSONIFY' is the uppercase normalized form of the npm package 'json-stable-stringify-without-jsonify'. The package exists in npm registry and version 1.0.1 is the only published version before the SBOM timestamp of 2026-11-07."
+  },
+  "steps": 3,
+  "tool_calls": 2
+ },
+ {
+  "component": "launch_editor",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "launch-editor",
+   "version": "2.14.2",
+   "evidence": [
+    "E1",
+    "E6"
+   ],
+   "rationale": "The component 'launch_editor' (with underscore) does not exist in npm (E1). The correct package name is 'launch-editor' (with hyphen), which exists in npm with 24 versions (E6). The declared range ^2.14.0 is satisfied by versions 2.14.0, 2.14.1, and 2.14.2. The latest version 2.14.2 is the most likely version at SBOM generation time (2026-11-07)."
+  },
+  "steps": 6,
+  "tool_calls": 6
+ },
+ {
+  "component": "music_metadata",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "npm",
+   "name": "music-metadata",
+   "version": "11.15.0",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The original SBOM listed 'music_metadata' (with underscore) which does not exist in npm registry (E1). The correct package name is 'music-metadata' (with hyphen), which exists in npm (E2). Version 11.15.0 was found and was published before the SBOM timestamp of 2026-11-07 (E3)."
+  },
+  "steps": 4,
+  "tool_calls": 3
+ },
+ {
+  "component": "60 components (batch 1)",
+  "kind": "proposal",
+  "value": 99.66836547959177,
+  "accepted": true,
+  "reason": "53 verified, 7 rejected of 60 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "undici",
+     "version": "8.12.3",
+     "was": "8.12.3",
+     "applied": true
+    },
+    {
+     "component": "@xmldom/xmldom",
+     "version": "0.9.12",
+     "was": "0.9.12",
+     "applied": true
+    },
+    {
+     "component": "electron",
+     "version": "42.11.18",
+     "was": "42.11.18",
+     "applied": true
+    },
+    {
+     "component": "brace-expansion",
+     "version": "5.0.12",
+     "was": "5.0.12",
+     "applied": true
+    },
+    {
+     "component": "webpack-dev-server",
+     "version": "5.2.5",
+     "was": "6.0.0",
+     "applied": false
+    },
+    {
+     "component": "@vue/server-renderer",
+     "version": "3.3.13",
+     "was": "3.3.13",
+     "applied": true
+    },
+    {
+     "component": "websocket-driver",
+     "version": "0.7.5",
+     "was": "0.7.5",
+     "applied": true
+    },
+    {
+     "component": "lodash",
+     "version": "4.17.21",
+     "was": "4.18.1",
+     "applied": false
+    },
+    {
+     "component": "@babel/code-frame",
+     "version": "7.29.7",
+     "was": "7.29.7",
+     "applied": true
+    },
+    {
+     "component": "jsonfile",
+     "version": "6.2.1",
+     "was": "6.2.1",
+     "applied": true
+    },
+    {
+     "component": "@electron/rebuild",
+     "version": "4.2.1",
+     "was": "4.2.0",
+     "applied": true
+    },
+    {
+     "component": "@eslint/eslintrc",
+     "version": "3.3.7",
+     "was": "3.3.7",
+     "applied": true
+    },
+    {
+     "component": "@eslint/js",
+     "version": "10.0.1",
+     "was": "10.0.1",
+     "applied": true
+    },
+    {
+     "component": "@jest/pattern",
+     "version": "30.5.0",
+     "was": "30.5.0",
+     "applied": true
+    },
+    {
+     "component": "@jest/types",
+     "version": "29.6.3",
+     "was": "29.6.3",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/resolve-uri",
+     "version": "3.1.2",
+     "was": "3.1.2",
+     "applied": true
+    },
+    {
+     "component": "@jridgewell/source-map",
+     "version": "0.3.11",
+     "was": "0.3.11",
+     "applied": true
+    },
+    {
+     "component": "@jsonjoy.com/buffers",
+     "version": "1.2.1",
+     "was": "17.67.0",
+     "applied": false
+    },
+    {
+     "component": "@jsonjoy.com/json-pack",
+     "version": "1.21.0",
+     "was": "17.67.0",
+     "applied": false
+    },
+    {
+     "component": "@jsonjoy.com/json-pointer",
+     "version": "17.67.0",
+     "was": "17.67.0",
+     "applied": true
+    },
+    {
+     "component": "@jsonjoy.com/util",
+     "version": "1.9.0",
+     "was": "17.67.0",
+     "applied": true
+    },
+    {
+     "component": "@leichtgewicht/ip-codec",
+     "version": "2.0.5",
+     "was": "2.0.5",
+     "applied": true
+    },
+    {
+     "component": "@peculiar/asn1-pfx",
+     "version": "2.8.0",
+     "was": "2.9.4",
+     "applied": true
+    },
+    {
+     "component": "@peculiar/asn1-pkcs8",
+     "version": "2.8.0",
+     "was": "2.9.4",
+     "applied": true
+    },
+    {
+     "component": "@peculiar/webcrypto",
+     "version": "1.7.1",
+     "was": "1.7.1",
+     "applied": true
+    },
+    {
+     "component": "@simonwep/pickr",
+     "version": "1.10.3",
+     "was": "1.10.2",
+     "applied": false
+    },
+    {
+     "component": "@sinclair/typebox",
+     "version": "0.27.12",
+     "was": "0.27.12",
+     "applied": true
+    },
+    {
+     "component": "@types/better-sqlite3",
+     "version": "7.6.13",
+     "was": "9.6.0",
+     "applied": false
+    },
+    {
+     "component": "@types/cacheable-request",
+     "version": "8.3.6",
+     "was": "8.3.6",
+     "applied": true
+    },
+    {
+     "component": "@types/eslint",
+     "version": "9.6.1",
+     "was": "9.6.1",
+     "applied": true
+    },
+    {
+     "component": "@types/http-cache-semantics",
+     "version": "4.2.0",
+     "was": "4.2.0",
+     "applied": true
+    },
+    {
+     "component": "@types/tunnel",
+     "version": "0.0.7",
+     "was": "0.0.7",
+     "applied": true
+    },
+    {
+     "component": "@ungap/structured-clone",
+     "version": "1.4.0",
+     "was": "1.4.0",
+     "applied": true
+    },
+    {
+     "component": "@vue/compiler-sfc",
+     "version": "3.3.13",
+     "was": "3.3.13",
+     "applied": true
+    },
+    {
+     "component": "@vue/reactivity",
+     "version": "3.3.13",
+     "was": "3.3.13",
+     "applied": true
+    },
+    {
+     "component": "@webassemblyjs/helper-api-error",
+     "version": "1.14.1",
+     "was": "1.14.1",
+     "applied": true
+    },
+    {
+     "component": "@webassemblyjs/wasm-opt",
+     "version": "1.14.1",
+     "was": "1.14.1",
+     "applied": true
+    },
+    {
+     "component": "aggregate-error",
+     "version": "5.1.0",
+     "was": "5.0.0",
+     "applied": true
+    },
+    {
+     "component": "ansi-regex",
+     "version": "6.5.0",
+     "was": "6.4.0",
+     "applied": true
+    },
+    {
+     "component": "ci-info",
+     "version": "4.4.0",
+     "was": "4.4.0",
+     "applied": true
+    },
+    {
+     "component": "array-buffer-byte-length",
+     "version": "1.0.2",
+     "was": "1.0.2",
+     "applied": true
+    },
+    {
+     "component": "asn1js",
+     "version": "3.0.10",
+     "was": "3.0.10",
+     "applied": true
+    },
+    {
+     "component": "strip-ansi",
+     "version": "7.2.0",
+     "was": "7.2.0",
+     "applied": true
+    },
+    {
+     "component": "better-sqlite3",
+     "version": "12.11.1",
+     "was": "13.0.3",
+     "applied": false
+    },
+    {
+     "component": "big.js",
+     "version": "7.0.1",
+     "was": "7.0.1",
+     "applied": true
+    },
+    {
+     "component": "content-type",
+     "version": "3.1.1",
+     "was": "3.1.1",
+     "applied": true
+    },
+    {
+     "component": "iconv-lite",
+     "version": "0.7.3",
+     "was": "0.7.3",
+     "applied": true
+    },
+    {
+     "component": "builtin-modules",
+     "version": "5.4.0",
+     "was": "5.4.0",
+     "applied": true
+    },
+    {
+     "component": "builtins",
+     "version": "6.1.0",
+     "was": "6.1.0",
+     "applied": true
+    },
+    {
+     "component": "bytestreamjs",
+     "version": "3.0.0",
+     "was": "2.0.1",
+     "applied": false
+    },
+    {
+     "component": "callsites",
+     "version": "4.2.0",
+     "was": "4.2.0",
+     "applied": true
+    },
+    {
+     "component": "chrome-trace-event",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "color-parse",
+     "version": "2.2.0",
+     "was": "2.1.2",
+     "applied": false
+    }
+   ],
+   "rejected": [
+    {
+     "component": "qs",
+     "version": "6.16.0",
+     "reason": "version 6.16.0 is outside the temporal candidate set"
+    },
+    {
+     "component": "@peculiar/asn1-rsa",
+     "version": "2.9.4",
+     "reason": "version 2.9.4 violates declared range 2.8.0"
+    },
+    {
+     "component": "@peculiar/x509",
+     "version": "1.14.3",
+     "reason": "version 1.14.3 violates declared range 2.1.0"
+    },
+    {
+     "component": "@types/send",
+     "version": "0.17.6",
+     "reason": "version 0.17.6 violates declared range 1.2.1"
+    },
+    {
+     "component": "caniuse-lite",
+     "version": "1.0.30001820",
+     "reason": "version 1.0.30001820 violates declared range 1.0.30001810"
+    },
+    {
+     "component": "clean-stack",
+     "version": "5.3.0",
+     "reason": "version 5.3.0 violates declared range 6.0.0"
+    },
+    {
+     "component": "cosmiconfig",
+     "version": "10.0.1",
+     "reason": "version 10.0.1 is outside the temporal candidate set"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ },
+ {
+  "component": "60 components (batch 2)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "55 verified, 5 rejected of 60 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "css-declaration-sorter",
+     "version": "7.4.0",
+     "was": "7.4.0",
+     "applied": true
+    },
+    {
+     "component": "css-loader",
+     "version": "7.1.5",
+     "was": "7.1.5",
+     "applied": true
+    },
+    {
+     "component": "css-tree",
+     "version": "2.3.1",
+     "was": "3.2.1",
+     "applied": false
+    },
+    {
+     "component": "csstype",
+     "version": "3.2.3",
+     "was": "3.2.3",
+     "applied": true
+    },
+    {
+     "component": "data-view-byte-offset",
+     "version": "1.0.1",
+     "was": "1.0.1",
+     "applied": true
+    },
+    {
+     "component": "default-browser",
+     "version": "5.5.1",
+     "was": "5.5.1",
+     "applied": true
+    },
+    {
+     "component": "electron-is-dev",
+     "version": "3.0.1",
+     "was": "3.0.1",
+     "applied": true
+    },
+    {
+     "component": "electron-to-chromium",
+     "version": "1.5.452",
+     "was": "1.5.452",
+     "applied": true
+    },
+    {
+     "component": "electron-updater",
+     "version": "6.8.12",
+     "was": "6.8.9",
+     "applied": true
+    },
+    {
+     "component": "encodeurl",
+     "version": "2.0.0",
+     "was": "2.0.0",
+     "applied": true
+    },
+    {
+     "component": "es-to-primitive",
+     "version": "1.3.4",
+     "was": "1.3.4",
+     "applied": true
+    },
+    {
+     "component": "eslint-plugin-n",
+     "version": "17.23.1",
+     "was": "18.3.0",
+     "applied": true
+    },
+    {
+     "component": "eslint-plugin-vue",
+     "version": "10.6.2",
+     "was": "10.11.1",
+     "applied": true
+    },
+    {
+     "component": "express",
+     "version": "4.22.3",
+     "was": "4.22.3",
+     "applied": true
+    },
+    {
+     "component": "fastq",
+     "version": "1.15.0",
+     "was": "1.20.3",
+     "applied": false
+    },
+    {
+     "component": "filelist",
+     "version": "1.0.6",
+     "was": "1.0.6",
+     "applied": true
+    },
+    {
+     "component": "filter-obj",
+     "version": "5.1.0",
+     "was": "6.1.0",
+     "applied": false
+    },
+    {
+     "component": "generator-function",
+     "version": "2.0.1",
+     "was": "2.0.1",
+     "applied": true
+    },
+    {
+     "component": "get-stream",
+     "version": "8.0.1",
+     "was": "9.0.1",
+     "applied": false
+    },
+    {
+     "component": "glob-to-regex.js",
+     "version": "1.3.1",
+     "was": "1.3.1",
+     "applied": true
+    },
+    {
+     "component": "globalthis",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "has-bigints",
+     "version": "1.1.0",
+     "was": "1.1.0",
+     "applied": true
+    },
+    {
+     "component": "http-cache-semantics",
+     "version": "4.3.0",
+     "was": "4.2.0",
+     "applied": true
+    },
+    {
+     "component": "http-parser-js",
+     "version": "0.5.10",
+     "was": "0.5.10",
+     "applied": true
+    },
+    {
+     "component": "iconv-lite",
+     "version": "0.6.3",
+     "was": "0.7.3",
+     "applied": false
+    },
+    {
+     "component": "is-arrayish",
+     "version": "0.3.4",
+     "was": "0.3.4",
+     "applied": true
+    },
+    {
+     "component": "is-builtin-module",
+     "version": "3.2.1",
+     "was": "5.0.0",
+     "applied": false
+    },
+    {
+     "component": "is-generator-function",
+     "version": "1.1.2",
+     "was": "1.1.2",
+     "applied": true
+    },
+    {
+     "component": "is-number-object",
+     "version": "1.0.7",
+     "was": "1.1.1",
+     "applied": false
+    },
+    {
+     "component": "is-path-cwd",
+     "version": "3.0.0",
+     "was": "4.0.1",
+     "applied": false
+    },
+    {
+     "component": "is-shared-array-buffer",
+     "version": "1.0.4",
+     "was": "1.0.4",
+     "applied": true
+    },
+    {
+     "component": "is-what",
+     "version": "5.0.2",
+     "was": "5.5.0",
+     "applied": false
+    },
+    {
+     "component": "jake",
+     "version": "10.8.7",
+     "was": "12.10.1",
+     "applied": false
+    },
+    {
+     "component": "jest-worker",
+     "version": "29.7.0",
+     "was": "30.5.1",
+     "applied": false
+    },
+    {
+     "component": "jschardet",
+     "version": "3.0.0",
+     "was": "3.1.4",
+     "applied": false
+    },
+    {
+     "component": "loader-utils",
+     "version": "3.2.1",
+     "was": "3.3.1",
+     "applied": false
+    },
+    {
+     "component": "long",
+     "version": "5.3.2",
+     "was": "5.3.2",
+     "applied": true
+    },
+    {
+     "component": "make-dir",
+     "version": "4.0.0",
+     "was": "5.1.0",
+     "applied": false
+    },
+    {
+     "component": "minizlib",
+     "version": "2.1.2",
+     "was": "3.1.0",
+     "applied": false
+    },
+    {
+     "component": "nanoid",
+     "version": "3.3.20",
+     "was": "3.3.20",
+     "applied": true
+    },
+    {
+     "component": "node-exports-info",
+     "version": "1.6.2",
+     "was": "1.6.2",
+     "applied": true
+    },
+    {
+     "component": "node-id3",
+     "version": "0.2.9",
+     "was": "0.2.9",
+     "applied": true
+    },
+    {
+     "component": "object.assign",
+     "version": "4.1.4",
+     "was": "4.1.7",
+     "applied": false
+    },
+    {
+     "component": "on-finished",
+     "version": "2.4.1",
+     "was": "2.4.1",
+     "applied": true
+    },
+    {
+     "component": "p-limit",
+     "version": "6.1.0",
+     "was": "7.3.3",
+     "applied": false
+    },
+    {
+     "component": "p-map",
+     "version": "7.0.3",
+     "was": "7.1.1",
+     "applied": true
+    },
+    {
+     "component": "postcss-discard-comments",
+     "version": "7.0.5",
+     "was": "9.0.8",
+     "applied": true
+    },
+    {
+     "component": "postcss-discard-duplicates",
+     "version": "7.0.4",
+     "was": "7.0.4",
+     "applied": true
+    },
+    {
+     "component": "postcss-discard-overridden",
+     "version": "7.0.1",
+     "was": "9.0.6",
+     "applied": true
+    },
+    {
+     "component": "postcss-loader",
+     "version": "7.3.3",
+     "was": "8.2.1",
+     "applied": false
+    },
+    {
+     "component": "postcss-minify-font-values",
+     "version": "7.0.1",
+     "was": "9.0.9",
+     "applied": true
+    },
+    {
+     "component": "postcss-minify-params",
+     "version": "7.0.5",
+     "was": "9.1.0",
+     "applied": true
+    },
+    {
+     "component": "postcss-modules-local-by-default",
+     "version": "4.2.0",
+     "was": "4.2.0",
+     "applied": true
+    },
+    {
+     "component": "postcss-modules-scope",
+     "version": "3.2.1",
+     "was": "3.2.1",
+     "applied": true
+    },
+    {
+     "component": "postcss-normalize-positions",
+     "version": "7.0.1",
+     "was": "9.0.8",
+     "applied": true
+    }
+   ],
+   "rejected": [
+    {
+     "component": "css-select",
+     "version": "5.1.0",
+     "reason": "version 5.1.0 violates declared range 7.0.0"
+    },
+    {
+     "component": "electron-devtools-installer",
+     "version": "4.0.0",
+     "reason": "version 4.0.0 violates declared range ^0.0.0"
+    },
+    {
+     "component": "finalhandler",
+     "version": "1.3.1",
+     "reason": "version 1.3.1 violates declared range 2.1.1"
+    },
+    {
+     "component": "http-proxy-agent",
+     "version": "7.0.0",
+     "reason": "version 7.0.0 violates declared range 9.1.0"
+    },
+    {
+     "component": "node-gyp",
+     "version": "12.2.0",
+     "reason": "version 12.2.0 violates declared range 13.1.0"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ },
+ {
+  "component": "31 components (batch 3)",
+  "kind": "proposal",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "27 verified, 3 rejected of 30 proposals",
+  "proposal": {
+   "accepted": [
+    {
+     "component": "postcss-normalize-unicode",
+     "version": "7.0.9",
+     "was": "7.0.9",
+     "applied": true
+    },
+    {
+     "component": "postcss-unique-selectors",
+     "version": "7.0.7",
+     "was": "7.0.7",
+     "applied": true
+    },
+    {
+     "component": "posthtml-parser",
+     "version": "0.13.0",
+     "was": "0.12.1",
+     "applied": false
+    },
+    {
+     "component": "loader-utils",
+     "version": "3.3.1",
+     "was": "3.3.1",
+     "applied": true
+    },
+    {
+     "component": "needle",
+     "version": "3.5.0",
+     "was": "3.5.0",
+     "applied": true
+    },
+    {
+     "component": "pug-error",
+     "version": "2.1.0",
+     "was": "2.1.0",
+     "applied": true
+    },
+    {
+     "component": "pvutils",
+     "version": "1.2.0",
+     "was": "1.2.0",
+     "applied": true
+    },
+    {
+     "component": "regexp.prototype.flags",
+     "version": "1.5.4",
+     "was": "1.5.4",
+     "applied": true
+    },
+    {
+     "component": "glob",
+     "version": "13.0.6",
+     "was": "13.0.6",
+     "applied": true
+    },
+    {
+     "component": "roarr",
+     "version": "7.21.7",
+     "was": "7.21.7",
+     "applied": true
+    },
+    {
+     "component": "side-channel-list",
+     "version": "1.0.1",
+     "was": "1.0.1",
+     "applied": true
+    },
+    {
+     "component": "sortablejs",
+     "version": "1.15.7",
+     "was": "1.15.7",
+     "applied": true
+    },
+    {
+     "component": "source-map",
+     "version": "0.8.0",
+     "was": "0.8.0",
+     "applied": true
+    },
+    {
+     "component": "string.prototype.trim",
+     "version": "1.2.11",
+     "was": "1.2.11",
+     "applied": true
+    },
+    {
+     "component": "svgo-loader",
+     "version": "5.0.0",
+     "was": "5.0.0",
+     "applied": true
+    },
+    {
+     "component": "terser-webpack-plugin",
+     "version": "5.6.1",
+     "was": "5.6.1",
+     "applied": true
+    },
+    {
+     "component": "thingies",
+     "version": "2.6.1",
+     "was": "2.6.1",
+     "applied": true
+    },
+    {
+     "component": "tinyglobby",
+     "version": "0.2.17",
+     "was": "0.2.17",
+     "applied": true
+    },
+    {
+     "component": "source-map",
+     "version": "0.7.6",
+     "was": "0.7.6",
+     "applied": true
+    },
+    {
+     "component": "typed-array-byte-offset",
+     "version": "1.0.5",
+     "was": "1.0.5",
+     "applied": true
+    },
+    {
+     "component": "typescript",
+     "version": "5.9.3",
+     "was": "7.0.2",
+     "applied": false
+    },
+    {
+     "component": "update-browserslist-db",
+     "version": "1.3.4",
+     "was": "1.3.4",
+     "applied": true
+    },
+    {
+     "component": "watchpack",
+     "version": "2.6.3",
+     "was": "2.5.2",
+     "applied": true
+    },
+    {
+     "component": "webpack-sources",
+     "version": "3.7.0",
+     "was": "3.6.0",
+     "applied": true
+    },
+    {
+     "component": "which-builtin-type",
+     "version": "1.2.1",
+     "was": "1.2.1",
+     "applied": true
+    },
+    {
+     "component": "which-typed-array",
+     "version": "1.1.24",
+     "was": "1.1.24",
+     "applied": true
+    },
+    {
+     "component": "win-guid",
+     "version": "0.2.1",
+     "was": "0.2.1",
+     "applied": true
+    }
+   ],
+   "rejected": [
+    {
+     "component": "send",
+     "version": "0.19.2",
+     "reason": "version 0.19.2 violates declared range 1.2.1"
+    },
+    {
+     "component": "serve-static",
+     "version": "1.16.3",
+     "reason": "version 1.16.3 violates declared range 2.2.1"
+    },
+    {
+     "component": "strtok3",
+     "version": "10.7.0",
+     "reason": "version 10.7.0 violates declared range 10.3.5"
+    }
+   ]
+  },
+  "steps": 1,
+  "tool_calls": 0
+ }
+]

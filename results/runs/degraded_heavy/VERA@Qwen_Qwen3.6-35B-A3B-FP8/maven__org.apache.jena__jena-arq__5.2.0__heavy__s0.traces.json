@@ -1,0 +1,41 @@
+[
+ {
+  "component": "libthrift",
+  "kind": "identity",
+  "value": 50.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "org.apache.thrift:libthrift",
+   "version": "0.21.0",
+   "evidence": [
+    "E1",
+    "E2",
+    "E4"
+   ],
+   "rationale": "The component 'libthrift' with no group in a Maven SBOM rooted at org.apache.jena:jena-arq:5.2.0 is resolved to org.apache.thrift:libthrift. The Maven dependency management in the Jena parent chain declares version 0.21.0 for this dependency (E4). The package exists in Maven Central (E1) and 0.21.0 is a valid published version (E3)."
+  },
+  "steps": 5,
+  "tool_calls": 4
+ },
+ {
+  "component": "jakarta.json",
+  "kind": "identity",
+  "value": 0.0,
+  "accepted": true,
+  "reason": "ok",
+  "proposal": {
+   "ecosystem": "maven",
+   "name": "jakarta.json:jakarta.json-api",
+   "version": "2.0.1",
+   "evidence": [
+    "E2",
+    "E3"
+   ],
+   "rationale": "The component 'jakarta.json' with null group was not found in Maven registry (E1). The correct Maven coordinates are jakarta.json:jakarta.json-api which exists in the registry (E2). Version 2.0.1 is available and matches the version_field in the SBOM (E3). No vulnerabilities found for this version (E4)."
+  },
+  "steps": 6,
+  "tool_calls": 5
+ }
+]

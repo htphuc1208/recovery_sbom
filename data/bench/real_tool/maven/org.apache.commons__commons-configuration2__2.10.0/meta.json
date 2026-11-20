@@ -1,0 +1,9 @@
+{
+ "sample": "org.apache.commons__commons-configuration2__2.10.0",
+ "truth": "data/bench/A/maven/org.apache.commons__commons-configuration2__2.10.0/truth.json",
+ "input": "released pom.xml from Maven Central (only that file)",
+ "syft": "anchore/syft:v1.18.1",
+ "default": "docker run --rm --network none -v <dir>:/in:ro anchore/syft:v1.18.1 dir:/in -o cyclonedx-json -q",
+ "full": "docker run --rm -e SYFT_JAVA_USE_NETWORK=true -e SYFT_JAVA_RESOLVE_TRANSITIVE_DEPENDENCIES=true -v <dir>:/in:ro anchore/syft:v1.18.1 dir:/in -o cyclonedx-json -q",
+ "generated": "2026-11-20"
+}

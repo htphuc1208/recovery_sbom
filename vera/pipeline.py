@@ -50,6 +50,11 @@ class VeraConfig:
     use_llm_proposals: bool = False  # batched LLM version proposals, accepted only if verified
     agent_version_tasks: bool = False  # v1's per-component ReAct version tasks (costly, no measured gain)
     use_root_timestamp: bool = True  # SBOM without timestamp: use the release date of its root artifact
+    # Real generators write placeholder versions instead of leaving the field empty (Syft: "UNKNOWN" for a Maven
+    # dependency whose version is managed elsewhere; SPDX tools: "NOASSERTION"). Off by default so that every reported
+    # run stays reproducible (set B inputs inherit Syft's "UNKNOWN" from the container ground truth). Added after the
+    # real-tool check on 25 Maven SBOMs produced by Syft v1.18.1 (data/bench/real_tool) - not part of the frozen v2.
+    normalize_placeholders: bool = False
     strict_matcher: bool = True      # False = v1's vulnerability matcher inside VUG / agent tools (see vuln.vulns_for)
     lock_model: str | None = None    # shared | population      (None -> default tuned on the dev split)
     eps: float | None = None         # robustness of the 'shared' lock-time likelihood
@@ -243,12 +248,24 @@ def _distro_hint(s: SBOM) -> dict:
 
 
 # ------------------------------------------------------------------ main
+PLACEHOLDER_VERSIONS = {"UNKNOWN", "NOASSERTION", "NONE"}
+
+
 def repair(sbom: SBOM, cfg: VeraConfig | None = None, artifact: dict | None = None) -> RepairReport:
     cfg = cfg or VeraConfig()
     t0 = time.time()
     s = sbom.copy()
     rep = RepairReport(s)
     ts = s.metadata.get("timestamp")
+    if cfg.normalize_placeholders:
+        n_ph = 0
+        for c in s.components:
+            if isinstance(c.version, str) and c.version.strip().upper() in PLACEHOLDER_VERSIONS:
+                c.version = None
+                if c.purl and "@" in c.purl and c.purl.rsplit("@", 1)[1].split("?")[0].upper() in PLACEHOLDER_VERSIONS:
+                    c.purl = c.purl.rsplit("@", 1)[0]
+                n_ph += 1
+        rep.log.append(f"placeholder versions (UNKNOWN / NOASSERTION) treated as missing: {n_ph} components")
     diag = quality.diagnose(s)
     rep.log.append(f"diagnosed {sum(diag['counts'].values())} component defects, sbom-level: {[d.kind for d in diag['sbom_defects']]}")
     if cfg.use_root_timestamp and not _parse_ts(ts):

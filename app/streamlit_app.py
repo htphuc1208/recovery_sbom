@@ -29,12 +29,21 @@ def demo_samples():
     for d in sorted((BENCH / "B").iterdir()) if (BENCH / "B").exists() else []:
         if (d / "truth.json").exists():
             out[f"[container] {d.name} (suy giảm mức medium)"] = ("B", str(d))
+    rt = BENCH / "real_tool" / "maven"
+    for d in sorted(rt.iterdir()) if rt.exists() else []:
+        if (d / "meta.json").exists():
+            out[f"[Syft thật · maven] {d.name}"] = ("R", str(d))
     return out
 
 
 @st.cache_resource(show_spinner=False)
 def load_demo(kind, path, level=None):
-    """level None: natural bad SBOM (manifest-only, set A); otherwise the ground truth degraded at that level."""
+    """level None: natural bad SBOM (manifest-only, set A); otherwise the ground truth degraded at that level.
+    kind 'R': SBOM produced by the real Syft v1.18.1 on the released pom.xml; level = Syft configuration (default | full)."""
+    if kind == "R":
+        name = Path(path).name
+        return (sbom_io.load(Path(path) / f"syft-{level}.cdx.json"),
+                sbom_io.load(BENCH / "A" / "maven" / name / "truth.json"))
     truth = sbom_io.load(Path(path) / "truth.json")
     if kind == "A" and not level:
         bad = sbom_io.load(Path(path) / "bad_manifest.json")
@@ -57,6 +66,7 @@ st.sidebar.caption("Vulnerability-aware Evidence-grounded Repair Agent")
 src = st.sidebar.radio("Nguồn SBOM", ["Mẫu demo (dữ liệu thật)", "Tải lên file"])
 bad = truth = None
 bad_key = None   # stable identity of the current input across Streamlit reruns
+is_real_tool = False
 if src.startswith("Mẫu"):
     ds = demo_samples()
     if ds:
@@ -67,8 +77,22 @@ if src.startswith("Mẫu"):
                      "Suy giảm nặng (mất version / PURL / 30% component)": "heavy",
                      "Suy giảm trung bình": "medium"}
             level = kinds[st.sidebar.radio("Dạng lỗi của SBOM đầu vào", list(kinds))]
+        declare_root = False
+        if ds[key][0] == "R":
+            is_real_tool = True
+            cfgs = {"Mặc định (tắt mạng)": "default", "Đầy đủ (mạng + phụ thuộc gián tiếp)": "full"}
+            level = cfgs[st.sidebar.radio("Cấu hình Syft v1.18.1", list(cfgs))]
+            declare_root = st.sidebar.checkbox(
+                "Khai báo artifact gốc", value=False,
+                help="Syft ghi gốc là thư mục quét ('/in') và timestamp là giờ chạy Syft. Người quét thường biết mình đang quét "
+                     "artifact nào: bật để đặt gốc = groupId:artifactId:version và để VERA dùng ngày phát hành của artifact.")
         bad, truth = load_demo(*ds[key], level)
-        bad_key = f"demo:{key}:{level}"
+        if declare_root:
+            ref = sbom_io.load(BENCH / "A" / "maven" / Path(ds[key][1]).name / "bad_manifest.json")
+            bad = bad.copy()
+            bad.root = ref.root
+            bad.metadata["timestamp"] = None
+        bad_key = f"demo:{key}:{level}:{declare_root}"
 else:
     up = st.sidebar.file_uploader("SBOM (CycloneDX / SPDX JSON)", type=["json"])
     if up:
@@ -88,6 +112,9 @@ is_v2 = st.sidebar.radio("Phiên bản thuật toán", ["VERA v2", "VERA v1"], h
 use_llm = st.sidebar.toggle("Dùng LLM agent", value=True)
 model = st.sidebar.selectbox("Model", config.AGENT_MODELS, index=2, disabled=not use_llm)
 budget = st.sidebar.slider("Ngân sách agent (task/SBOM)", 0, 40, 10)
+use_ph = st.sidebar.checkbox("Coi version 'UNKNOWN' / 'NOASSERTION' là thiếu", value=is_real_tool,
+                             help="Công cụ thật ghi placeholder thay vì để trống (Syft: 'UNKNOWN'). Tuỳ chọn mới, "
+                                  "không thuộc các run đã báo cáo.")
 with st.sidebar.expander("Ablation"):
     use_temporal = st.checkbox("Temporal resolver model", True)
     use_anchor = st.checkbox("Temporal anchoring", True)
@@ -104,6 +131,10 @@ with st.sidebar.expander("Ablation"):
     use_prop = st.checkbox("LLM đề xuất version có kiểm chứng (v2, tuỳ chọn)", D2.use_llm_proposals, disabled=not is_v2)
 
 st.title("Khôi phục SBOM lỗi & tác động tới đánh giá lỗ hổng")
+if is_real_tool:
+    st.info("Đầu vào là SBOM do **Syft v1.18.1 thật** sinh ra khi quét `pom.xml` đã phát hành trên Maven Central "
+            "(không build, không có lockfile), giữ nguyên không chỉnh sửa. Đáp án: SBOM CycloneDX do chính dự án công bố "
+            "khi build. Lệnh chạy Syft: `data/bench/real_tool/maven/<mẫu>/meta.json`.")
 if bad is None:
     st.info("Chọn một mẫu demo hoặc tải lên SBOM ở thanh bên.")
     tab_res = st.tabs(["📊 Kết quả thí nghiệm"])[0]
@@ -127,7 +158,8 @@ else:
     if run_clicked or st.session_state.get("rep_key") == bad_key:
         if run_clicked or "rep" not in st.session_state:
             common = dict(model=model, use_llm=use_llm, budget=budget, use_temporal=use_temporal, use_anchor=use_anchor,
-                          use_coconstraints=use_co, use_graph=use_graph, use_vug=use_vug, use_verifier=use_ver)
+                          use_coconstraints=use_co, use_graph=use_graph, use_vug=use_vug, use_verifier=use_ver,
+                          normalize_placeholders=use_ph)
             cfg = VeraConfig(**common, use_locktime=use_lock, use_siblings=use_sib, use_dedupe=use_dedupe,
                              use_closure=use_closure, use_llm_proposals=use_prop) if is_v2 else VeraConfig.v1(**common)
             with st.spinner("Đang khôi phục (tra registry, deps.dev, OSV, LLM agent)..."):

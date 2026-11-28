@@ -1,10 +1,9 @@
 # Kịch bản thuyết trình — VERA: Khôi phục SBOM lỗi
 
-> Bản **v2** — khớp với [`slide_bao_ve_VERA.pptx`](slide_bao_ve_VERA.pptx) (30 slide: 25 slide chính + 5 phụ lục) và [`thuyet_trinh_outline.md`](thuyet_trinh_outline.md).
+> Khớp với [`slide_bao_ve_VERA.pptx`](slide_bao_ve_VERA.pptx) (30 slide: 25 slide chính + 5 phụ lục) và [`thuyet_trinh_outline.md`](thuyet_trinh_outline.md).
 > Mọi số liệu là **kết quả trên tập test** (78 SBOM), đã chấm lại bằng matcher đã sửa; nguồn ở chân mỗi slide.
 > Ký hiệu: **[▶]** = bấm sang slide/hiệu ứng tiếp · *[chỉ vào …]* = hành động trên màn hình · **in đậm** = nhấn giọng · “/” = ngắt nhẹ.
 > Thời lượng phần nói ≈ 21 phút, demo ≈ 4–5 phút. Bản rút gọn ≈ 15 phút: xem “Ghi chú” ở cuối.
-> Bản kịch bản cũ (số liệu v1, 23 slide) được lưu ở `docs/_v1_backup/kich_ban_thuyet_trinh.v1.md`.
 
 ## Con số để thuộc
 
@@ -22,7 +21,7 @@
 | Container mất distro (n = 24) | 0,48 → **0,65** (p = 0,005) · postgres 0 → 36/44 · verifier bác 3/10 |
 | Ablation | bỏ ② 0,60 → **0,41** · bỏ ① 0,50 (Brier 0,25 → 0,56) · bỏ neo 0,61 (precision 0,74 → 0,67) |
 | VUG | F1 ≈ 0,665 với **5,5** lần gọi AI so với **12** của thứ tự thường |
-| v2 (suy giảm nặng) | recall 0,60 → **0,72** · F1 hold-out 0,64 → **0,70** (p = 0,007) · có AI 0,67 → **0,71** |
+| Bản cải tiến (suy giảm nặng) | recall 0,60 → **0,72** · F1 hold-out 0,64 → **0,70** (p = 0,007) · có AI 0,67 → **0,71** |
 | Tự kiểm tra | osv-scanner khớp **1.052/1.052** · đề xuất version của AI: 95% qua verifier, chỉ **47%** đúng |
 
 ---
@@ -197,7 +196,7 @@ Cuối cùng là bước quan trọng nhất: **kiểm chứng.** Mọi đề xu
 
 Như vậy, dù AI có bịa, thì những thông tin bịa đó **không bao giờ lọt vào SBOM** đầu ra.
 
-Một lưu ý: ở bản v2, em còn **bỏ hẳn việc để AI đoán version**, chỉ giao cho AI các việc định danh. Lý do em sẽ nói ở phần tự kiểm tra.
+Một lưu ý: ở bản cải tiến, em còn **bỏ hẳn việc để AI đoán version**, chỉ giao cho AI các việc định danh. Lý do em sẽ nói ở phần tự kiểm tra.
 
 **[▶]**
 
@@ -317,15 +316,15 @@ Tức là: **cùng một kết quả, nhưng chưa tới một nửa chi phí.**
 
 ---
 
-## Slide 19 — Bản v2: tìm lại thư viện bị xoá, đầy đủ hơn trên SBOM hỏng nặng  *(≈ 85 giây)*
+## Slide 19 — Cải tiến: tìm lại thư viện bị xoá, đầy đủ hơn trên SBOM hỏng nặng  *(≈ 85 giây)*
 
-Sau khi hoàn thành v1, em phân tích lỗi và thấy một điểm yếu: khi SBOM bị **xoá hẳn** một số thư viện, v1 không tìm lại được — nó chỉ mở rộng từ những gì đã có. Vì vậy em làm **bản v2** với hai ý.
+Sau khi hoàn thành phiên bản đầu, em phân tích lỗi và thấy một điểm yếu: khi SBOM bị **xoá hẳn** một số thư viện, phiên bản đầu không tìm lại được — nó chỉ mở rộng từ những gì đã có. Vì vậy em làm **bản cải tiến** với hai ý.
 
 *[chỉ dòng “Cách làm”]* Ý thứ nhất là **closure — tính đóng của đồ thị phụ thuộc**: nếu thư viện A có mặt, thì mọi thứ A yêu cầu cũng phải có mặt; em thêm các thư viện còn thiếu rồi lặp lại cho đến khi không còn gì để thêm. Ý thứ hai là **release-train**: các thư viện cùng họ — ví dụ `@babel/*` — thường được phát hành cùng version, nên khi đoán version, em ưu tiên *mềm* những version trùng với “anh em” của nó.
 
-*[chỉ ba số lớn]* Kết quả trên SBOM **suy giảm nặng**: tỉ lệ lỗ hổng tìm lại tăng từ **0,60 lên 0,72**. F1 tăng từ 0,63 lên 0,65 trên tập test; từ 0,64 lên **0,70** trên 24 repo hold-out với p bằng 0,007; và từ 0,67 lên **0,71** khi có AI, trên 48 mẫu. Với 0,71, v2 vượt xa LLM hỏi thẳng là 0,49. Đáng chú ý là v2 **không cần AI** vẫn ngang v1 có AI, tức closure thay được khoảng 33 lần gọi AI mỗi SBOM.
+*[chỉ ba số lớn]* Kết quả trên SBOM **suy giảm nặng**: tỉ lệ lỗ hổng tìm lại tăng từ **0,60 lên 0,72**. F1 tăng từ 0,63 lên 0,65 trên tập test; từ 0,64 lên **0,70** trên 24 repo hold-out với p bằng 0,007; và từ 0,67 lên **0,71** khi có AI, trên 48 mẫu. Với 0,71, bản cải tiến vượt xa LLM hỏi thẳng là 0,49. Đáng chú ý là bản cải tiến **không cần AI** vẫn ngang bản đầu có AI, tức closure thay được khoảng 33 lần gọi AI mỗi SBOM.
 
-*[chỉ dòng “Giới hạn”]* Nhưng em xin nói thẳng ba giới hạn. **Một**, trên SBOM lỗi tự nhiên, v2 **không đổi** — vẫn 0,60. **Hai**, mức tăng F1 **nhỏ**, và sau hiệu chỉnh Holm cho 9 phép so sánh thì **không còn ý nghĩa thống kê** — giá trị nhỏ nhất là p bằng 0,057. **Ba**, precision giảm từ 0,83 xuống 0,76, vì thư viện được tìm lại có version chưa chắc chắn nên sinh thêm báo động giả. Cái được chính của v2 là **độ đầy đủ**, không phải một bước nhảy về F1.
+*[chỉ dòng “Giới hạn”]* Nhưng em xin nói thẳng ba giới hạn. **Một**, trên SBOM lỗi tự nhiên, bản cải tiến **không đổi** — vẫn 0,60. **Hai**, mức tăng F1 **nhỏ**, và sau hiệu chỉnh Holm cho 9 phép so sánh thì **không còn ý nghĩa thống kê** — giá trị nhỏ nhất là p bằng 0,057. **Ba**, precision giảm từ 0,83 xuống 0,76, vì thư viện được tìm lại có version chưa chắc chắn nên sinh thêm báo động giả. Cái được chính của bản cải tiến là **độ đầy đủ**, không phải một bước nhảy về F1.
 
 **[▶]**
 
@@ -340,7 +339,7 @@ Phần này em muốn nói về độ tin cậy của chính phép đo của mì
 Em đã sửa lỗi, thêm unit test, và **chấm lại toàn bộ 2.277 lượt chạy** từ cache. Sau khi sửa: **1.052 trên 1.052** phát hiện khớp với osv-scanner. Hệ quả là con số tiêu đề đổi từ **0,17 → 0,63 thành 0,24 → 0,60**. Thứ hạng các phương pháp **không đổi**, và khoảng cách giữa VERA với chạy lại npm/uv thậm chí rõ hơn. *(Nếu được hỏi: osv-scanner còn thấy thêm 64 phát hiện, toàn bộ là advisory công bố sau ngày chụp OSV của em.)*
 
 *[chỉ khối ba kết quả âm tính]* Bên phải là **ba ý tưởng em thử nhưng không hiệu quả**, và em vẫn báo cáo:
-- **AI đề xuất version có kiểm chứng**: 95% đề xuất qua được verifier, nhưng **chỉ 47% là đúng**. Verifier loại được giá trị *bịa*, nhưng không thể biến một version *có thật* thành version *đúng*. Đó là lý do v2 không để AI đoán version.
+- **AI đề xuất version có kiểm chứng**: 95% đề xuất qua được verifier, nhưng **chỉ 47% là đúng**. Verifier loại được giá trị *bịa*, nhưng không thể biến một version *có thật* thành version *đúng*. Đó là lý do bản cải tiến không để AI đoán version.
 - **Suy luận chung thời điểm lock cho cả SBOM**: giảm trên tập tinh chỉnh, tăng trên test, và trái chiều trên hold-out — nên em không bật mặc định.
 - **Mô phỏng npm gộp bản sao**: không có tác động đo được.
 
@@ -358,12 +357,12 @@ Sau đây em xin demo công cụ VERA. Em đã xây dựng một giao diện web
 
 > **Chuẩn bị trước giờ trình bày (làm 1 lần, mất ~1 phút):** chạy giao diện ở chế độ offline để không phụ thuộc mạng/LLM:
 > `VERA_OFFLINE=1 .venv/bin/streamlit run app/streamlit_app.py`
-> Mở sẵn, chọn mẫu và bấm “▶ Chạy VERA” một lần để kiểm tra, sau đó quay lại trạng thái ban đầu.
+> Mở sẵn, chọn mẫu và bấm “▶ Khôi phục SBOM” một lần để kiểm tra, sau đó quay lại trạng thái ban đầu.
 
-### Kịch bản demo (số liệu thật của mẫu này, chạy với VERA v2)
+### Kịch bản demo (số liệu thật của mẫu này)
 
 **Mở đầu (thanh bên trái)**
-> Ở thanh bên trái, em chọn nguồn SBOM là “Mẫu demo (dữ liệu thật)”, và chọn mẫu `chrome-devtools-mcp`, dạng lỗi “Lỗi tự nhiên”. Phiên bản thuật toán là VERA v2. Em bật LLM agent, và đặt ngân sách là 10 — tức số lần tối đa được gọi AI cho mỗi SBOM. Giờ em bấm **“▶ Chạy VERA”**.
+> Ở thanh bên trái, em chọn nguồn SBOM là “Mẫu demo (dữ liệu thật)”, và chọn mẫu `chrome-devtools-mcp`, dạng lỗi “Lỗi tự nhiên”. Em bật LLM agent, và đặt ngân sách là 10 — tức số lần tối đa được gọi AI cho mỗi SBOM. Giờ em bấm **“▶ Khôi phục SBOM”**.
 
 **Tab 1 — 🩺 Chẩn đoán** *(trước khi chạy cũng đã xem được)*
 > Tab đầu tiên trả lời câu hỏi: SBOM này **đang thiếu gì?** SBOM chỉ có **30 thư viện**, và chỉ **23%** trong số đó quét được. *[chỉ vào dòng cảnh báo vàng “Lỗi cấp SBOM: SUSPECTED_MISSING_TRANSITIVE”]* VERA chẩn đoán đây là SBOM *nghi thiếu phụ thuộc gián tiếp* — đúng với vấn đề em nêu ở phần đầu.
@@ -375,10 +374,13 @@ Sau đây em xin demo công cụ VERA. Em đã xây dựng một giao diện web
 > Tab thứ ba là phần quan trọng nhất. *[chỉ ba số]* SBOM lỗi: scanner thấy **0** lỗ hổng. Sau khôi phục: **1** lỗ hổng ở mức “chắc chắn”, kèm **47** lỗ hổng ở mức “có thể” cần xem xét. Vì đây là dữ liệu thật có đáp án, *[chỉ bảng so với ground truth]* em so sánh luôn: mẫu này chỉ có **2 lỗ hổng thật**; VERA tìm đúng **1**, không báo nhầm cái nào — precision 1,00, recall 0,50, **F1 từ 0 lên 0,67**. Em xin nói thẳng là VERA **bỏ sót 1** lỗ hổng. 47 dòng “có thể” không tính vào chỉ số: đó là danh sách người phân tích nên xem lại — cái giá của việc version còn bất định — thay vì để scanner im lặng.
 
 **Tab 4 — 🕸️ Đồ thị phụ thuộc**
-> Tab thứ tư hiển thị **đồ thị phụ thuộc.** *[chọn “Sau khôi phục (VERA)”, tick “Chỉ đường dẫn tới lỗ hổng”]* Ta thấy đường đi từ dự án gốc, qua các phụ thuộc gián tiếp, đến thư viện có lỗ hổng. Các nút màu “tìm lại” chính là những thư viện VERA khôi phục — dự án không hề khai báo trực tiếp, nhưng vẫn bị ảnh hưởng.
+> Tab thứ tư hiển thị **đồ thị phụ thuộc.** *[chọn “Sau khôi phục”, tick “Chỉ đường dẫn tới lỗ hổng”]* Ta thấy đường đi từ dự án gốc, qua các phụ thuộc gián tiếp, đến thư viện có lỗ hổng. Các nút màu “tìm lại” chính là những thư viện VERA khôi phục — dự án không hề khai báo trực tiếp, nhưng vẫn bị ảnh hưởng.
 
 **Tab 5 — 🤖 Agent trace**
-> Tab cuối cùng là **nhật ký của AI.** Với mẫu lỗi tự nhiên này, tab **trống** — và đó là chủ ý của v2: thuật toán đã giải quyết hết, nên không cần gọi AI. Để thấy AI hoạt động, em đổi dạng lỗi sang **“Suy giảm nặng”** rồi chạy lại. *[chọn “Suy giảm nặng”, bấm “▶ Chạy VERA”]* Lần này SBOM đầu vào có 320 thư viện, VERA khôi phục lên 456; scanner từ **0** lỗ hổng lên **2 trên 2** lỗ hổng thật. Trong tab Agent trace có **10 task**; mỗi dòng là một lần AI được gọi — loại task, thư viện, số lần tra cứu, và **verifier chấp nhận ✅ hay bác ⛔**. *[mở dòng ⛔ “BUNDLE-NAME”]* Ở đây AI đề xuất một thư viện nhưng **thiếu tên**, nên verifier bác — lý do hiển thị ngay trên màn hình. Nhờ vậy toàn bộ quá trình đều **minh bạch và có thể kiểm tra lại**.
+> Tab cuối cùng là **nhật ký của AI.** Với mẫu lỗi tự nhiên này, tab **trống** — và đó là chủ ý của thiết kế: thuật toán đã giải quyết hết, nên không cần gọi AI. Để thấy AI hoạt động, em đổi dạng lỗi sang **“Suy giảm nặng”** rồi chạy lại. *[chọn “Suy giảm nặng”, bấm “▶ Khôi phục SBOM”]* Lần này SBOM đầu vào có 320 thư viện, VERA khôi phục lên 456; scanner từ **0** lỗ hổng lên **2 trên 2** lỗ hổng thật. Trong tab Agent trace có **10 task**; mỗi dòng là một lần AI được gọi — loại task, thư viện, số lần tra cứu, và **verifier chấp nhận ✅ hay bác ⛔**. *[mở dòng ⛔ “BUNDLE-NAME”]* Ở đây AI đề xuất một thư viện nhưng **thiếu tên**, nên verifier bác — lý do hiển thị ngay trên màn hình. Nhờ vậy toàn bộ quá trình đều **minh bạch và có thể kiểm tra lại**.
+
+**(Tuỳ chọn, nếu được hỏi về input thật) — SBOM do Syft sinh ra**
+> Để kiểm tra trên SBOM do công cụ thật sinh ra, em chọn mẫu `[Syft thật · maven] org.apache.parquet__parquet-hadoop__1.15.1`, cấu hình Syft “Mặc định”, rồi bấm **“▶ Khôi phục SBOM”**. Đây là output nguyên trạng của **Syft v1.18.1** khi quét `pom.xml` đã phát hành, đáp án là SBOM do chính dự án công bố. Syft chỉ thấy **24 thư viện**, scanner tìm được **7 lỗ hổng**. VERA tìm lại 192 thư viện gián tiếp, lên **102 lỗ hổng**; so với đáp án, F1 từ **0,14 lên 0,90**. Em xin nói rõ: đây là ca tốt nhất; trung bình trên 25 SBOM Maven do Syft sinh ra, mức cải thiện nhỏ hơn nhiều. Với mẫu `zookeeper 3.9.0`, cần tick **“Khai báo artifact gốc”**, vì Syft ghi timestamp là giờ chạy công cụ: không khai báo thì F1 giảm 0,31 → 0,20, có khai báo thì tăng lên 0,79.
 
 **Kết demo**
 > Đó là toàn bộ quy trình của công cụ VERA. Em xin quay lại phần slide.
@@ -405,7 +407,7 @@ Em xin thẳng thắn chỉ ra bốn hạn chế của đề tài, và hướng 
 
 *[chỉ từng dòng của bảng]*
 
-**Một**, thư viện mà v2 **tìm lại** có version chưa chắc chắn, nên sinh thêm báo động giả — precision giảm từ 0,83 xuống 0,76. Hướng tiếp theo là **ước lượng version tốt hơn cho các thư viện được tìm lại.**
+**Một**, thư viện được **tìm lại** có version chưa chắc chắn, nên sinh thêm báo động giả — precision giảm từ 0,83 xuống 0,76. Hướng tiếp theo là **ước lượng version tốt hơn cho các thư viện được tìm lại.**
 
 **Hai**, **tập tinh chỉnh chỉ có 34 SBOM** — quá nhỏ để chọn thành phần có tác động cỡ 0,03 điểm F1. Ví dụ, suy luận thời điểm lock bị loại trên tập tinh chỉnh nhưng lại tăng điểm trên test. Cần một **tập tinh chỉnh lớn hơn.**
 
@@ -413,7 +415,7 @@ Em xin thẳng thắn chỉ ra bốn hạn chế của đề tài, và hướng 
 
 **Bốn**, VERA mới chỉ trả lời câu hỏi “thư viện có lỗ hổng có mặt hay không”, chứ **chưa xét đoạn mã có lỗ hổng có thực sự được gọi đến** hay không. Hướng tiếp theo là **kết hợp với phân tích reachability** để giảm thêm báo động giả.
 
-Ngoài ra, các thí nghiệm có AI có mẫu nhỏ — từ 18 đến 48 SBOM — do giới hạn chi phí; và v2 được thiết kế sau khi em xem lỗi trên tập test, nên em dùng tập hold-out để kiểm chứng độc lập.
+Ngoài ra, các thí nghiệm có AI có mẫu nhỏ — từ 18 đến 48 SBOM — do giới hạn chi phí; và bản cải tiến được thiết kế sau khi em xem lỗi trên tập test, nên em dùng tập hold-out để kiểm chứng độc lập.
 
 **[▶]**
 
@@ -455,7 +457,7 @@ Mỗi phụ lục có một đoạn nói ngắn để dùng khi hội đồng h�
 
 ## Slide 27 — Phụ lục B · Kiểm định thống kê
 
-> Đây là các kiểm định Wilcoxon cặp, đã hiệu chỉnh Holm cho nhiều phép so sánh trong từng nhóm câu hỏi. Các kết luận chính đều có ý nghĩa: VERA hơn chạy lại npm/uv (p = 0,003), VERA + AI hơn hỏi thẳng LLM và ReAct agent, và AI có ích trên container (p = 0,005). Hai dòng **không có ý nghĩa** em giữ nguyên trong bảng: AI so với thuật toán thuần trên SBOM suy giảm nặng (p Holm = 0,239), và so sánh với Opus trên SBOM suy giảm nặng. Với họ so sánh v1–v2 (9 phép), từng phép riêng lẻ có p < 0,05 ở các kịch bản suy giảm nặng, nhưng sau Holm thì nhỏ nhất là 0,057 — chỉ so sánh VERA v2 + AI với LLM hỏi thẳng còn ý nghĩa (p = 0,008). Em báo cáo trung thực những kết quả này.
+> Đây là các kiểm định Wilcoxon cặp, đã hiệu chỉnh Holm cho nhiều phép so sánh trong từng nhóm câu hỏi. Các kết luận chính đều có ý nghĩa: VERA hơn chạy lại npm/uv (p = 0,003), VERA + AI hơn hỏi thẳng LLM và ReAct agent, và AI có ích trên container (p = 0,005). Hai dòng **không có ý nghĩa** em giữ nguyên trong bảng: AI so với thuật toán thuần trên SBOM suy giảm nặng (p Holm = 0,239), và so sánh với Opus trên SBOM suy giảm nặng. Với họ so sánh bản đầu và bản cải tiến (9 phép), từng phép riêng lẻ có p < 0,05 ở các kịch bản suy giảm nặng, nhưng sau Holm thì nhỏ nhất là 0,057 — chỉ so sánh bản cải tiến + AI với LLM hỏi thẳng còn ý nghĩa (p = 0,008). Em báo cáo trung thực những kết quả này.
 
 ## Slide 28 — Phụ lục C · Độ tin cậy của xác suất lỗ hổng
 
@@ -476,4 +478,4 @@ Mỗi phụ lục có một đoạn nói ngắn để dùng khi hội đồng h�
 - **Tổng thời gian nói** (không tính demo, phụ lục) ≈ 21 phút. Nếu cần rút ngắn còn ~15 phút: lược đoạn “neo thời gian” ở slide 9, bỏ đoạn Maven POM/BOM ở slide 10, rút slide 18 còn 2 câu, rút slide 19 còn hai ý chính + giới hạn, và ở slide 20 chỉ nói khối osv-scanner rồi điểm tên ba kết quả âm tính.
 - Mỗi slide nên dừng 1 giây sau khi bấm sang rồi mới nói, để người xem kịp nhìn tiêu đề.
 - Thuật ngữ nên đọc: SBOM = “ét-bom”; F1 = “ép-một”; npm = “en-pi-em”; PyPI = “pai-pi-ai”; OSV = “ô-ét-vê”.
-- Nếu bị hỏi “sao số lần này khác con số trước đây (0,17 → 0,63)?”: đó là số của v1 trước khi sửa lỗi bộ chấm; slide 20 giải thích đầy đủ.
+- Nếu bị hỏi “sao số lần này khác con số trước đây (0,17 → 0,63)?”: đó là số trước khi sửa lỗi bộ chấm; slide 20 giải thích đầy đủ.

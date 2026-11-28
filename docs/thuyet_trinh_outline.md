@@ -3,7 +3,7 @@
 > Slide tương ứng: [`slide_bao_ve_VERA.pptx`](slide_bao_ve_VERA.pptx) (template HUST, 30 slide).
 > Thời lượng: khoảng 20 phút trình bày + 4–5 phút demo. Phụ lục chỉ dùng khi cần.
 > Mọi số liệu là **kết quả trên tập test**, đọc trực tiếp từ `results/*.csv` (nguồn ghi ở chân mỗi slide).
-> **Bản v2:** số liệu đã được chấm lại bằng matcher đã sửa và đối chiếu với osv‑scanner (slide 20; báo cáo §6.9). Con số tiêu đề cũ là 0,17 → 0,63.
+> **Lưu ý:** số liệu đã được chấm lại bằng matcher đã sửa và đối chiếu với osv‑scanner (slide 20; báo cáo §6.9). Con số tiêu đề cũ là 0,17 → 0,63.
 > Mạch kể: **vấn đề → vì sao → ý tưởng → kết quả → bài học**. Mỗi slide một ý; tiêu đề slide là câu kết luận.
 
 | Phần | Slide | Thời gian |
@@ -122,15 +122,15 @@
 - Cùng đạt F1 tối đa ≈ 0,665 trên 24 SBOM suy giảm nặng. Lợi ích tuyệt đối về F1 nhỏ vì thuật toán đã làm phần lớn.
 - Nguồn: `results/table_rq5_budget.csv`.
 
-### Slide 19 — Bản v2: tìm lại thư viện bị xoá, đầy đủ hơn trên SBOM hỏng nặng
+### Slide 19 — Cải tiến: tìm lại thư viện bị xoá, đầy đủ hơn trên SBOM hỏng nặng
 - Hai ý: **closure** — nếu A có mặt thì mọi thứ A yêu cầu cũng có mặt, lặp tới khi không còn gì để thêm; **release‑train** — thư viện cùng họ (`@babel/*`) thường cùng version.
-- Biểu đồ `figures/v1_vs_v2.png` (v1 vs v2, cùng mẫu): suy giảm nặng test 0,63 → **0,65** · hold‑out 0,64 → **0,70** · có AI (n = 48) 0,67 → **0,71**.
+- So sánh bản đầu và bản cải tiến trên cùng mẫu (hình `figures/v1_vs_v2.png`): suy giảm nặng test 0,63 → **0,65** · hold‑out 0,64 → **0,70** · có AI (n = 48) 0,67 → **0,71**.
 - Recall lỗ hổng 0,60 → **0,72**; F1 component 0,77 → 0,85.
 - Giới hạn: SBOM lỗi tự nhiên **không đổi** (0,60); mức tăng F1 nhỏ, không còn ý nghĩa sau hiệu chỉnh Holm; precision giảm 0,83 → 0,76.
 - Nguồn: `results/table_v1_vs_v2.csv`, `results/table_paired_v2_heavy_llm.csv`.
 
 ### Slide 20 — Tự kiểm tra: đối chiếu công cụ chuẩn, ba ý tưởng không hiệu quả
-- Trái — đối chiếu **osv‑scanner** trên 30 SBOM: phát hiện một lỗi chấm điểm của v1 (áp nhầm dải version của package khác trong cùng advisory) → sửa → chấm lại 2.277 run. Sau sửa: **1.052 / 1.052** phát hiện được xác nhận. Con số chính: 0,17 → 0,63 thành **0,24 → 0,60**; thứ hạng không đổi.
+- Trái — đối chiếu **osv‑scanner** trên 30 SBOM: phát hiện một lỗi chấm điểm ban đầu (áp nhầm dải version của package khác trong cùng advisory) → sửa → chấm lại 2.277 run. Sau sửa: **1.052 / 1.052** phát hiện được xác nhận. Con số chính: 0,17 → 0,63 thành **0,24 → 0,60**; thứ hạng không đổi.
 - Phải — ba kết quả âm tính:
   - AI đề xuất version + kiểm chứng: 95% qua verifier nhưng chỉ **47% đúng**.
   - Suy luận chung thời điểm lock: dev giảm, test tăng, hold‑out trái chiều → không bật mặc định.
@@ -138,7 +138,7 @@
 - Nguồn: `results/table_osv_agreement.csv`, `results/table_v2_proposals.csv`, `results/table_paired_v2_ablation_*.csv`.
 
 ### Slide 21 — Demo: công cụ VERA
-Năm bước trên giao diện Streamlit (`streamlit run app/streamlit_app.py`), mẫu npm `chrome-devtools-mcp` (lỗi tự nhiên; tuỳ chọn: đổi sang “Suy giảm nặng” để thấy closure của v2):
+Năm bước trên giao diện Streamlit (`streamlit run app/streamlit_app.py`), mẫu npm `chrome-devtools-mcp` (lỗi tự nhiên; tuỳ chọn: đổi sang “Suy giảm nặng” để thấy closure):
 1. **Chẩn đoán** — SBOM thiếu gì?
 2. **Khôi phục** — sửa gì, bằng chứng nào, biểu đồ P(version).
 3. **Lỗ hổng** — trước / sau khi sửa, so với ground truth.
@@ -177,7 +177,7 @@ Năm bước trên giao diện Streamlit (`streamlit run app/streamlit_app.py`),
 | Slide | Nội dung | Nguồn |
 |---|---|---|
 | 26 — Phụ lục A | F1 theo hệ sinh thái: Maven 0,86 / npm 0,41 / PyPI 0,54 (chạy lại npm/uv: 0,68 / 0,34 / 0,28) | `results/table_main_natural.csv` |
-| 27 — Phụ lục B | Kiểm định Wilcoxon cặp + hiệu chỉnh Holm theo câu hỏi nghiên cứu (gồm họ v1 vs v2) | `results/table_holm.csv` |
+| 27 — Phụ lục B | Kiểm định Wilcoxon cặp + hiệu chỉnh Holm theo câu hỏi nghiên cứu (gồm họ so sánh bản đầu và bản cải tiến) | `results/table_holm.csv` |
 | 28 — Phụ lục C | Độ tin cậy của xác suất lỗ hổng (biểu đồ hiệu chỉnh, Brier 0,25) | `results/table_calibration.csv` |
 | 29 — Phụ lục D | Micro‑F1 (gộp 3.481 lỗ hổng): VERA 0,60 so với chạy lại npm/uv 0,35 | `results/table_micro.csv` |
 | 30 — Tài liệu tham khảo | 12 tài liệu | `docs/bao_cao.md` |

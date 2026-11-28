@@ -1,0 +1,10 @@
+fault,labels,outcome,attribution,mechanism,name_only_after_repair,grype,osv,trivy
+D2,D2-nogroup|D2-nopurl,lost,D2,M-absent,False,151,151,151
+D23,D2-nogroup|D2-nopurl|D3-missing,lost,D2&D3,M-absent,False,98,43,98
+D23,D2-nogroup|D2-nopurl|D3-missing,lost,D2&D3,M-absent,True,0,55,0
+D3,D3-missing,"found, name only",-,-,False,0,51,0
+D3,D3-missing,lost,D3,M-absent,False,137,114,164
+D3,D3-missing,lost,D3,M-absent,True,27,0,0
+D3field,D3-fieldonly,lost,D3,M-ignored,False,0,0,115
+D3field,D3-fieldonly,still found,-,-,False,123,116,0
+D3purl,D3-purlonly,still found,-,-,False,138,138,138

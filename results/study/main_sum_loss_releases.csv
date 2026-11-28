@@ -1,0 +1,12 @@
+key,cause,lost,shipped,flags,scope,evidence
+de.bund.bva.isyfact__isy-web__6.0.2,env,8,8,D3-wrong,compile,"phiên bản ghim bằng dependencyManagement lúc build, POM phát hành không có; người dùng nhận commons-beanutils 1.7.0 qua tomahawk20"
+io.telicent.smart-caches.graph__scg-server__0.80.0,gap,1,1,D1,shaded,"guava gộp vào JAR, SBOM không liệt kê"
+org.apache.avro__avro-tools__1.11.2,gap,6,6,D1,shaded,"jline gộp (shaded) vào JAR, SBOM không liệt kê"
+org.apache.groovy__groovy-all__5.0.0-alpha-9,gap,16,16,D1,compile,SBOM Gradle bỏ các module và phụ thuộc bắc cầu mà POM phát hành kéo theo (jackson-databind)
+org.apache.hbase__hbase-metrics-api__2.5.6-hadoop3,env,15,15,"D1,D3-wrong",compile,bản -hadoop3: POM phát hành (flattened) giải ra phiên bản cũ hơn classpath lúc build
+org.apache.hbase__hbase-rsgroup__2.5.10-hadoop3,env,13,13,"D1,D3-wrong",compile,như hbase-metrics-api
+org.apache.orc__orc-core__1.7.10,env,113,0,"D1,D3-wrong",provided,"POM cha orc có profile java17 (<jdk>[17,)</jdk>) đổi hadoop 2.x→3.3.4; SBOM ghi hadoop 2.2.0 (build JDK < 17)"
+org.apache.orc__orc-examples__1.7.8,env,113,113,"D1,D3-wrong","compile,runtime","như orc-core: SBOM ghi hadoop 2.2.0, người dùng JDK 17 nhận hadoop 3.3.4"
+org.apache.orc__orc-shims__1.7.10,env,114,0,"D1,D3-wrong",provided,"như orc-core: SBOM ghi hadoop 2.7.3, người dùng JDK 17 nhận hadoop 3.3.4"
+org.apache.parquet__parquet-avro__1.14.0,unexplained,1,1,D3-wrong,compile,avro 1.11.3 kéo jackson 2.14.2; SBOM ghi 2.17.0; chưa tìm ra cơ chế ghim lúc build
+org.eclipse.angus__jakarta.mail__2.0.3,gap,1,1,D1,shaded,"org.eclipse.angus:smtp gộp vào JAR, SBOM không liệt kê"
